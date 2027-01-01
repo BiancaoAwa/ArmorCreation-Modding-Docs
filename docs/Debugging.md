@@ -20,7 +20,7 @@
 | `safe` | 是否为安全启动，或上次启动未完整结束触发的保护模式 |
 | `scripts` | 已成功注册脚本的包 id 列表 |
 | `kinds` | 已加载的条目类型名列表 |
-| `stats` | 各包脚本运行统计（`calls`、`usec`、`peak_bytes`、`faults`、`limits`、`logs`） |
+| `stats` | 各包脚本运行统计（只有带 Lua 的包会出现；字段 `calls`、`usec`、`peak_bytes`、`faults`、`limits`、`logs`） |
 
 `profiles.json` 的字段与生效时机见[加载、安装与生命周期](LoadOrderAndLifecycle.md)。
 
@@ -64,7 +64,7 @@
 | `未声明 emit` | 广播的事件没有在 `uses_events` 声明 | 在 `uses_events` 写入事件 id 与版本 |
 | `功能脚本仅支持离线模式，请停用并重启后联机` | 包内含 Lua 脚本时尝试联机 | 联机前停用脚本包并重启 |
 | `活动设备组件仅支持离线模式，请停用并重启后联机` | 设备含活动组件时尝试联机 | 联机前停用相关包并重启 |
-| `安全启动已跳过脚本，原组合不变` | 启动时带了 `-- --safe-mods` 或 `safe_scripts: true` | 正常启动并重启，或检查脚本错误后再测 |
+| `安全启动已跳过脚本，原组合不变` | 启动时带了 `-- --safe-mods`、`safe_scripts: true`，或上次启动未完整结束残留 `mods/starting.json` 触发保护模式 | 正常启动并重启，或检查脚本错误后再测 |
 
 ### 按顺序排查
 

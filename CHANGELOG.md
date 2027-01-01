@@ -22,3 +22,4 @@
 - 文档与示例通用化：示例包 id 统一为 `example.*` / `other.*` 等通用占位，示例作者改为通用名称，`awa.armor` 只作为真实第三方示例；目录组织、版本位选择、发布说明与检查流程统一改写为建议口径，游戏强制校验规则保持不变。
 - 继续梳理文档职责：包体与文件限制集中到打包发布页，`profiles.json` 集中到生命周期页，报错排查集中到调试页；删除重复的错误表、检查清单和示例，把示例中的具体第三方条目名改为通用占位；按 `0.80.0` 接口把 `game_version` 上界等作者建议与游戏强制规则分开表述。
 - 对照 `0.80.0` 反编译接口源码继续校对：修正 `display` 与脚本 `text` 的覆盖顺序（脚本 `text` 后提交并覆盖 `display`）；明确复合装甲 `material` 必须写 `core:` 或完整模组材料 id；补充 `device.key` 需 `input` 权限及按键冲突时 HUD 按钮仍可用、自定义组件运行时权限取提供方与宿主包交集、`DeviceAxis` 节点依赖、服务返回值与 `payload`/`args` 的标量表限制、单包仅允许一份 Lua 脚本、整包体检/升级备份与 `optional_dependencies` 实际检查时机，并修正 `diagnostics.json` 中 `scripts`/`kinds` 含义。
+- 再次核对 `devices.gd`、`saves.gd`、`battlefield.gd`、`manager.gd`、`db.gd`：修正 `DeviceAxis` 为游戏生成的枢轴节点（模型内不要同名）、明确 `stats` 仅统计带 Lua 的包、活动设备组件按启用的 `device` 定义是否含 `components` 判定联机限制；补充存档恢复按 `^` 语义检查兼容性、`.mod-backup` 与移除缺件时的回退默认值、首次启用脚本包的离线权限确认、直升机 `mod_devices` 数量与坐标范围、地图可省略字段；同时纠正“纯数据包出现 stats/开发者面板条目统计”的旧说法。

@@ -116,13 +116,13 @@ python modkit.py pack  example.pack\mod --out example.pack\dist
 
 ### 5. 验证
 
-打开 **MOD 管理器 → 开发者**，查看 `errors` 与 `stats`。没有报错后，在装甲编辑器或载具设计里应能看到新材料。
+打开 **MOD 管理器 → 开发者**，查看 `errors` 与 `stats`。没有报错后，在装甲编辑器或载具设计里应能看到新材料。纯数据包不会出现在 `stats`（该表只记录带 Lua 的脚本运行统计），核对 `errors` 与游戏内内容即可。
 
 | 检查项 | 通过标准 | 不符合时先看 |
 | --- | --- | --- |
 | 清单 | 模组列表能看到包名、版本、作者，目录名与 `id` 一致 | `mod.json`、[清单规范](Manifest.md) |
-| 加载 | `errors` 中无本包相关报错，`stats` 出现该包 | [调试与常见错误](Debugging.md) |
-| 内容 | 开发者面板条目统计包含新增的 `armor` id | `type`、`id`、`content/Armor.json` |
+| 加载 | `errors` 中无本包相关报错；带 Lua 的包 `stats` 出现该包 | [调试与常见错误](Debugging.md) |
+| 内容 | 装甲编辑器材料列表出现新增材料，且 `errors` 无相关报错 | `type`、`id`、`content/Armor.json` |
 | 游戏内 | 装甲编辑器材料列表出现 `双相钢示例` | 是否启用并完全重启 |
 | 联机 | 纯数据包可加入房间 | `api_version`、脚本与活动设备组件 |
 
@@ -153,7 +153,7 @@ python modkit.py pack  example.pack\mod --out example.pack\dist
 ```
 
 - 只加数据时不需要 `capabilities` 与 `script`；无脚本、无活动设备组件的 API 2 数据包可联机。
-- 需要 Lua 时，`capabilities` 必须包含 `lua`，同时 `script` 指向 `scripts/*.lua`；两者必须同时出现或同时不出现。
+- 需要 Lua 时，`capabilities` 必须包含 `lua`，同时 `script` 指向 `scripts/*.lua`（且包内只能有这一份 `.lua`）；两者必须同时出现或同时不出现。
 - 需要设备/组件/服务/事件时，按 `Api2.md` 补齐权限与条目。
 - 详细规则见 [API 2 与 Lua](Api2.md)。
 

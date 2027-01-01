@@ -123,7 +123,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 
 `launcher`：`size_m` 每维 0.001~40；`ports` 每个分量绝对值 ≤20；`phase` 整数 ≤2；`hosts` 显式填写时必须非空；发射架与弹种双方 `deny` 任一命中即拒绝，否则任一方 `allow` 命中或 `interface` 相同即接受。
 
-`device`：`size_m` 与 `collision_m` 每维 0.001~40；`center_m` 每维绝对值 ≤20；`mounts` 省略时允许 `hull`、`turret`、`airframe`；`power` ∈ `none/engine/electric`（默认 `none`），非 `none` 时在线还要求对应引擎/电力在线；`period_s` 0.05~10（默认 0.2）；`key` ≤24 字符且是游戏可识别的按键名，写 `key` 必须同时声明 `input` 权限；`sound` 扩展名 `ogg/wav/mp3`；`parameters` ≤24 个字段定义，键满足 `^[a-z][a-z0-9_]{0,31}$`。
+`device`：`size_m` 与 `collision_m` 每维 0.001~40；`center_m` 每维绝对值 ≤20；`mounts` 省略时允许 `hull`、`turret`、`airframe`；`power` ∈ `none/engine/electric`（默认 `none`），非 `none` 时在线还要求对应引擎/电力在线；`period_s` 0.05~10（默认 0.2）；`key` ≤24 字符且是游戏可识别的按键名，写 `key` 必须同时声明 `input` 权限；`sound` 扩展名 `ogg/wav/mp3`；`parameters` ≤24 个字段定义，键满足 `^[a-z][a-z0-9_]{0,31}$`。直升机设备随设计存入 `mod_devices`：最多 32 个，坐标 `x/y/z` 绝对值 ≤20 m、旋转 `rx/ry/rz` 绝对值 ≤180°，`decor_id` 为 1~99999999 的唯一整数。
 
 `component`/`service`：`handler` 满足 `^[A-Za-z_][A-Za-z0-9_]{0,48}$`；`fields` 键规则同 `parameters`，字段定义采用 `settings` 同款结构且 `default` 必须通过校验；声明 `component`/`service` 的包必须有 `script`，`requires` 权限必须在 `capabilities` 中。
 

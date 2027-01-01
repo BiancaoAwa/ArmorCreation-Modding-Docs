@@ -103,6 +103,7 @@
 | `props` | `[[x,z], ...]`，≤512 个；坐标在地图内；需同时配置 `map.model` 才会生成 |
 
 - 地图坐标范围是 `[-size_m/2, size_m/2]`；`roads` 与 `objective` 不参与该坐标范围校验。
+- `size_m`、`nodes`（至少 2 个）、`spawns`（恰好 2 个）、`objective`（恰好 3 个）必须提供；`relief_m` 可省略（默认 0），`roads`、`buildings`、`props` 也可省略（默认空数组），省略后不会生成对应道路、建筑或装饰。
 - `roads` 连接 `nodes` 形成路网；`width` 是该边宽度。
 - `buildings` 每个元素包含 5 个数：`x, z, w, h, d`，不要把 5 个数漏写成 4 个。
 - `props` 每个元素是 `[x,z]` 两个数；没有 `map.model` 时不会生成实例。
