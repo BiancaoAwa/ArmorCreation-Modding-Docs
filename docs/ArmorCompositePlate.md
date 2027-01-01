@@ -55,8 +55,8 @@
 - `protection` 是游戏防护模型的相对系数，不是“等效 RHA 毫米数”；不同材料的实际击穿表现还受厚度、入射角与命中部位影响。调参时请以游戏内测试为准，不要把系数直接换算成穿深。
 - `density_kg_m3` 只影响装甲质量；它不参与防护系数计算。
 - `durability` 是结构耐久系数，不是厚度；抗多发差的材料可以降低该值。
-- `base` 决定继承的时代与材料族；新条目应选最接近的原版模板，再覆盖字段。
-- 数值字段接受小数；没有明确额外约束时，`density_kg_m3`、`durability` 与 `protection` 每项都应是有限的非负数。
+- `base` 决定继承的原版模板；新条目建议选最接近的原版模板，再覆盖字段。
+- 数值字段接受小数；`density_kg_m3`、`durability` 与 `protection` 每项都必须通过 `num`/`vec` 校验，为有限非负数。
 
 ### 新增还是改原版
 
@@ -82,7 +82,7 @@
 }
 ```
 
-只想新增材料时，永远用 `add`，不要 `patch` `core:` 条目。
+只想新增材料时，建议用 `add`，不要用 `patch` 修改 `core:` 条目。
 
 ## 复合装甲 composite
 
@@ -110,9 +110,9 @@
 | `shell_mm` | ≥0 有限数 | 外壳厚度，可填 `0` |
 | `layers` | 至少 1 层 | 每层 `{ "material": 字符串, "thickness_mm": >0 }` |
 
-规则：
+校验规则：
 
-- `material` 可写 `core:` 原版材料、无前缀核心 id，或已加载模组的材料 id，例如 `other.armor:steel_675`。为了可读性和避免歧义，建议统一写 `core:` 前缀。
+- `material` 可写 `core:` 原版材料、无前缀核心 id，或已加载模组的材料 id，例如 `other.armor:steel_panel`。为了可读性和避免歧义，建议统一写 `core:` 前缀。
 - 引用模组材料时，对应模组必须已加载，并在本包 `dependencies` 中声明。
 - `layers` 不能为空；每层 `thickness_mm` 必须 `>0`，可以写小数。
 - 模组复合装甲校验**没有 150 mm 总厚上限**；上例总厚 `35 + 65 + 25 + 45 = 170 mm` 是合法的复合结构。
@@ -187,9 +187,9 @@
     "name": "外部材料复合层",
     "shell_mm": 0,
     "layers": [
-      { "material": "other.armor:hha", "thickness_mm": 30 },
-      { "material": "other.armor:alumina_99", "thickness_mm": 60 },
-      { "material": "other.armor:rha", "thickness_mm": 40 }
+      { "material": "other.armor:steel_panel", "thickness_mm": 30 },
+      { "material": "other.armor:ceramic_core", "thickness_mm": 60 },
+      { "material": "other.armor:backing_plate", "thickness_mm": 40 }
     ]
   }
 }
@@ -232,44 +232,3 @@
 | 车间里披挂的整块附加板，厚度 ≤150 mm | `plate` |
 | 超过 150 mm 的复合结构 | `composite` |
 | 只想复用已有材料做一层 | 写进 `composite.layers`，不要复制成一个新 `armor` |
-
-## 校验与排错
-
-| 错误 | 原因 |
-| --- | --- |
-| `缺少材料` | `layers[].material` 指向的材料未加载或 id 拼错 |
-| `装甲板超出车间尺寸` | `plate` 的宽/高/厚超过上限 |
-| `字段无效` | 写了字段表中没有的字段 |
-| `未声明依赖` | 修改或引用了其他模组的内容，但未写入 `dependencies` |
-
-## 调参记录与平衡检查
-
-做材料平衡时，建议每次只改一个维度并记录测试条件，避免把防护、质量、耐久混在一起调：
-
-| 记录项 | 示例 | 说明 |
-| --- | --- | --- |
-| 条目 id | `example.armor:hha` | 固定 id 便于回滚 |
-| `base` | `core:hard` | 记录继承的原版模板 |
-| `protection` | `[1.35, 1.05, 1.10]` | 依次记动能 / 破甲 / 高爆 |
-| `density_kg_m3` | `7850` | 只影响装甲质量，不直接增加防护 |
-| `durability` | `1.20` | 只表示抗多发表现，不代表厚度 |
-| 测试条件 | 同厚度、同入射角、同弹种 | 只改一个变量 |
-| 观察结果 | 击穿/未击穿、寿命、质量变化 | 记录到设计笔记，不写进玩家 README |
-
-常见平衡问题：
-
-- 把 `density_kg_m3` 调高当成“更硬”：不会提升 `protection`，只会增加质量负担。
-- 把 `durability` 当成附加厚度：它不改变防护向量，只影响抗多发表现。
-- 用 `plate` 做超过 150 mm 的复合结构：应改用 `composite`，`plate` 的 150 mm 上限是硬校验。
-- 只改 `base` 却忘了覆盖 `protection`：派生材料可能继承原型数值，实际表现与预期不符。
-- 把 `composite.layers` 顺序写反：按“外→内”记录，方便对照测试差异。
-
-## 设计检查清单
-
-- [ ] `armor.base` 是合法的 `core:` 护甲模板
-- [ ] 新护甲 id 属于本包命名空间，未覆盖原版
-- [ ] `protection` 三项都 ≥0，顺序是动能/破甲/高爆
-- [ ] `composite.layers` 非空，每层 `thickness_mm >0`
-- [ ] 引用的模组材料已在 `dependencies` 中声明
-- [ ] `plate` 宽 ≤7.1、高 ≤3.9、厚 ≤150
-- [ ] 自定义 `model` 路径存在且安全

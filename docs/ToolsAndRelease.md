@@ -67,12 +67,17 @@ python modkit.py pack  other.example\mod --out other.example\dist
 
 产物：`other.example\dist\other.example-0.1.0.aemod`。
 
-包体限制同样适用于 `.aemod`：
+## 包体与文件规则
+
+以下限制同时适用于 `.aemod`、`.aemodpack` 内的文件及导入校验：
 
 - 允许扩展名：`json`、`png`、`jpg`、`webp`、`ogg`、`wav`、`mp3`、`glb`、`gltf`；脚本仅 `scripts/` 下 `.lua`。
-- 路径 ≤168 字符；不能含 `..`、`\`、`:`、非法文件名字符或 Windows 保留名。
+- 路径 ≤168 字符；不能含 `..`、`\`、`:`、非法文件名字符或 Windows 保留名（`CON/PRN/AUX/NUL/COM0-9/LPT0-9`）；每段不能为空、不能以 `.` 开头或结尾、不能有首尾空白。
 - 单文件 ≤40 MiB；单个 `.json` ≤4 MiB；整包解压合计 ≤128 MiB；zip 条目 ≤2048。
-- 所有 JSON 必须 UTF-8 无 BOM 且可解析；Lua ≤65536 字节、UTF-8、无 NUL、无 BOM。
+- 一次最多导入 64 个包，解压合计 ≤192 MiB。
+- 所有 JSON 必须 UTF-8 无 BOM 且可解析；Lua 必须 UTF-8、无 NUL、无 BOM，≤65536 字节，且能被内置 Lua 编译。
+- zip 不接受加密、重复路径、链接目录、非法路径或超预算条目。
+- 安装前先解压到 `mods/stage-*` 临时目录，校验通过后才移入 `installed/<id>/`。
 
 ## 整合包 .aemodpack
 
@@ -115,7 +120,7 @@ other.example.aemod
 
 - `version` 使用 `x.y.z`，每段 1~6 位数字；各模组独立管理，不设系列总版本号。
 - 功能新增升中位或高位、修复升末位由作者按自身节奏决定；建议同一版本号对应同一包内容。
-- `game_version` 只写最低兼容下界，例如 `>=0.71.0`，不写上界。
+- `game_version` 建议只写最低兼容下界，例如 `>=0.71.0`，不写上界；游戏本身按 semver 规则匹配，不强制禁止上界。
 - 只改数据、不依赖 API 2 时保持 `api_version=1`、`schema_version=1`；引入脚本、设备、发射架或独立弹种时改为 API 2。
 - 修改了其他模组依赖的条目或接口时，建议同步提升被依赖包的版本要求。
 

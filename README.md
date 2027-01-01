@@ -22,13 +22,13 @@
 | [常见做法](docs/Recipes.md) | 新增材料、引用外部材料、超 150 mm 复合结构、附加板、跨模组补丁、官方模板、可调配置与参数 |
 | [条目类型与字段速查](docs/ReferenceFields.md) | 全部 `type` 的字段类型、通用规则、关键校验、地图规则与错误定位 |
 | [原版 core id 速查](docs/CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id |
-| [API 2 与 Lua](docs/Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时、设备开发流程与脚本模板 |
+| [API 2 与 Lua](docs/Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时与脚本模板 |
 | [API 2 实战配方](docs/Api2Recipes.md) | 独立导弹与发射架、旋转测距仪、事件广播三套完整示例 |
 | [地图与布局](docs/MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则、本地自检与排错 |
 | [视觉、音频与本地内容](docs/VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`livery` 与 LOCAL 配置 |
-| [加载、安装与生命周期](docs/LoadOrderAndLifecycle.md) | 启动加载、安装升级、事务恢复、组合、存档保护与联机切换 |
+| [加载、安装与生命周期](docs/LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、安装升级、事务恢复、组合、存档保护与联机切换 |
 | [打包与发布](docs/ToolsAndRelease.md) | ModKit、`.aemod`、`.aemodpack`、版本规则、发布流程建议与自检建议 |
-| [调试与常见错误](docs/Debugging.md) | 诊断入口、`profiles.json`、报错对照、文件限制、按症状排查 |
+| [调试与常见错误](docs/Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
 | [兼容性与版本边界](docs/Compatibility.md) | `0.80.0` 支持范围、联机矩阵、存档依赖、旧版本适配 |
 | [常见问题](docs/Faq.md) | 加载失败、复合装甲厚度、覆盖原版、配置项、脚本与联机等 |
 | [术语表](docs/Glossary.md) | AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语 |

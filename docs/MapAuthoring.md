@@ -215,19 +215,9 @@ if __name__ == "__main__":
 
 用法：`python CheckLayout.py Maps/TestFieldLayout.json`。
 
-## 设计检查清单
+## 测试建议
 
-- [ ] `size_m` 在 50~4096 m
-- [ ] `nodes` 至少 2 个，坐标绝对值 ≤ `size_m/2`
-- [ ] 每条 `roads` 的 `a`/`b` 都是有效 `nodes` 下标且不相等，`width >0`
-- [ ] `spawns` 恰好 2 个、都在地图内、不重合
-- [ ] `objective` 恰好 3 个数，`radius >0`
-- [ ] `buildings` 坐标在地图内、尺寸均为正
-- [ ] `props` 有对应 `map.model`，且模型文件存在
-- [ ] 五个必需资源文件都存在、路径安全
-- [ ] 地图 ID 属于本包命名空间
-
-## 测试
+以上规则是游戏校验规则；下面的测试步骤只是建议：
 
 1. 把地图包安装并启用，重启游戏。
 2. 在 **MOD 管理器 → 开发者** 确认 `errors` 无地图相关报错。

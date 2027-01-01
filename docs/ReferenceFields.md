@@ -82,7 +82,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 - 资源字段：包内相对路径且文件存在；图片 `png/jpg/webp`、模型 `glb/gltf`、声音 `ogg/wav/mp3`、`layout` 为 `.json`。
 - `data` 顶层字段值可写 `{"setting": "配置键"}`；非 LOCAL 类型不能引用 `sync: false` 的配置。
 - `template` 只引用 `official.base_lib` 的官方模板；需要在 `dependencies` 中声明 `official.base_lib`。
-- 枚举与非空列表：`incompatible`、`load_before`、`load_after` 的元素必须是合法模组 id；`vehicles`、`hosts` 这类列表必须使用文档中列出的取值。
+- 具体类型的必填项、范围与枚举以[内容条目](Content.md)和各专题页为准；清单字段（`incompatible`、`load_before`、`load_after` 等）见[mod.json 清单](Manifest.md)。
 
 ## 关键校验
 
@@ -129,24 +129,9 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 
 ## 地图 map
 
-完整创建流程、布局示例与排错见[地图与布局](MapAuthoring.md)。
+完整字段规则、布局示例、自检脚本与排错见[地图与布局](MapAuthoring.md)。
 
-`map` 的 `layout`、`heightfield`、`surface_mask`、`minimap`、`preview` 五项必填；`layout` 必须是 `.json` 并满足：
-
-| 字段 | 规则 |
-| --- | --- |
-| `size_m` | 地图边长，50~4096 m |
-| `relief_m` | 高差，有限数，默认 0 |
-| `nodes` | 路网节点 `[[x,z], ...]`，2~4096 个，坐标绝对值 ≤`size_m/2` |
-| `roads` | `[[a,b,width], ...]`，≤8192 条；`a`、`b` 为 `nodes` 下标且不相等；`width >0` |
-| `spawns` | 恰好 2 个 `[x,z]`，都在地图内且不重合 |
-| `objective` | 恰好 3 个数字 `[x,z,radius]`，`radius >0`；不做地图坐标范围校验 |
-| `buildings` | `[[x,z,w,h,d], ...]`，≤512 个，坐标在地图内，`w/h/d` 为正 |
-| `props` | `[[x,z], ...]`，≤512 个，坐标在地图内；需同时配置 `map.model` 才会生成 |
-
-- 除 `roads` 和 `objective` 外，上述坐标的 `[0]`、`[1]` 都必须在 `[-size_m/2, size_m/2]` 内。
-- `heightfield` 的红色通道乘以 `relief_m` 得到地形高度；`surface_mask` 用作地形贴图；`model` 可选，提供时用作 `props` 的实例模型。
-- 地图注册进游戏地图列表，并出现在地图选择界面。
+`map` 的 `layout`、`heightfield`、`surface_mask`、`minimap`、`preview` 五项必填；`layout` 必须是 `.json`。`layout` 顶层包含 `size_m`（50~4096 m）、`relief_m`、`nodes`、`roads`、`spawns`、`objective`、`buildings`、`props`，各字段数量与坐标范围以地图页为准；`heightfield` 的红色通道乘以 `relief_m` 得到地形高度，`surface_mask` 用作地形贴图，`model` 可选且提供时用作 `props` 的实例模型。
 
 ## 按错误定位字段
 

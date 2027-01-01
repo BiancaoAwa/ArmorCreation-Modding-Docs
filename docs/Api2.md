@@ -241,7 +241,9 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 - 标量表：`Dictionary` ≤24 键；键为 ≤48 字符字符串；值为有限数、布尔或 ≤160 字符字符串；不支持嵌套；JSON 序列化 ≤4096 字节。
 - 越权、未知键、嵌套表、超限值都会让设备停止并报错。
 
-## 设备开发完整流程
+## 设备开发步骤建议
+
+以下只是建议步骤，可按项目需要调整：
 
 1. **定接口**：只做数据扩展用 API 1；需要设备/脚本时清单 `api_version` 与 `schema_version` 都写 `2`。
 2. **列功能**：列出要用的内置组件与返回值（如 `display`、`sensor`、`input`），按“按功能选权限”取并集写入 `capabilities`。
@@ -329,76 +331,7 @@ end
 - 只有玩家操控过该设备后，退出时才会写入 `mods/storage/<owner>/<hash>.json`；不要在脚本里直接写路径。
 - 返回值最多 16 个键；返回未声明权限的键（例如没有 `hud` 却返回 `text`）会让设备停止并写入错误。
 
-## 最小 Lua 示例
-
-`mod.json`：
-
-```json
-{
-  "id": "example.rangefinder",
-  "name": "测距仪",
-  "version": "0.1.0",
-  "api_version": 2,
-  "schema_version": 2,
-  "capabilities": ["lua", "hud", "observe"],
-  "script": "scripts/Main.lua",
-  "redistribute": false,
-  "dependencies": { "official.base_lib": ">=1.0.0" }
-}
-```
-
-`content/Device.json`：
-
-```json
-{
-  "type": "device",
-  "id": "example.rangefinder:scope",
-  "op": "add",
-  "data": {
-    "name": "激光测距仪",
-    "category": "观瞄",
-    "model": "Models/Scope.glb",
-    "size_m": [0.15, 0.12, 0.2],
-    "mass_kg": 3.5,
-    "vehicles": ["tank"],
-    "components": [
-      { "type": "display", "text": "测距 {distance}" },
-      { "type": "sensor", "range_m": 300 }
-    ]
-  }
-}
-```
-
-`scripts/Main.lua`：
-
-```lua
-function register(ctx)
-  return {}
-end
-
-function device(ctx)
-  if ctx.event == "tick" then
-    local d = ctx.distance or -1
-    return { text = "测距: " .. tostring(d), bar = 0.5 }
-  end
-  return {}
-end
-```
-
-`Models/Scope.glb` 必须是包内真实存在且通过校验的模型文件；示例路径仅作占位。
-
-## 常见 Lua 错误速查
-
-| 现象 / 报错 | 常见原因 | 处理 |
-| --- | --- | --- |
-| `register 只能返回空表` | `register(ctx)` 返回了非空表 | 只 `return {}`；初始化状态放到设备 `state` 或配置中 |
-| 设备无任何反应 | `device` 函数未定义、大小写不对，或脚本没有在重启后运行 | 确认 `device(ctx)` 为全局函数、包已启用并重启 |
-| `需要权限 xxx` / `拒绝权限 xxx` | 使用了未声明的组件或返回键 | 按“按功能选权限”补齐 `capabilities`，或移除越权用法 |
-| `未声明 emit` | `emit` 的事件没有在 `uses_events` 声明 | 在 `uses_events` 中声明事件 id 与版本 |
-| `继承模式不支持 data.xxx` | 继承弹种写了 `base`、`name`、`mass_kg`、`speed_m_s`、`cost` 之外的非继承字段 | 独立弹种不写 `base`；继承弹种只保留这几个允许字段 |
-| 设备中途停止 | 返回值超过 16 键、值类型/长度错误、嵌套表、未知键 | 只返回文档列出的键；标量表保持扁平并在限制内 |
-| 脚本包不能联机 | 包内含脚本或活动设备组件 | 联机前停用并重启；或改为纯数据包 |
-| 安全启动后包加载失败 | 安全启动跳过了第三方脚本 | 正常启动后重试；确认不是脚本错误 |
+常见脚本报错与排查见[调试与常见错误](Debugging.md)。
 
 ## 预算与运行时限制
 

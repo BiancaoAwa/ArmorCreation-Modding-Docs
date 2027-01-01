@@ -67,7 +67,7 @@ example.pack/
 
 - `id` 必须是 `作者.包名` 格式，目录名与它完全一致。
 - `api_version` 与 `schema_version` 必须同时为 `1`。
-- `game_version` 只写最低兼容下界，不写上界。
+- `game_version` 建议只写最低兼容下界，不写上界；游戏本身按 semver 规则匹配。
 
 ### 2. 写 `content/Armor.json`
 

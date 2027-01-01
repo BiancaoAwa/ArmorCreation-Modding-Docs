@@ -34,10 +34,33 @@
 
 ## 二、配置与启用状态
 
-- 启用状态只记录在 `profiles.json`；包导入后不会自动启用。
+启用状态只记录在 `profiles.json`；包导入后不会自动启用。
+
+```json
+{
+  "enabled": ["official.base_lib", "official.config_ui", "example.pack"],
+  "safe_scripts": false,
+  "profiles": {
+    "默认": ["official.base_lib", "official.config_ui", "example.pack"]
+  },
+  "bindings": {},
+  "device_layout": {}
+}
+```
+
+| 键 | 说明 |
+| --- | --- |
+| `enabled` | 当前启用的模组 id 数组，顺序即加载顺序 |
+| `safe_scripts` | `true` 时跳过第三方脚本，等同安全启动 |
+| `profiles` | 命名组合：`{"组合名": ["id", ...]}`；可在 MOD 管理器 → 组合保存、切换、重命名、删除 |
+| `bindings` | 设备快捷键覆盖：`{"<设备条目id>": "键名"}`，覆盖 `device.key`；须是游戏可识别的按键名，且不能与战斗/界面/通用动作冲突 |
+| `device_layout` | 设备 HUD 面板位置：`{"x": 0~1, "y": 0~1}`；留空用默认右侧位置 |
+
 - 修改 `profiles.json`、切换命名组合、修改 `settings` 配置值、修改快捷键，都需要重启后生效。
+- MOD 管理器顶部的“组合”“草稿”“一键纯净”用于管理组合；切换/保存组合或执行一键纯净后需重启生效。
 - 配置当前值在 `mods/configs/<id>.json`，与 `mod.json` 中的 `settings` 声明分离。
 - `settings` 需要 `official.config_ui` 启用；非 LOCAL 内容不能引用 `sync: false` 的本地配置。
+- 导入整合包不会自动改当前勾选，而是新建“导入组合 YYYY-MM-DD HH:MM:SS”命名组合。
 
 ## 三、安装、升级与恢复
 
@@ -53,9 +76,9 @@
 ### 升级注意
 
 - 同一 `id` 的新版本覆盖安装，旧版本备份用于回滚。
-- 旧存档记录 `mod_dependencies` 与 `mod_chain`；升级时不要改已有条目的 `id`。
-- 若新版本引用新依赖或更高版本的依赖，同步更新 `dependencies` 的版本下界。
-- 升级后检查 **开发者 → errors/stats**，并在旧存档载具上确认模组条目仍可读取。
+- 旧存档记录 `mod_dependencies` 与 `mod_chain`；建议升级时保留已有条目的 `id`。
+- 若新版本引用新依赖或更高版本的依赖，建议同步更新 `dependencies` 的版本下界。
+- 建议升级后检查 **开发者 → errors/stats**，并在旧存档载具上确认模组条目仍可读取。
 
 ### 升级变更的影响
 
@@ -70,10 +93,7 @@
 
 ### 离线包体规则
 
-- 允许扩展名：`json`、`png`、`jpg`、`webp`、`ogg`、`wav`、`mp3`、`glb`、`gltf`；脚本仅 `scripts/*.lua`。
-- 路径 ≤168 字符；禁止 `..`、`\`、`:`、Windows 保留名、非法字符；不允许重复路径、链接目录、加密 zip。
-- 单文件 ≤40 MiB；JSON ≤4 MiB；整包解压 ≤128 MiB；zip 条目 ≤2048；一次最多导入 64 个包，合计解压 ≤192 MiB。
-- 所有 JSON 必须 UTF-8 无 BOM；Lua 必须 UTF-8、无 BOM、无 NUL，≤65536 字节。
+扩展名、路径、文件大小、JSON/Lua 编码与导入包体上限见[打包与发布](ToolsAndRelease.md)。安装与恢复仍按上面的导入流程执行。
 
 ## 四、组合与整合包
 
@@ -125,12 +145,4 @@
 
 ## 八、启动问题定位
 
-| 阶段 | 症状 | 先检查 |
-| --- | --- | --- |
-| 清单校验 | 包在列表里但不可启用 | `id`、`api_version`/`schema_version`、`game_version` |
-| 依赖解析 | 报“循环依赖或排序冲突”或依赖缺失 | `dependencies`、`load_before`、`load_after` |
-| 内容加载 | 包已启用但条目不存在 | `errors` 第一条、`content/patches` 路径、命名空间 |
-| 资源校验 | 报“资源缺失” | `preview`、模型、贴图、声音、`layout` 文件 |
-| 脚本加载 | API 2 设备无反应 | `lua` 权限、`script`、`register` 返回、`handler` 函数 |
-| 运行时 | 设备中途停止 | 返回键权限、值类型/长度、标量表限制、每帧预算 |
-| 存档 | 受保护草稿或缺件 | 依赖链、条目 id 是否改动、重新启用对应包 |
+启动、依赖、资源、脚本与存档问题的排查见[调试与常见错误](Debugging.md)。

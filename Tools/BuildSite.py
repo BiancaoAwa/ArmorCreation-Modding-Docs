@@ -47,16 +47,16 @@ NAV_GROUPS = [
     (
         "API 2 与 Lua",
         [
-            ("Api2", "API 2 与 Lua", "能力声明、条目契约、内置组件、Lua 运行时、返回值与预算。"),
+            ("Api2", "API 2 与 Lua", "能力声明、条目契约、内置组件、Lua 运行时与预算。"),
             ("Api2Recipes", "API 2 实战配方", "独立导弹与发射架、旋转测距仪、事件广播三套完整示例。"),
         ],
     ),
     (
         "工具与维护",
         [
-            ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、安装升级、组合、存档保护与联机切换。"),
-            ("ToolsAndRelease", "打包与发布", "ModKit、.aemod、.aemodpack、版本规则与发布检查清单。"),
-            ("Debugging", "调试与常见错误", "诊断入口、profiles.json、报错对照、文件限制与症状排查。"),
+            ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、profiles.json、安装升级、组合、存档保护与联机切换。"),
+            ("ToolsAndRelease", "打包与发布", "ModKit、.aemod、.aemodpack、包体规则与发布建议。"),
+            ("Debugging", "调试与常见错误", "诊断入口、profiles.json 引用、报错对照与症状排查。"),
             ("Compatibility", "兼容性与版本边界", "0.80.0 支持范围、联机矩阵、存档依赖与旧版本适配。"),
             ("Faq", "常见问题", "加载失败、复合装甲厚度、覆盖原版、配置项、脚本与联机。"),
             ("Glossary", "术语表", "AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语。"),

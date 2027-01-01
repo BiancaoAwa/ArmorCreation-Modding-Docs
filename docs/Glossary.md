@@ -11,11 +11,11 @@
 | 包标识 | id | `作者.包名` 形式的小写标识，如 `example.pack`、`other.armor` |
 | 清单 | manifest | 模组根目录的 `mod.json` |
 | 版本 | version | 模组的 `x.y.z` 三段版本号，各包独立维护 |
-| 游戏版本约束 | game_version | semver 规则字符串，只写最低兼容下界，如 `>=0.71.0` |
+| 游戏版本约束 | game_version | semver 规则字符串，建议写最低兼容下界，如 `>=0.71.0` |
 | API 1 | API 1 data pack | 只能改数据条目的模组接口，`api_version=1`、`schema_version=1` |
 | API 2 | API 2 data / Lua pack | 支持设备、发射架、独立弹种、组件、服务、事件和 Lua 的接口，`api_version=2`、`schema_version=2` |
 | schema | schema version | 数据结构版本；必须与 `api_version` 相同 |
-| 命名空间 | namespace | 条目 `id` 冒号前的部分，例如 `other.armor:rha` 中的 `other.armor` |
+| 命名空间 | namespace | 条目 `id` 冒号前的部分，例如 `example.pack:duplex_steel` 中的 `example.pack` |
 | 官方包 | official package | `official.base_lib`、`official.config_ui`、`official.compat_pack` 三个内置包，不占 `installed` |
 
 ## 清单与配置

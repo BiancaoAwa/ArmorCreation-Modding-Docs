@@ -22,31 +22,7 @@
 | `kinds` | 条目类型统计 |
 | `stats` | 模组统计 |
 
-## profiles.json
-
-```json
-{
-  "enabled": ["official.base_lib", "official.config_ui", "example.pack"],
-  "safe_scripts": false,
-  "profiles": {
-    "默认": ["official.base_lib", "official.config_ui", "example.pack"]
-  },
-  "bindings": {},
-  "device_layout": {}
-}
-```
-
-| 键 | 说明 |
-| --- | --- |
-| `enabled` | 启用的模组 id 数组，顺序即加载顺序 |
-| `safe_scripts` | `true` 时跳过第三方脚本 |
-| `profiles` | 命名组合：`{"组合名": ["id", ...]}`；可在 MOD 管理器 → 组合保存、切换、重命名、删除 |
-| `bindings` | 设备快捷键覆盖：`{"<设备条目id>": "键名"}`；覆盖 `device.key`，须是游戏可识别的按键名，且不能与战斗/界面/通用动作冲突 |
-| `device_layout` | 设备 HUD 面板位置：`{"x": 0~1, "y": 0~1}`；留空用默认右侧位置 |
-
-- 改包、换包、切换启用组合、修改配置、修改快捷键后都要重启。
-- MOD 管理器顶部的“组合”“草稿”“一键纯净”用于管理组合；切换/保存组合或执行一键纯净后需重启生效。
-- 导入整合包不会自动改当前勾选，而是新建“导入组合 YYYY-MM-DD HH:MM:SS”命名组合。
+`profiles.json` 的字段与生效时机见[加载、安装与生命周期](LoadOrderAndLifecycle.md)。
 
 ## 常见报错
 
@@ -115,13 +91,7 @@ Copy-Item -LiteralPath (Join-Path $mods 'configs') -Destination $out -Recurse -E
 
 ## 文件与包体限制
 
-- 允许扩展名：`json`、`png`、`jpg`、`webp`、`ogg`、`wav`、`mp3`、`glb`、`gltf`；脚本只允许 `scripts/` 下的 `.lua`。
-- 路径 ≤168 字符；不能含 `..`、`\`、`:`；每段不能为空、不能以 `.` 开头或结尾、不能有首尾空白；不能是 Windows 保留名（`CON/PRN/AUX/NUL/COM0-9/LPT0-9`）；不能含 `<>:"|?*` 等非法字符。
-- 单文件 ≤40 MiB；单个 `.json` ≤4 MiB；整包解压合计 ≤128 MiB；zip 条目 ≤2048。
-- 一次最多导入 64 个包，解压合计 ≤192 MiB。
-- 所有 JSON 必须是 UTF-8 无 BOM 且可解析；Lua ≤65536 字节，UTF-8、无 NUL、无 BOM，且能被内置 Lua 编译。
-- zip 不接受加密、重复路径、链接目录、非法路径或超预算条目；安装前先解压到临时目录，校验通过后才移入 `installed/<id>/`。
-- `-- --mod-report` 输出的 `diagnostics.json` 是可覆盖的诊断文件，不是模组包内容。
+扩展名、路径、文件大小、编码与导入包体限制见[打包与发布](ToolsAndRelease.md)。`-- --mod-report` 输出的 `diagnostics.json` 是可覆盖的诊断文件，不是模组包内容。
 
 ## 按症状排查
 
@@ -170,7 +140,9 @@ Copy-Item -LiteralPath (Join-Path $mods 'configs') -Destination $out -Recurse -E
 - 重新启用对应模组可恢复；
 - 或使用“移除缺件并另存”放弃缺失内容。
 
-## 最小测试矩阵
+## 测试建议
+
+以下测试项只是建议，可按模组类型增减：
 
 | 场景 | 操作 |
 | --- | --- |

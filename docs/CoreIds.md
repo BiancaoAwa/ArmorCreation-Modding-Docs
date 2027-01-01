@@ -9,10 +9,10 @@
 | 场景 | 写法 | 示例 |
 | --- | --- | --- |
 | `base` 字段 | 必须带 `core:` | `"base": "core:rolled"` |
-| 复合装甲层材料 | `core:`、无前缀核心 id 或模组材料 | `"material": "core:ceramic"`、`"material": "ceramic"`、`"material": "other.armor:rha"` |
+| 复合装甲层材料 | `core:`、无前缀核心 id 或模组材料 | `"material": "core:ceramic"`、`"material": "ceramic"`、`"material": "other.armor:steel_panel"` |
 | 补丁/替换/删除原版 | 必须带 `core:` | `"id": "core:rolled"` |
 | 发射架/弹种接口匹配 | 可带 `core:` 或无前缀核心 id | `allow`、`deny`、`interface` |
-| 模组条目 | `<包id>:<条目名>` | `"id": "other.armor:steel_675"` |
+| 模组条目 | `<包id>:<条目名>` | `"id": "other.armor:steel_panel"` |
 
 无前缀写法只适用于接口明确允许的引用字段；`base` 和条目操作 id 都应带 `core:`。
 

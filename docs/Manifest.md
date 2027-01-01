@@ -98,7 +98,7 @@
 | `>=0.71.0 <0.90.0` | 同时满足两个条件 |
 | `^0.76.0` | 0.76.x 兼容范围 |
 
-规则：只写不低于接口基线的下界，**不写上界**。本机版本不满足时包不会加载。
+建议只写不低于接口基线的下界，例如 `>=0.71.0`，不写上界；游戏本身按 semver 规则匹配，不满足时报错。`0.80.0` 的接口基线见[兼容性与版本边界](Compatibility.md)。
 
 ### dependencies 与 optional_dependencies
 
@@ -109,7 +109,7 @@
     "other.armor": ">=0.2.1"
   },
   "optional_dependencies": {
-    "other.partexpansion": ">=0.1.0"
+    "other.compat": ">=0.1.0"
   }
 }
 ```
@@ -221,20 +221,9 @@
 
 三个官方包都位于游戏 `res://mods/official/`，不属于第三方安装目录。
 
-### 配置项常见错误
+### 清单排查顺序
 
-| 错误 | 原因 | 修正 |
-| --- | --- | --- |
-| `配置项需要 official.config_ui` | 写了 `settings`，但未启用配置界面包 | 启用 `official.config_ui` 后重启 |
-| `字段无效` / 配置键报错 | 配置键不是 `^[a-z][a-z0-9_]*$`，如含大写、连字符或点 | 改为小写字母、数字、下划线，首字符为字母 |
-| 配置项类型非法 | `type` 不在 `bool/text/choice/number` 中 | 使用四种内置类型之一 |
-| `default` 校验失败 | `text` 超 128 字符、`choice` 不在 `options` 中、`number` 不在 `min~max` 内 | 让默认值满足对应约束 |
-| `step` 非法 | `number` 的 `step ≤0` 或不是有限数 | 改为有限正数，默认 `1` |
-| `同步内容不可引用本地配置` | `sync: false` 的配置被非 LOCAL 条目引用 | 改为 `sync: true`，或只在 LOCAL 条目中使用 |
-
-### 清单校验顺序
-
-排查 `mod.json` 时按以下顺序看，前一步失败时不会进入后续加载：
+以下为建议排查顺序，不是严格分阶段的加载流程：
 
 1. JSON 是否 UTF-8 无 BOM 且可解析。
 2. `id` 是否合法、目录名是否与 `id` 一致、是否误用 `official.` 前缀。
@@ -244,6 +233,8 @@
 6. `load_before`、`load_after` 是否与依赖形成环。
 7. `settings` 是否合法、`official.config_ui` 是否启用。
 8. API 2 的 `capabilities`、`script` 是否成对，`uses_services` / `uses_events` 是否可解析。
+
+具体报错对照见[调试与常见错误](Debugging.md)。
 
 ## API 2 额外字段
 
@@ -286,15 +277,5 @@
 - API 1 清单里出现 `capabilities` 或 `script` 会被拒绝。
 - `uses_services` / `uses_events` 的 key 形如 `^[a-z0-9_.]+:[A-Za-z0-9_.-]+$`，版本值必须合法且目标存在、未删除、版本满足。
 - `component`/`service` 声明包必须有 `script`，且 `requires` 中的权限必须已被本包 `capabilities` 覆盖。
-
-## 常见清单错误
-
-| 错误 | 原因 |
-| --- | --- |
-| `mod.json 缺少有效的作者.包名` | `id` 不合规或用了 `official.` 前缀 |
-| `mod.json 需要 API / Schema 1 或 2，版本必须一致` | 两者不等或不是 1/2 |
-| `循环依赖或排序冲突` | `dependencies`、`load_before`、`load_after` 成环 |
-| `脚本与 lua 权限必须同时声明` | 只写了 `script` 或只写了 `lua` |
-| `配置项需要 official.config_ui` | 写了 `settings` 但未启用 `official.config_ui` |
 
 完整示例见 `examples/ExampleArmorPack/mod/mod.json`。

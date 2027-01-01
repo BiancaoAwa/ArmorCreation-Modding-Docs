@@ -105,9 +105,9 @@
     "name": "外部材料复合层",
     "shell_mm": 0,
     "layers": [
-      { "material": "other.armor:hha", "thickness_mm": 30 },
-      { "material": "other.armor:alumina_99", "thickness_mm": 60 },
-      { "material": "other.armor:rha", "thickness_mm": 40 }
+      { "material": "other.armor:steel_panel", "thickness_mm": 30 },
+      { "material": "other.armor:ceramic_core", "thickness_mm": 60 },
+      { "material": "other.armor:backing_plate", "thickness_mm": 40 }
     ]
   }
 }
@@ -193,7 +193,7 @@
 ```json
 {
   "type": "armor",
-  "id": "other.armor:rha",
+  "id": "other.armor:steel_panel",
   "op": "patch",
   "data": {
     "durability": 1.02
@@ -205,7 +205,7 @@
 
 ## 7. 最小 API 2 测距仪
 
-完整示例见 [API 2 与 Lua](Api2.md) 的“最小 Lua 示例”。关键点：
+完整示例见 [API 2 实战配方](Api2Recipes.md) 的“配方 2：旋转测距仪”。关键点：
 
 - `api_version` 与 `schema_version` 都是 `2`；
 - `capabilities` 包含 `lua`、`hud`、`observe`；
