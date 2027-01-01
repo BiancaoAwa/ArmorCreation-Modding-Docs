@@ -19,10 +19,10 @@
 `base` 只接受 `core:` 原版 id。模组材料只能作为复合装甲的 `layers[].material` 等引用，不能作为 `base`。
 
 **复合装甲引用别的模组材料，为什么报“缺少材料”或“未声明依赖”？**
-先确认目标材料 `id` 没拼错并且目标模组已启用；跨包引用必须在 `dependencies` 写入目标包及版本，例如 `"other.armor": ">=0.2.1"`。`optional_dependencies` 只表示可选，不提供修改权限，也可能未安装。
+报“缺少材料”时，先确认目标材料 id 没拼错（原版写 `core:`，模组写完整 `<包id>:<条目名>`）且目标模组已启用并在本包之前加载；建议在 `dependencies` 写入目标包及版本以保证顺序。报“未声明依赖”通常是因为 `patch`/`replace`/`remove` 了其他包的条目，或 `uses_services`/`uses_events` 引用了其他包，这些情况必须写入 `dependencies`；`optional_dependencies` 只表示可选，不提供修改或服务引用授权，也可能未安装。
 
 **为什么引用别的模组报“未声明依赖”？**
-跨包引用或修改必须在 `dependencies` 写入目标包及版本；`optional_dependencies` 只表示可选，不提供修改权限。要改可选依赖的条目时，把它挪到 `dependencies`。
+跨包修改条目（`patch`/`replace`/`remove`）或 `uses_services`/`uses_events` 引用必须在 `dependencies` 写入目标包及版本；`optional_dependencies` 只表示可选，不提供修改权限。要改可选依赖的条目时，把它挪到 `dependencies`。
 
 **`composite` 和 `plate` 怎么选？**
 多种材料按层叠加、含陶瓷/间隙/背板，用 `composite`；车间里披挂的整块附加板且厚度不超过 150 mm，用 `plate`。单种新材料用 `armor`；只想复用已有材料做一层，直接写进 `composite.layers`，不要复制成新的 `armor`。
@@ -94,7 +94,7 @@
 不能。`vehicles` 包含 `helicopter` 时 `power` 不能为 `electric`，只能取 `none` 或 `engine`。
 
 **`device.key` 怎么填？快捷键冲突怎么办？**
-`key` 不超过 24 字符，且必须是游戏能识别的按键名。若想覆盖按键而不改模组，在 `profiles.json` 的 `bindings` 中用 `{"<设备条目id>": "键名"}` 覆盖 `device.key`；覆盖键不能与战斗、界面或通用动作冲突。
+`key` 不超过 24 字符，且必须是游戏能识别的按键名；声明 `key` 还必须在 `capabilities` 中包含 `input`，否则报“缺少 input 权限”。若想覆盖按键而不改模组，在 `profiles.json` 的 `bindings` 中用 `{"<设备条目id>": "键名"}` 覆盖 `device.key`；覆盖键不能与战斗、界面或通用动作冲突。按键冲突或与其他设备重复时不会注册热键，HUD 按钮仍可用并显示“按键冲突 · ”。
 
 **同一个 API 2 包里，`missile` 和 `launcher` 能用同一个 id 吗？**
 不能。同一 API 2 模组里，`missile` 与 `launcher` 不能共用同一个 id，请给发射架和弹种分别取不同的条目名。
@@ -106,7 +106,7 @@
 `ctx` 是每次调用重新构造的表。会话内状态用返回表的 `state`，下次从 `ctx.state` 读取；跨会话保存用 `save`/`ctx.saved` 并声明 `persist` 权限。
 
 **`display` 组件和脚本返回的 `text` 谁生效？**
-`display` 组件带有 `{distance}`/`{angle}` 占位符时会覆盖脚本返回的 `text`；不需要占位符时，可以由脚本返回 `text` 控制显示内容。
+每帧 `tick` 先执行 `display`（写入带占位符的文本），再执行脚本；脚本返回的 `text` 会覆盖 `display` 的结果。因此要保留 `display` 的 `{distance}`/`{angle}` 文本，就不要返回 `text`；要由脚本动态控制显示则返回 `text` 即可。
 
 **为什么 `save` 返回了却没有写入文件？**
 `save` 需要 `persist` 权限，并且只有玩家操控过该设备后，退出时才会写入 `mods/storage/<owner>/<hash>.json`；`save` 只接受标量表，嵌套表或超限会在校验阶段停掉设备。

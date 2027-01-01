@@ -41,13 +41,13 @@
 | --- | --- | --- |
 | `authors` | 字符串数组 | 作者列表 |
 | `tags` | 字符串数组 | 标签 |
-| `preview` | 字符串 | 包内 `png/jpg/webp` 相对路径，文件必须存在 |
+| `preview` | 字符串 | 包内 `png/jpg/webp`（扩展名小写）相对路径，文件必须存在 |
 | `game_version` | 字符串 | semver 规则，默认 `*`；本机游戏版本必须满足 |
 | `category` | 字符串 | 分类 |
 | `description` | 字符串 | 简介 |
 | `changelog` | 字符串 | 更新日志 |
 | `dependencies` | 对象 | 强依赖：`{ "作者.包": ">=1.0.0" }` |
-| `optional_dependencies` | 对象 | 可选依赖：已安装才检查版本 |
+| `optional_dependencies` | 对象 | 可选依赖：未启用/未安装不报错；与组合同时启用时检查版本并参与加载顺序 |
 | `incompatible` | 字符串数组 | 互斥模组 id，同时启用会报冲突 |
 | `load_before` | 字符串数组 | 本包排在列表中的包之前 |
 | `load_after` | 字符串数组 | 本包排在列表中的包之后 |
@@ -82,7 +82,7 @@
 }
 ```
 
-- `preview` 指向的文件必须存在，且只能是 `png/jpg/webp`；实际包中若没有预览图，请删除 `preview` 字段，不要保留占位路径。
+- `preview` 指向的文件必须存在，且只能是 `png/jpg/webp`（扩展名小写）；实际包中若没有预览图，请删除 `preview` 字段，不要保留占位路径。
 - `dependencies` 等对象不使用时可以省略，不要写错类型（例如把数组写成字符串）。
 - `assets_redirects` 的 key 固定以 `res://assets/` 开头，value 必须是包内相对路径且扩展名相同。
 - 路径与文件名使用 ASCII 字母、数字、下划线和短横线；自定义文件建议 PascalCase，避免空格与 Windows 保留名。
@@ -96,7 +96,8 @@
 | `*` | 任意版本（默认） |
 | `>=0.71.0` | 0.71.0 及以上 |
 | `>=0.71.0 <0.90.0` | 同时满足两个条件 |
-| `^0.76.0` | 0.76.x 兼容范围 |
+| `^0.76.0` | 0.76.x 且不低于 0.76.0 |
+| `^0.0.3` | 必须完全等于 0.0.3 |
 
 建议只写不低于接口基线的下界，例如 `>=0.71.0`，不写上界；游戏本身按 semver 规则匹配，不满足时报错。`0.80.0` 的接口基线见[兼容性与版本边界](Compatibility.md)。
 
@@ -114,10 +115,10 @@
 }
 ```
 
-- `dependencies` 中的包必须全部安装且版本满足，否则阻止加载。
-- `optional_dependencies` 只在已安装时检查版本；未安装不报错。
-- API 2 的版本值必须是合法版本规则（`*`、比较式或 `^`）；API 1 只要求字符串。
-- 跨包修改或引用其他包的条目，目标必须在 `dependencies` 中声明；`optional_dependencies` 不算修改授权。
+- `dependencies` 中的包必须全部安装、启用且版本满足，否则阻止加载（报“缺少前置模组”或“前置版本不符”）。
+- `optional_dependencies` 未启用或未安装时不报错；与当前组合同时启用时会检查版本并参与加载顺序，版本不满足报“前置版本不符”；它也不提供修改其他包的授权。
+- API 2 的依赖键必须是合法模组 id，版本值必须是合法版本规则（`*`、比较式或 `^`），且不能把本包自身写入 `dependencies` 或 `optional_dependencies`（报“前置声明错误”）；API 1 的版本值只要求是字符串。
+- 跨包修改条目（`patch`/`replace`/`remove`）强制要求目标在 `dependencies` 中声明；字段引用其他包条目（如 `composite.layers[].material`）只要求目标已加载，建议声明 `dependencies` 以保证顺序。
 - 引用官方模板 `official.base_lib` 时，要在 `dependencies` 中声明 `official.base_lib`。
 
 ### load_before 与 load_after
@@ -253,7 +254,7 @@
 | 字段 | 规则 |
 | --- | --- |
 | `capabilities` | 数组，元素取自 `lua`、`input`、`hud`、`observe`、`animate`、`sound`、`fx`、`events`、`persist`、`impulse`、`fire` |
-| `script` | 路径 `scripts/` 前缀 + `.lua` 后缀，文件存在且 ≤64 KiB；必须与 `lua` 权限同时声明或同时不声明 |
+| `script` | 路径 `scripts/` 前缀 + `.lua` 后缀，文件存在且 ≤64 KiB；包内只能有这一份 `.lua`，其他 `scripts/*.lua` 会被拒绝；必须与 `lua` 权限同时声明或同时不声明 |
 | `redistribute` | 布尔，默认 `false`；为 `true` 时导出整合包才会把本包打进子包 |
 | `uses_services` | `{ "作者.包:服务id": ">=1.0.0" }`，只能引用自己或 `dependencies` 包声明的服务 |
 | `uses_events` | `{ "作者.包:事件id": ">=1.0.0" }`，只能引用自己或 `dependencies` 包声明的事件 |

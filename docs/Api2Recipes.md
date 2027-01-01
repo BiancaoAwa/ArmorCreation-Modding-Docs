@@ -177,7 +177,7 @@ end
 要点：
 
 - 需要的权限正好覆盖组件与返回键：`switch` → `input`，`rotate` → `animate`，`sensor`/`query` → `observe`，`display`/`text`/`bar` → `hud`，脚本本身需要 `lua`。
-- `display` 写有 `{distance}` 占位符时会覆盖脚本返回的 `text`；脚本仍可返回 `text` 作为没有 `display` 时的兜底。
+- 脚本返回的 `text` 会覆盖 `display` 的占位符文本（每帧先执行 `display`，再提交脚本返回值）；若想让 `display` 的 `{distance}` 结果直接显示，脚本就不要返回 `text`。
 - `query` 只在 `input` 或 `tick` 且设备在线时生效；每物理帧所有设备合计最多 8 次测距，范围夹取 0.1~1200 m。
 - `rotate` 的 `speed` 是度/秒，运行时会夹取到 ±360；`sensor.range_m` 默认 250，运行时夹取 0.1~1200。
 - 如果改成直升机可用，要把 `vehicles` 改为 `["helicopter"]` 或加入 `"helicopter"`、`mounts` 包含 `"airframe"`，并且 `power` 不能是 `"electric"`。

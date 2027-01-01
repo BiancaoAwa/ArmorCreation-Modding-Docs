@@ -18,9 +18,9 @@
 | `active` | 当前激活/启用的模组 |
 | `errors` | 加载、字段、资源、依赖、脚本等错误 |
 | `safe` | 是否为安全启动，或上次启动未完整结束触发的保护模式 |
-| `scripts` | 脚本加载/运行统计 |
-| `kinds` | 条目类型统计 |
-| `stats` | 模组统计 |
+| `scripts` | 已成功注册脚本的包 id 列表 |
+| `kinds` | 已加载的条目类型名列表 |
+| `stats` | 各包脚本运行统计（`calls`、`usec`、`peak_bytes`、`faults`、`limits`、`logs`） |
 
 `profiles.json` 的字段与生效时机见[加载、安装与生命周期](LoadOrderAndLifecycle.md)。
 
@@ -47,8 +47,11 @@
 | `配置项需要 official.config_ui` | 写了 `settings`，但未启用 `official.config_ui` | 启用 `official.config_ui` 或移除 `settings` |
 | `循环依赖或排序冲突` | `dependencies`、`load_before`、`load_after` 形成环，或包互相要求排在对方之前 | 检查依赖图，去掉反向约束或拆包 |
 | `同步内容不可引用本地配置` | 非 LOCAL 条目引用了 `sync: false` 的配置项 | 把该配置改为 `sync: true`，或改用本地内容类型 |
-| `缺少材料` | `composite.layers[].material` 拼错，或目标材料未安装/未启用/被删除 | 核对材料 id 与加载顺序，优先写完整 `core:` id |
+| `缺少材料` | `composite.layers[].material` 拼错、漏写 `core:` 或写成无前缀核心 id，或目标材料未加载/被启用顺序排除/被移除 | 核对材料 id 与加载顺序，必须写 `core:` 或完整模组材料 id |
 | `装甲板超出车间尺寸` | `plate` 的宽、高或厚超过上限 | 宽 ≤7.1 m、高 ≤3.9 m、厚 ≤150 mm；超厚多层结构改用 `composite` |
+| `未授权或过大的 Lua 脚本` | `scripts/` 下存在 `manifest.script` 之外的 `.lua`，或脚本超过 64 KiB | 每个包只保留 `manifest.script` 指定的那一份脚本，并压到 ≤65536 字节 |
+| `缺少前置模组 xxx` / `前置版本不符 xxx` | 前置未安装/未启用，或版本不满足规则 | 安装并启用前置，核对版本规则 |
+| `前置声明错误 xxx` | API 2 依赖 id/版本规则非法，或依赖了本包自身 | 改为合法依赖 id 与版本规则，移除自依赖 |
 
 ### API 2 / Lua 常见报错
 
@@ -57,7 +60,7 @@
 | `register 只能返回空表` | `register(ctx)` 返回了非空表 | 只 `return {}` |
 | `继承模式不支持 data.xxx` | 继承弹种写了不允许的字段 | 继承弹种只保留 `base/name/mass_kg/speed_m_s/cost` |
 | `需要权限 xxx` | 使用组件或返回键所需权限未在 `capabilities` 声明 | 补齐权限清单 |
-| `拒绝权限 xxx` | `requires` 或返回键使用了本包未声明权限 | 同步 `capabilities` 与组件定义 |
+| `拒绝权限 xxx` | 运行时可用权限是脚本提供方包与宿主设备包 `capabilities` 的交集；返回键或组件所需权限不在交集内 | 在提供方包与宿主设备包同步补齐 `capabilities` 与组件 `requires` |
 | `未声明 emit` | 广播的事件没有在 `uses_events` 声明 | 在 `uses_events` 写入事件 id 与版本 |
 | `功能脚本仅支持离线模式，请停用并重启后联机` | 包内含 Lua 脚本时尝试联机 | 联机前停用脚本包并重启 |
 | `活动设备组件仅支持离线模式，请停用并重启后联机` | 设备含活动组件时尝试联机 | 联机前停用相关包并重启 |

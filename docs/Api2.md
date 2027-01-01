@@ -21,7 +21,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 
 - `capabilities` 元素只能取自下表；写了未声明的能力对应的返回键或组件，会报“需要权限 xxx”或“拒绝权限 xxx”。
 - 声明 `lua` 时必须有 `script`；没有 `lua` 时不能写 `script`。
-- `script` 必须是 `scripts/` 下的 `.lua`，≤64 KiB，UTF-8、无 BOM、无 NUL，能被内置 Lua 编译。
+- `script` 必须是 `scripts/` 下的 `.lua`，≤64 KiB，UTF-8、无 BOM、无 NUL，能被内置 Lua 编译；包内只能包含 `script` 指定的这一份 `.lua`，其他 `scripts/*.lua` 会被拒绝（“未授权或过大的 Lua 脚本”）。
 - `redistribute` 默认 `false`；只有为 `true` 时，导出整合包才会把本包打进子包。
 - `uses_services` / `uses_events` 写 `{ "作者.包:服务或事件id": ">=1.0.0" }`；只能引用自己包或 `dependencies` 中声明的服务/事件，且目标存在、未删除、版本满足。
 - 含 Lua 脚本或活动设备组件的模组只能离线；无脚本、无活动设备组件的 API 2 数据包可联机。
@@ -101,7 +101,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `ports` | 1~16 个 `[x,y,z]` 挂点，每个分量绝对值 ≤20 |
 | `hosts` | 仅 `hull` / `turret`；显式填写必须非空；省略默认允许 `hull`、`turret` |
 | `phase` | 整数且 ≤2 |
-| `allow` / `deny` / `interface` | 发射架/弹种适配：`deny` 优先，其次 `allow` 命中或 `interface` 相同 |
+| `allow` / `deny` / `interface` | 发射架/弹种适配：双方 `deny` 任一命中即拒绝；否则任一方 `allow` 命中或 `interface` 相同即接受 |
 
 ### device
 
@@ -114,10 +114,10 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `collision_m` | 若写，每维 0.001~40 |
 | `center_m` | 若写，每维绝对值 ≤20 |
 | `mounts` | 省略时允许 `hull`、`turret`、`airframe`；显式填写必须非空且 ⊆ 这三者；含 `tank` 时须包含 `hull` 或 `turret`；含 `helicopter` 时须包含 `airframe` |
-| `power` | `none` / `engine` / `electric`，默认 `none`；`vehicles` 含 `helicopter` 时不能为 `electric` |
+| `power` | `none` / `engine` / `electric`，默认 `none`；`vehicles` 含 `helicopter` 时不能为 `electric`；非 `none` 时在线还要求引擎运转或电力在线 |
 | `period_s` | 0.05~10，默认 0.2 |
 | `components` | 最多 12 个 |
-| `key` | ≤24 字符，且是游戏可识别的按键名 |
+| `key` | ≤24 字符，且是游戏可识别的按键名；声明 `key` 必须在 `capabilities` 中包含 `input`，否则报“缺少 input 权限” |
 | `enabled` | 布尔 |
 | `action` | 字符串 |
 | `sound` | 扩展名必须 `ogg/wav/mp3` |
@@ -151,8 +151,9 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `output` | 把 `distance`/`angle` 输出给同包或依赖包事件脚本读取 | `events` | — |
 
 - `speed`、`range_m`、`cone_deg` 写了就必须是有限数字；`text` 写了就必须是 ≤128 字符字符串，否则报错。
-- `display` 会覆盖脚本返回的 `text`（带 `{distance}`/`{angle}` 占位符时）；脚本也可以自己返回 `text`。
-- 自定义组件项：`{"type": "<作者.包>:<组件id>", "version": ">=1.0.0", "params": { ... }}`；组件必须存在、未删除、属于本包或 `dependencies` 包、版本满足、`params` 通过该组件的 `fields` 校验，其 `requires` 权限也必须在当前包 `capabilities` 中。
+- 内置组件在每帧 `tick` 时先执行，随后执行脚本并提交脚本返回值：`display` 先写入占位符替换后的文本，脚本返回的 `text` 会覆盖它。`{distance}` 命中显示 `%.1f m`、未命中显示 `—`，`{angle}` 显示四舍五入后的整数角度。
+- 自定义组件项：`{"type": "<作者.包>:<组件id>", "version": ">=1.0.0", "params": { ... }}`；组件必须存在、未删除、属于本包或 `dependencies` 包、版本满足、`params` 通过该组件的 `fields` 校验，其 `requires` 权限也必须在当前包 `capabilities` 中；运行时自定义组件实际可用权限是提供方包与宿主设备包 `capabilities` 的交集，`requires` 里的每项两边都要声明。
+- `rotate`/`yaw`/`sensor`/`force` 依赖设备模型节点树里的 `DeviceAxis` 子节点；缺少它时旋转、测距与冲量不生效（`sensor` 距离保持 `-1`）。
 
 ## Lua 运行时
 
@@ -215,6 +216,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 
 - `fire` / `force` 动作只在 `input` 或 `tick`、设备在线、平台为 `tank` 且当前由玩家操控时可用；直升机上不可用。
 - 只有在线时 `yaw/text/bar/query/output/emit/sound/fx/force/fire` 才会生效；`state/save/log/enabled` 离线也可写。
+- 设备按键与战斗快捷键或前面设备冲突时不会注册热键，HUD 按钮仍可用并显示“按键冲突 · ”。
 
 ### 返回值
 
@@ -232,13 +234,14 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `query` | 数字 | `observe` | 主动测距，>0 触发，范围夹取 0.1~1200 m；每物理帧所有设备合计最多 8 次 |
 | `output` | 标量表 | `events` | 写入 `output` 供本包/依赖包脚本读取 |
 | `emit` + `payload` | 事件 id + 表 | `events` | 广播同包事件；事件 id 须在 `uses_events` 声明；`payload` 须满足事件 `fields`；挂起事件 ≤32 |
-| `service` + `args` | 服务 id + 表 | — | 调用 `uses_services` 声明的服务；`args` 须满足服务 `fields`；结果进下次调用的 `ctx.reply` |
+| `service` + `args` | 服务 id + 表 | — | 调用 `uses_services` 声明的服务；`args` 须同时满足标量表限制和服务 `fields`；服务 handler 必须返回合法标量表，结果进下次调用的 `ctx.reply` |
 | `sound` | 布尔 | `sound` | 触发 `device.sound`；与 `fx` 共用 0.4 秒冷却 |
 | `fx` | 布尔 | `fx` | 触发闪光特效；与 `sound` 共用 0.4 秒冷却 |
 | `force` | 数字 | `impulse` | 沿设备朝向对车体施加冲量，夹取 ±250，0.25 秒冷却 |
 | `fire` | 布尔 | `fire` | 触发主武器开火，0.2 秒冷却 |
 
 - 标量表：`Dictionary` ≤24 键；键为 ≤48 字符字符串；值为有限数、布尔或 ≤160 字符字符串；不支持嵌套；JSON 序列化 ≤4096 字节。
+- `emit` 的 `payload` 与 `service` 的 `args` 也要先通过标量表限制，再通过对应事件/服务的 `fields` 校验；`service` 处理器返回非标量表会报“<服务id> 服务异常 返回值无效”并停掉设备。
 - 越权、未知键、嵌套表、超限值都会让设备停止并报错。
 
 ## 设备开发步骤建议
@@ -348,7 +351,7 @@ end
 | VM 总数 | 128 |
 | 每包日志统计 | 64 条 |
 
-- 脚本持久化路径按“载具类型（tank/air）× 槽位 × 设备 id × 脚本/组件序号”哈希区分；`save` 只接受标量表，超限/嵌套会在校验阶段停掉设备。
+- 脚本持久化路径按“载具类型（tank/air）× 槽位（槽位 ≤0 时含载具标题）× 设备条目 id 与实例 key × 脚本/组件存储键”哈希区分；`save` 只接受标量表，超限/嵌套会在校验阶段停掉设备。
 - 只有启用并重启后脚本才会执行。
-- 安全启动（`-- --safe-mods` 或 `profiles.json` 的 `"safe_scripts": true`）会跳过所有第三方脚本并让该包加载失败，原因写入 errors（“安全启动已跳过脚本，原组合不变”）。
+- 安全启动（`-- --safe-mods`、`profiles.json` 的 `"safe_scripts": true`，或上次启动残留 `mods/starting.json` 触发的保护模式）会跳过所有第三方脚本并让该包加载失败，原因写入 errors（“安全启动已跳过脚本，原组合不变”）。
 - 带 Lua 脚本的包或带活动设备组件的包不能联机：会报“功能脚本仅支持离线模式，请停用并重启后联机”或“活动设备组件仅支持离线模式，请停用并重启后联机”。

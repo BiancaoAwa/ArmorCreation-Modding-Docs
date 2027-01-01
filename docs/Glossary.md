@@ -23,7 +23,7 @@
 | 术语 | 英文/缩写 | 含义 |
 | --- | --- | --- |
 | 依赖 | dependencies | 必须安装并满足版本的依赖，同时授予跨包修改权限 |
-| 可选依赖 | optional_dependencies | 已安装时才检查版本，不强制存在，也不授予修改权限 |
+| 可选依赖 | optional_dependencies | 未启用/未安装不报错；与组合同时启用时检查版本并参与加载顺序，不授予修改权限 |
 | 互斥 | incompatible | 同时启用会报冲突的模组 id 列表 |
 | 加载顺序约束 | load_before / load_after | 指定本包应排在哪些包之前或之后 |
 | 资源重定向 | assets_redirects | `mod.json` 中把原版 `res://assets/...` 资源替换为包内文件 |
@@ -79,7 +79,7 @@
 | 术语 | 英文/缩写 | 含义 |
 | --- | --- | --- |
 | 能力 | capability | API 2 在 `capabilities` 中声明的权限，例如 `lua`、`hud`、`observe` |
-| 脚本 | script | `scripts/*.lua` 文件；声明 `lua` 时必须提供，且不超过 64 KiB |
+| 脚本 | script | `scripts/*.lua` 文件；声明 `lua` 时必须提供且只能有这一份，不超过 64 KiB |
 | 处理器 | handler | 条目声明的 Lua 函数名；设备固定为 `device`，脚本入口为 `register` |
 | 上下文 | ctx | Lua 函数收到的环境表，包含事件、设备状态、参数与权限附带字段 |
 | 状态表 | state | 脚本返回的 `state`，下次调用从 `ctx.state` 读取，用于会话内保存 |

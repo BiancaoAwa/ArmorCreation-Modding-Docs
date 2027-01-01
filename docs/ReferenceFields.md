@@ -79,7 +79,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 - 条目结构：`type`、`id` 必填，`op` 默认 `add`，`data` 按 `op` 提供，`template` 可选。
 - `id` 必须匹配 `^[a-z0-9_.]+:[A-Za-z0-9_.-]+$`；`add` 的冒号前必须是本包 `id`。
 - `base`：必须是 `core:` 下已存在的原版 id（独立 `missile` 除外）；`base` 不能指向模组条目。
-- 资源字段：包内相对路径且文件存在；图片 `png/jpg/webp`、模型 `glb/gltf`、声音 `ogg/wav/mp3`、`layout` 为 `.json`。
+- 资源字段：包内相对路径且文件存在；扩展名必须小写，图片 `png/jpg/webp`、模型 `glb/gltf`、声音 `ogg/wav/mp3`、`layout` 为 `.json`。
 - `data` 顶层字段值可写 `{"setting": "配置键"}`；非 LOCAL 类型不能引用 `sync: false` 的配置。
 - `template` 只引用 `official.base_lib` 的官方模板；需要在 `dependencies` 中声明 `official.base_lib`。
 - 具体类型的必填项、范围与枚举以[内容条目](Content.md)和各专题页为准；清单字段（`incompatible`、`load_before`、`load_after` 等）见[mod.json 清单](Manifest.md)。
@@ -89,7 +89,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 ### 护甲与板件
 
 - `armor`：`protection` 每项 ≥0；`density_kg_m3`、`durability` 为有限非负数；`base` 必须是原版护甲 id。
-- `composite`：`layers` 不能为空；每层必须是 `{material: 字符串, thickness_mm: >0}`；`material` 可写 `core:`、无前缀核心 id 或已加载模组材料；缺材料报“缺少材料”。模组复合装甲没有 150 mm 总厚上限；`shell_mm` 只要求 ≥0 有限数。
+- `composite`：`layers` 不能为空；每层必须是 `{material: 字符串, thickness_mm: >0}`；`material` 必须写 `core:` 原版材料或完整模组材料 id，无前缀核心 id 会报“缺少材料”；模组复合装甲没有 150 mm 总厚上限；`shell_mm` 只要求 ≥0 有限数。
 - `plate`：`width_m ≤7.1`、`height_m ≤3.9`、`thickness_mm ≤150`；默认宽 1、高 1、厚 30；超出报“装甲板超出车间尺寸”。
 - `part`：`size_m` 每维必须 `>0`；`base` 必须是对应类型的 `core:` 原版 id。
 
@@ -121,9 +121,9 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 
 `missile` 通用范围：`control` ∈ `manual/sight/lock`；`warhead` ∈ `HE/HEAT/TANDEM`；`attack` ∈ `arc/direct`（默认 `direct`）；`flight_s ≤120`；`speed_m_s ≤10000`；`trail ≤3.0`（默认 `1.0`）；`mass_kg ≤100000`；`phase` 整数且 ≤2；`stock_m` 每维 0.001~40；`caliber_mm`、`penetration_mm` ≥0；`damage >0`。同一 API 2 模组里，`missile` 与 `launcher` 不能共用同一个 id。
 
-`launcher`：`size_m` 每维 0.001~40；`ports` 每个分量绝对值 ≤20；`phase` 整数 ≤2；`hosts` 显式填写时必须非空；`deny` 优先于 `allow`/`interface`。
+`launcher`：`size_m` 每维 0.001~40；`ports` 每个分量绝对值 ≤20；`phase` 整数 ≤2；`hosts` 显式填写时必须非空；发射架与弹种双方 `deny` 任一命中即拒绝，否则任一方 `allow` 命中或 `interface` 相同即接受。
 
-`device`：`size_m` 与 `collision_m` 每维 0.001~40；`center_m` 每维绝对值 ≤20；`mounts` 省略时允许 `hull`、`turret`、`airframe`；`power` ∈ `none/engine/electric`（默认 `none`）；`period_s` 0.05~10（默认 0.2）；`key` ≤24 字符且是游戏可识别的按键名；`sound` 扩展名 `ogg/wav/mp3`；`parameters` ≤24 个字段定义，键满足 `^[a-z][a-z0-9_]{0,31}$`。
+`device`：`size_m` 与 `collision_m` 每维 0.001~40；`center_m` 每维绝对值 ≤20；`mounts` 省略时允许 `hull`、`turret`、`airframe`；`power` ∈ `none/engine/electric`（默认 `none`），非 `none` 时在线还要求对应引擎/电力在线；`period_s` 0.05~10（默认 0.2）；`key` ≤24 字符且是游戏可识别的按键名，写 `key` 必须同时声明 `input` 权限；`sound` 扩展名 `ogg/wav/mp3`；`parameters` ≤24 个字段定义，键满足 `^[a-z][a-z0-9_]{0,31}$`。
 
 `component`/`service`：`handler` 满足 `^[A-Za-z_][A-Za-z0-9_]{0,48}$`；`fields` 键规则同 `parameters`，字段定义采用 `settings` 同款结构且 `default` 必须通过校验；声明 `component`/`service` 的包必须有 `script`，`requires` 权限必须在 `capabilities` 中。
 
@@ -144,7 +144,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 | `继承模式不支持 data.xxx` | 继承弹种是否写了 `base/name/mass_kg/speed_m_s/cost` 之外的字段 |
 | `主动防御需要原型 base` | `aps.base` 是否在原版 APS 原型列表中 |
 | `装甲板超出车间尺寸` | `plate` 是否超出 7.1 / 3.9 / 150 上限 |
-| `缺少材料` | `composite.layers[].material` 是否拼错或目标材料未加载 |
+| `缺少材料` | `composite.layers[].material` 是否拼错、未写 `core:` 或写成了无前缀核心 id，或目标材料未加载/被移除 |
 | `条目格式错误` | JSON 是否可解析、是否 UTF-8 无 BOM、顶层是否为对象或数组、是否缺 `type`/`id` |
 | `坐标不在地图内 xxx` / `地图边长范围 50–4096 m` | `map.layout` 坐标或 `size_m` 是否越界 |
 

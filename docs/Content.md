@@ -162,7 +162,7 @@
 | `optional_dependencies` 包 | 不允许 | 不允许（需要改到 `dependencies`） |
 | 未声明的第三方包 | 不允许 | 不允许，报“未声明依赖” |
 
-`dependencies` 中的版本必须满足目标包当前版本；跨包引用材料、服务、事件同理。
+`dependencies` 中的包需全部安装、启用且版本满足目标包当前版本；跨包 `patch`/`replace`/`remove` 以及 `uses_services`/`uses_events` 引用强制要求目标在 `dependencies` 中。`composite.layers[].material` 等数据字段引用只要求目标已加载（建议声明 `dependencies` 保证顺序），目标未加载或被移除时报“缺少材料”。
 
 ## 继承：base 与 template
 

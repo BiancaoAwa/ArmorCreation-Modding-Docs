@@ -54,7 +54,7 @@ python modkit.py new     <author.pack> [--name 名称]
 mod.json
 content\*.json
 patches\*.json       # 可选
-scripts\*.lua        # 仅 API 2 + Lua
+scripts\Main.lua     # 仅 API 2 + Lua；只允许 manifest.script 指定的这一份
 Preview.png 等资源
 ```
 
@@ -71,9 +71,9 @@ python modkit.py pack  other.example\mod --out other.example\dist
 
 以下限制同时适用于 `.aemod`、`.aemodpack` 内的文件及导入校验：
 
-- 允许扩展名：`json`、`png`、`jpg`、`webp`、`ogg`、`wav`、`mp3`、`glb`、`gltf`；脚本仅 `scripts/` 下 `.lua`。
+- 允许扩展名：`json`、`png`、`jpg`、`webp`、`ogg`、`wav`、`mp3`、`glb`、`gltf`；脚本只允许 `manifest.script` 指定的那一份 `scripts/.../*.lua`，包内其他 `.lua` 会报“未授权或过大的 Lua 脚本”。
 - 路径 ≤168 字符；不能含 `..`、`\`、`:`、非法文件名字符或 Windows 保留名（`CON/PRN/AUX/NUL/COM0-9/LPT0-9`）；每段不能为空、不能以 `.` 开头或结尾、不能有首尾空白。
-- 单文件 ≤40 MiB；单个 `.json` ≤4 MiB；整包解压合计 ≤128 MiB；zip 条目 ≤2048。
+- 单文件 ≤40 MiB；单个 `.json` ≤4 MiB；整包解压合计 ≤128 MiB；zip 条目 ≤2048；0 字节文件会被拒绝（“文件损坏”）。
 - 一次最多导入 64 个包，解压合计 ≤192 MiB。
 - 所有 JSON 必须 UTF-8 无 BOM 且可解析；Lua 必须 UTF-8、无 NUL、无 BOM，≤65536 字节，且能被内置 Lua 编译。
 - zip 不接受加密、重复路径、链接目录、非法路径或超预算条目。
@@ -102,8 +102,8 @@ other.example.aemod
 
 规则：
 
-- `packages` ≤128 个；子包/条目最多 64 个。
-- 子包文件名必须等于其 `id`，版本必须与清单一致，不能重复。
+- `packages` ≤128 个；子包/条目最多 64 个（含 `bundle.json` 的文件条目 ≤65）。
+- 随包提供的子包文件名必须等于清单中的 `id`，版本必须与 `bundle.json` 一致且不能重复；清单中列出但未随包附带、或本机版本不同的包只在预检提示“缺少/版本不同”，不阻止其余包安装。
 - 官方内置包和 `redistribute != true` 的包只写进清单，不打包。
 - 导出时所有子包 `.aemod` 合计 ≤40 MiB。
 - 导出按当前保存的组合（自动补全依赖）生成；组合为空或依赖有错会拒绝。
@@ -113,7 +113,7 @@ other.example.aemod
 1. 游戏 **MOD 管理器 → 组合 → 导出当前整合包**。
 2. 导入时选择 `.aemod`、`.aemodpack`、`.zip` 或 `.aemod.1`。
 3. 预检：不改安装目录。
-4. 确认安装；旧版本会备份，安装过程崩溃时，下次启动会自动恢复。
+4. 确认安装；更新时旧版本会移到 `mods/previous/<id>` 备份，安装事务写入 `mods/pending-install.json`；正在运行的包需先停用并重启后更新。安装过程崩溃时，下次启动会自动恢复（恢复旧版或清除未完成的新装）。
 5. 安装后**不会自动勾选启用**。单个 `.aemod` 保持当前勾选；`.aemodpack` 会在 `profiles.json.profiles` 追加“导入组合 <时间>”命名组合，需要到组合页手动切换并重启。
 
 ## 版本规则
