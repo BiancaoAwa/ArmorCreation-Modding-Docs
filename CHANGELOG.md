@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 核对 `0.80.0` 语音系统源码，重写[视觉、音频与本地内容](docs/VisualsAudioLocale.md)的 `voice` 段落：明确一个 `voice` 条目只替换一个事件（`event` 缺省 `battle_ready`），新增语言 id 含冒号时以原版中文语音包为基础，仅匹配事件改用 `sound`；补充原版 `core:en` 等 patch/replace 覆盖、`ja` 日语声库不走该替换路径、试听行为、LOCAL 联机边界与 92 个有效语音事件清单，并同步接口归档。
+
 - 细化全部文档：补充字段规则、加载顺序、跨包权限、数值口径、校验示例与排错路径。
 - 新增[常见做法](docs/Recipes.md)与 `examples/ExampleArmorPack`、`examples/ExampleConfigArmorPack` 示例包。
 - 扩充 API 2 权限、条目契约、组件、Lua 运行时、返回值与预算说明。

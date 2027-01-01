@@ -15,7 +15,7 @@
 | `theme` | `name`(str), `accent`(color) | `accent` 必须是合法 HTML 颜色，常用 `#RRGGBB` |
 | `audio` | `name`(str), `sound`(str) | `sound` 为包内音频文件，扩展名 `ogg/wav/mp3` |
 | `music` | `name`(str), `place`(str), `sound`(str) | `place` 只能是 `menu` 或 `field` |
-| `voice` | `name`(str), `sound`(str), `event`(str) | `event` 必须是当前版本有效的语音事件名 |
+| `voice` | `name`(str), `sound`(str), `event`(str) | `sound` 必需；`event` 缺省 `battle_ready`；一个条目只替换一个语音事件 |
 | `crew_look` | `binding_version`(num), `name`(str), `model`(str), `avatar`(str), `portrait`(str) | `binding_version` 只支持 `1` 或 `2` |
 | `crew_head` | `name`(str), `role`(str), `model`(str), `replace_headgear`(bool) | `model` 必需；`role` 取原版岗位 |
 | `livery` | `name`(str), `base`(str), `texture`(str) | `base` 必须是原版 `core:` 涂装 id |
@@ -137,13 +137,83 @@
 
 ## voice
 
-| 字段 | 说明 |
-| --- | --- |
-| `name` | 显示名 |
-| `sound` | 包内音频文件，扩展名 `ogg/wav/mp3` |
-| `event` | 语音事件字符串；按游戏当前版本的事件定义填写 |
+`voice` 是**单事件语音替换钩子**：每个条目只提供一段音频，并只替换一个语音事件；它不是包含多段录音的整包声库。
 
-原版语音核心 id 有 `en`、`ru`、`de`、`ja`、`zh`、`he`、`es`、`fr`。`event` 必须使用游戏当前版本有效的事件名；可在开发者面板或既有原版 `voice` 条目中核对，不要凭空造事件名。若只替换原版语音，优先确认 `voice` 条目与事件名的对应关系。
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `name` | 否 | 语言/语音显示名；缺省显示条目 id。新增语言会把它写入语言选择列表 |
+| `sound` | 是 | 包内相对路径，扩展名 `ogg/wav/mp3`；API 2 会实际加载为 `AudioStream`，文件损坏或不可解码会被拒绝 |
+| `event` | 否 | 要替换的语音事件名，缺省 `battle_ready`；写了就必须是非空字符串 |
+
+原版语音核心 id 有 `en`、`ru`、`de`、`ja`、`zh`、`he`、`es`、`fr`。新增语音条目使用 `包id:键名` 形式的 id，启用后会追加进 `CrewLanguages.IDS`，并出现在全局音频设置的“车组语音”、载具设计的 `crew_language` 以及乘员的“个人语言”选项中。
+
+### 0.80.0 实际加载规则
+
+- 新增的模组语言 id 含冒号 `:` 时，游戏以原版中文语音包 `assets/audio/crew/zh/lines.json` 作为基础台词库：字幕、其他事件和未匹配到 `event` 的片段全部沿用原版中文车组。
+- 播放当前事件时，只有条目自带的 `event` 与正在播放的语音事件相等，才会把音频换成该条目的 `sound`；若未写 `event`，只替换 `battle_ready`。
+- 同一事件有多个变体时（例如 `battle_ready` 有两段），该事件的所有变体都会播放同一段 `sound`。
+- 全局音频设置与乘员“个人语言”里的试听按钮直接播放 `sound`，不需要触发事件。
+- 替换原版语言：对 `core:en`、`core:ru`、`core:de`、`core:zh` 等原版 id 使用 `op: patch` 或 `op: replace`，写 `sound` 与 `event`。这只替换该语言对应事件的音频，其他事件仍用原版音频；需保留原语言 id，不要另造新语言 id。
+- `ja` 正常播放走独立的 `ja_v2` 日语声库，不经过 `voice.sound` 替换路径（试听仍会播放 `sound`）；不要把 `voice` 当作日语车组替换方案。
+- `voice` 属于 LOCAL 类型，不参与联机同步内容哈希；各端按本机安装的语音模组播放。
+
+限制：
+
+- 一个 `voice` 条目只能替换一个事件，不能新增事件、按岗位拆分录音或提供同一事件的随机多段音频。
+- 自定义新语言除被替换的那个事件外，其余语音全部沿用中文车组。
+- `event` 写错或无效果的事件名不会在校验阶段报错，但它永远不会匹配，条目只会在试听时发声。
+
+### 示例：新增语音语言
+
+`content/Voice.json`：
+
+```json
+{
+  "type": "voice",
+  "id": "example.pack:custom_voice",
+  "op": "add",
+  "data": {
+    "name": "示例语音包",
+    "sound": "Audio/BattleReady.ogg",
+    "event": "battle_ready"
+  }
+}
+```
+
+启用后在全局音频设置选择“示例语音包”，或把载具的 `crew_language` / 乘员个人语言设为 `example.pack:custom_voice`；`battle_ready` 事件会播放 `Audio/BattleReady.ogg`，其他事件沿用中文车组。
+
+### 示例：替换原版英语的单个事件
+
+```json
+{
+  "type": "voice",
+  "id": "core:en",
+  "op": "patch",
+  "data": {
+    "sound": "Audio/CustomReady.ogg",
+    "event": "battle_ready"
+  }
+}
+```
+
+### 0.80.0 语音事件（92 个）
+
+以下名称来自 `audio/crew_voice.gd` 的 `EVENTS`，与原版 `assets/audio/crew/zh/lines.json` 的 `events` 键一致；`voice.event` 必须取其中一个才有实际效果。
+
+```text
+battle_ready  ready_ack  driver_ready  gunner_ready  loader_ready  start  enemy_seen  contact_ack
+enemy_lost  friendly_lost  kill  win  loss  draw  reload_start  reload_done
+ammo_changed  ammo_low  ammo_empty  weapon_fault  aps_intercept  aps_depleted  aps_fault  shot
+hit  blocked  ricochet  penetrated  attack  breach  engine_start_command  engine_stop_command
+range_tank  engine_running  engine_damage  engine_failure  engine_heat  track_damage  track_failure  tire_damage
+tire_failure  drive_failure  traverse_damage  elevation_damage  gun_drive_failure  fuel_damage  rack_damage  cooling_damage
+crew_injury  self_injury  self_injury_urgent  self_injury_hysterical  crew_down  crew_down_driver  crew_down_gunner  crew_down_loader
+crew_down_commander  crew_lost  crew_switch  self_aid_started  assist_aid_started  aid_finished  medkit_unavailable  medkit_destroyed
+fire  engine_fire  extinguish_start  extinguished  extinguisher_empty  repair_start  repair_done  repair_interrupted
+engine_restored  track_restored  weapon_restored  capture_start  captured  capture_lost  ahead  behind
+ending  catastrophe  wreck  calm_down  crew_check  crew_answer_ok  crew_call_silent  dismount_start
+dismount_check  remount_done  outside_call  battle_relief
+```
 
 ## crew_look 与 crew_head
 
