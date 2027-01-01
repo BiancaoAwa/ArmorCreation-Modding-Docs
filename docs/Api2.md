@@ -241,6 +241,94 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 - 标量表：`Dictionary` ≤24 键；键为 ≤48 字符字符串；值为有限数、布尔或 ≤160 字符字符串；不支持嵌套；JSON 序列化 ≤4096 字节。
 - 越权、未知键、嵌套表、超限值都会让设备停止并报错。
 
+## 设备开发完整流程
+
+1. **定接口**：只做数据扩展用 API 1；需要设备/脚本时清单 `api_version` 与 `schema_version` 都写 `2`。
+2. **列功能**：列出要用的内置组件与返回值（如 `display`、`sensor`、`input`），按“按功能选权限”取并集写入 `capabilities`。
+3. **写清单**：声明 `script` 与 `lua` 成对；需要依赖或官方模板时补 `dependencies`。
+4. **写条目**：在 `content/` 放置 `device` 条目，填齐 `name`、`category`、`model`、`size_m`、`mass_kg`、`vehicles` 等必填字段。
+5. **准备资源**：`model` 必须是包内真实 `glb/gltf`，并通过 PackedScene、网格数量与 glTF 扩展校验。
+6. **写脚本**：定义 `register(ctx)`（返回空表）与 `device(ctx)`；只返回文档列出的键，标量表保持扁平。
+7. **校验打包**：运行 `modkit.py check`、`modkit.py pack`，确认清单、资源、字段与版本规则通过。
+8. **实装测试**：启用并重启游戏，在 **MOD 管理器 → 开发者** 查看 `errors` 与运行统计；分别测试 `input`、`tick`、启用/停用与存档重载。
+9. **边界回归**：用 `-- --safe-mods` 确认脚本被跳过；确认含脚本/活动设备组件时联机被拒绝。
+
+## 设备脚本模板
+
+下面模板演示 `create` 初始化、`input` 计数、`tick` 进度条，并在 `register` 中只返回空表：
+
+```lua
+function register(ctx)
+  return {}
+end
+
+function device(ctx)
+  local state = ctx.state or {}
+
+  if ctx.event == "create" then
+    state.clicks = 0
+    return { state = state, log = "device created" }
+  end
+
+  if ctx.event == "input" then
+    state.clicks = (state.clicks or 0) + 1
+    return {
+      state = state,
+      text = "点击: " .. tostring(state.clicks)
+    }
+  end
+
+  if ctx.event == "tick" then
+    local d = ctx.distance or -1
+    return {
+      state = state,
+      bar = math.min(1, (ctx.time or 0) / 60),
+      text = "测距: " .. tostring(d)
+    }
+  end
+
+  return { state = state }
+end
+```
+
+- 这个模板需要 `lua`、`hud`、`observe`；若用 `ctx.distance` 或 `query` 就必须声明 `observe`，返回 `text`/`bar` 就必须声明 `hud`。
+- `ctx.state` 是上次返回的 `state`；第一次调用前可能为 `nil`，所以用 `or {}` 兜底。
+- 不要在 `ctx` 上挂自定义字段；会话内数据放 `state`，跨会话数据用 `save`/`ctx.saved` 并声明 `persist`。
+
+### 持久化计数示例
+
+在清单 `capabilities` 中加入 `persist` 后，可以用 `save` 保存计数，重启后从 `ctx.saved` 读回：
+
+```lua
+function register(ctx)
+  return {}
+end
+
+function device(ctx)
+  local state = ctx.state or {}
+  if state.count == nil then
+    state.count = (ctx.saved and ctx.saved.count) or 0
+  end
+
+  if ctx.event == "input" then
+    state.count = state.count + 1
+  end
+
+  return {
+    state = state,
+    save = {
+      count = state.count,
+      tag = "counter"
+    },
+    text = "计数: " .. tostring(state.count)
+  }
+end
+```
+
+- `save` 只接受标量表：键为 ≤48 字符字符串，值为有限数、布尔或 ≤160 字符字符串，不支持嵌套，序列化 ≤4096 字节。
+- 只有玩家操控过该设备后，退出时才会写入 `mods/storage/<owner>/<hash>.json`；不要在脚本里直接写路径。
+- 返回值最多 16 个键；返回未声明权限的键（例如没有 `hud` 却返回 `text`）会让设备停止并写入错误。
+
 ## 最小 Lua 示例
 
 `mod.json`：

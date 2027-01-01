@@ -69,6 +69,10 @@
 | `坐标不在地图内 xxx` / `地图边长范围 50–4096 m` | 布局坐标或 `size_m` 越界 | 修正 `map.layout` |
 | `主动防御需要原型 base` | `aps.base` 不在原版 APS 原型列表中 | 使用正确的原版 `core:` 原型 |
 | `配置项需要 official.config_ui` | 写了 `settings`，但未启用 `official.config_ui` | 启用 `official.config_ui` 或移除 `settings` |
+| `循环依赖或排序冲突` | `dependencies`、`load_before`、`load_after` 形成环，或包互相要求排在对方之前 | 检查依赖图，去掉反向约束或拆包 |
+| `同步内容不可引用本地配置` | 非 LOCAL 条目引用了 `sync: false` 的配置项 | 把该配置改为 `sync: true`，或改用本地内容类型 |
+| `缺少材料` | `composite.layers[].material` 拼错，或目标材料未安装/未启用/被删除 | 核对材料 id 与加载顺序，优先写完整 `core:` id |
+| `装甲板超出车间尺寸` | `plate` 的宽、高或厚超过上限 | 宽 ≤7.1 m、高 ≤3.9 m、厚 ≤150 mm；超厚多层结构改用 `composite` |
 
 ### API 2 / Lua 常见报错
 

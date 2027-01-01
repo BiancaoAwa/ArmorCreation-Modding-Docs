@@ -86,3 +86,51 @@
 
 **旧存档里出现缺件或受保护草稿怎么办？**
 存档记录了模组依赖链。重新启用原来的模组即可恢复；确实不需要时用“移除缺件并另存”。发布后尽量不要改已有条目的 `id`。
+
+**设备不写 `mounts` 会怎样？**
+`device.mounts` 省略时默认允许 `hull`、`turret`、`airframe` 三个挂点。显式填写时必须非空且只能取这三者；`vehicles` 含 `tank` 时 `mounts` 必须包含 `hull` 或 `turret`，含 `helicopter` 时必须包含 `airframe`。
+
+**直升机设备能用 `power: "electric"` 吗？**
+不能。`vehicles` 包含 `helicopter` 时 `power` 不能为 `electric`，只能取 `none` 或 `engine`。
+
+**`device.key` 怎么填？快捷键冲突怎么办？**
+`key` 不超过 24 字符，且必须是游戏能识别的按键名。若想覆盖按键而不改模组，在 `profiles.json` 的 `bindings` 中用 `{"<设备条目id>": "键名"}` 覆盖 `device.key`；覆盖键不能与战斗、界面或通用动作冲突。
+
+**同一个 API 2 包里，`missile` 和 `launcher` 能用同一个 id 吗？**
+不能。同一 API 2 模组里，`missile` 与 `launcher` 不能共用同一个 id，请给发射架和弹种分别取不同的条目名。
+
+**`uses_services` 与 `uses_events` 能引用谁？**
+只能引用自己包或 `dependencies` 中声明的包所提供的服务/事件，目标必须存在、未删除且版本满足。key 形如 `作者.包:服务或事件id`，值必须是合法版本规则；未声明的 `emit` 会报“未声明 emit”。
+
+**为什么 `ctx` 上挂的数据下一次调用就没了？**
+`ctx` 是每次调用重新构造的表。会话内状态用返回表的 `state`，下次从 `ctx.state` 读取；跨会话保存用 `save`/`ctx.saved` 并声明 `persist` 权限。
+
+**`display` 组件和脚本返回的 `text` 谁生效？**
+`display` 组件带有 `{distance}`/`{angle}` 占位符时会覆盖脚本返回的 `text`；不需要占位符时，可以由脚本返回 `text` 控制显示内容。
+
+**为什么 `save` 返回了却没有写入文件？**
+`save` 需要 `persist` 权限，并且只有玩家操控过该设备后，退出时才会写入 `mods/storage/<owner>/<hash>.json`；`save` 只接受标量表，嵌套表或超限会在校验阶段停掉设备。
+
+**`fire` 和 `force` 为什么在直升机或非玩家操控时不生效？**
+`fire`/`force` 只在 `input` 或 `tick` 事件、设备在线、平台为 `tank` 且当前由玩家操控时可用；直升机上不可用。另外它们分别需要 `fire`/`impulse` 权限与各自冷却。
+
+**`query` 测距有次数限制吗？**
+有。`query` 需要 `observe` 权限，返回值 >0 时触发，范围夹取 0.1~1200 m；每物理帧所有设备合计最多 8 次测距。`ctx.distance` 是 `sensor` 射线命中距离，未命中为 `-1`。
+
+**`output`、`outputs`、`emit` 有什么区别？**
+`output` 是设备脚本写出的标量表；`ctx.outputs` 是本包或依赖包在线设备的 `{设备id: {type, values}}`，最多 8 个；`emit` 用于广播同包事件，事件 id 必须在 `uses_events` 声明，`payload` 必须满足事件 `fields`。
+
+**为什么声明 `component` 或 `service` 却没定义脚本会报错？**
+声明 `component` 或 `service` 的包必须有 `script`，`component.requires` 中的权限还必须在当前包 `capabilities` 中；`handler` 对应的函数需要定义在脚本里。`event` 不需要 `handler`，也不强制声明 `script`。
+
+**`device.parameters` 和 `settings` 是同一套结构吗？**
+是的。`device.parameters` 最多 24 个字段定义，每项采用 `settings` 同款 `{type, default, label, ...}` 结构，默认值必须通过同类型校验；键必须匹配 `^[a-z][a-z0-9_]{0,31}$`。
+
+**为什么 `modkit.py check` 通过了，游戏里仍报字段错误？**
+ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；使用前把其 `GAME_VERSION` 常量改成本机 `0.80.0`，并以游戏内开发者面板的 `errors` 与当前版本文档为准。静态检查也无法发现 Lua 运行期错误。
+
+**导入 `.aemodpack` 后为什么没有自动启用？**
+导入整合包只会在 `profiles.json.profiles` 追加一个名为“导入组合 YYYY-MM-DD HH:MM:SS”的命名组合，不会自动切换当前勾选；需要到 MOD 管理器“组合”页手动切换并重启。
+
+**文档站上的 `查看源代码`、`查看历史`、`编辑` 链接会改游戏文件吗？**
+不会。这些链接指向 GitHub 文档仓库的 Markdown 页面，方便查看与提交文档修改；与游戏安装目录无关。文档站只是静态展示，不参与模组加载。

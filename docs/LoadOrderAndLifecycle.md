@@ -15,6 +15,23 @@
 
 `-- --mod-report` 会在 `mods/diagnostics.json` 写出 `active/errors/safe/scripts/kinds/stats`；`-- --safe-mods` 或 `"safe_scripts": true` 跳过第三方脚本。
 
+### 加载顺序示例
+
+假设 `profiles.json` 的 `enabled` 为：
+
+```json
+["official.base_lib", "official.config_ui", "biancao.patch", "awa.armor"]
+```
+
+其中 `biancao.patch` 的 `dependencies` 声明了 `"awa.armor": ">=0.2.1"`，`awa.armor` 的 `load_after` 声明了 `"official.base_lib"`。最终顺序会保证依赖与约束同时满足，例如：
+
+1. `official.base_lib`
+2. `official.config_ui`
+3. `awa.armor`
+4. `biancao.patch`
+
+因此 `biancao.patch` 可以修改 `awa.armor` 的条目；如果把 `biancao.patch` 的依赖改到 `optional_dependencies`，它会失去修改权限并报“未声明依赖”。如果 A 依赖 B（要求 B 先加载），同时 A 又写 `load_before: ["B"]`（要求 A 先加载），就形成环并报“循环依赖或排序冲突”。
+
 ## 二、配置与启用状态
 
 - 启用状态只记录在 `profiles.json`；包导入后不会自动启用。
@@ -28,9 +45,9 @@
 
 1. 选择 `.aemod`、`.aemodpack`、`.zip` 或 `.aemod.1`。
 2. 预检：不修改安装目录，先校验包体限制、路径、JSON、依赖与版本。
-3. 确认安装：先解压到临时目录，校验通过后移入 `installed/<id>/`。
-4. 旧版本会备份。
-5. 如果安装过程崩溃，下次启动会自动恢复。
+3. 确认安装：先解压到 `mods/stage-*` 临时目录，校验通过后移入 `installed/<id>/`。
+4. 旧版本会备份；安装事务写入 `pending-install.json`。
+5. 如果安装过程崩溃，下次启动会自动恢复未完成事务。
 6. 安装完成后不会自动勾选启用；需要到 MOD 管理器启用并重启。
 
 ### 升级注意

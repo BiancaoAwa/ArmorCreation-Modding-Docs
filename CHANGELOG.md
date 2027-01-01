@@ -12,3 +12,6 @@
 - 文档站界面改为维基风格：页面标签、可折叠目录框、分类栏、文档索引面板与响应式侧栏。
 - 文档站主题色统一为 `#858177`：顶部色条、徽标、欢迎框顶边、活动导航、页面标签、表格表头、目录框、分类框与索引分组使用主题强调色，并增加站点图标与浏览器 `theme-color`。
 - 继续细化文档：补充护甲复合层选材参考与厚度示例、API 2 权限选择与 `ctx` 字段说明、Lua 报错速查、升级影响表、地图最小布局、`assets_redirects` / `template` / 小数厚度示例、诊断文件收集命令与 FAQ 条目。
+- 再细化字段与 API 2 文档：[条目类型与字段速查](docs/ReferenceFields.md) 按 `fields.json` 标注全部字段类型并补充关键校验与错误定位；[API 2 与 Lua](docs/Api2.md) 新增设备开发流程、设备脚本模板与持久化计数示例；[常见做法](docs/Recipes.md) 补充 7 个官方模板字段表、`settings` 可调材料、`remove` 下线与 `device.parameters` 示例。
+- 扩充[地图与布局](docs/MapAuthoring.md)的本地布局自检脚本、[兼容性与版本边界](docs/Compatibility.md)的 `0.76.0 → 0.80.0` 迁移表与版本支持清单、[调试与常见错误](docs/Debugging.md)的补充错误索引、[术语表](docs/Glossary.md)的分类条目，并扩充[常见问题](docs/Faq.md)与[加载、安装与生命周期](docs/LoadOrderAndLifecycle.md)。
+- 文档站新增每页“相关条目”导航框，串联同分组文档。

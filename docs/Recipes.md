@@ -268,9 +268,23 @@
 
 要点：
 
-- `template` 只引用 `official.base_lib` 的模板；官方现成模板包括 `crew`、`roof`、`steel`、`camo`、`instrument`、`gun`、`armor`；
+- `template` 只引用 `official.base_lib` 的模板；官方库条目本身的 `type` 是 `template`，仅官方库可声明，第三方只通过条目的 `template` 字段引用；
 - 写出的字段仍必须在目标类型字段表中，模板只补“未写字段”，不会允许额外字段；
 - 不同游戏版本提供的模板字段可能不同；使用前在开发者面板或官方库核对，模板补不齐时仍会报 `缺少 data.xxx`。
+
+`0.80.0` 的 `official.base_lib` 提供 7 个现成模板：
+
+| 模板 id | 补齐字段 | 说明 |
+| --- | --- | --- |
+| `official.base_lib:crew` | `bones` | 乘员骨骼列表（17 个骨骼名） |
+| `official.base_lib:roof` | `offset_m` | 车顶附件偏移向量 |
+| `official.base_lib:steel` | `color`、`metallic` | 钢质外观基准 |
+| `official.base_lib:camo` | `color` | 迷彩基色 |
+| `official.base_lib:instrument` | `color` | 仪表配色 |
+| `official.base_lib:gun` | `base` | 机枪模板，默认 `core:mg_0` |
+| `official.base_lib:armor` | `base` | 护甲模板，默认 `core:rolled` |
+
+模板只补齐它声明的字段；例如 `armor` 模板只补 `base`，`name`、`protection` 等仍需在 `data` 中写清楚。
 
 ## 10. 复合层使用小数厚度与外壳厚度
 
@@ -294,3 +308,109 @@
 ```
 
 要点：`shell_mm` 是外壳厚度字段，不是新材料；每层 `thickness_mm` 必须 `>0`；`layers` 不能为空。
+
+## 11. 用 `settings` 做可调材料
+
+`mod.json` 片段：
+
+```json
+{
+  "id": "biancao.tunable",
+  "name": "可调材料示例",
+  "version": "0.1.0",
+  "api_version": 1,
+  "schema_version": 1,
+  "settings": {
+    "durability_mul": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "step": 0.05,
+      "label": "耐久倍率",
+      "group": "平衡",
+      "sync": true
+    }
+  }
+}
+```
+
+`content/Armor.json`：
+
+```json
+{
+  "type": "armor",
+  "id": "biancao.tunable:duplex_steel",
+  "op": "add",
+  "data": {
+    "base": "core:rolled",
+    "name": "可调双相钢",
+    "protection": [1.08, 1.02, 1.06],
+    "durability": { "setting": "durability_mul" }
+  }
+}
+```
+
+要点：
+
+- 配置键必须匹配 `^[a-z][a-z0-9_]*$`；`number` 必须有有限数 `min`、`max`，`step` 默认 1 且 `>0`，`default` 在范围内。
+- 使用 `settings` 需要启用 `official.config_ui`；配置值保存在 `mods/configs/<id>.json`，修改后需重启。
+- `armor` 不是 LOCAL 内容，引用的配置必须 `sync: true`（默认值）；`sync: false` 只供 LOCAL 类内容使用。
+
+## 12. 用 `remove` 下线自己的条目
+
+```json
+{
+  "type": "armor",
+  "id": "biancao.example:old_steel",
+  "op": "remove"
+}
+```
+
+要点：
+
+- `remove` 只标记 `{"removed": true}`，不校验字段；`data` 可省略。
+- 它是破坏性操作：旧存档、复合层的 `layers[].material`、机枪的 `ammo`、以它为 `base` 的条目都可能引用它。删除前先搜索本包与依赖本包的模组。
+- 不能 `remove` 未声明的第三方条目；要改 `core:` 或其他依赖包，目标必须在 `dependencies` 中声明。
+- 如果只是替换数值，优先用 `patch` 或新增条目，不要删除旧条目。
+
+## 13. 给设备声明可调参数（`parameters`）
+
+API 2 设备可以用 `parameters` 声明随设备保存的参数，结构同 `settings`：
+
+```json
+{
+  "type": "device",
+  "id": "biancao.rangefinder:scope",
+  "op": "add",
+  "data": {
+    "name": "激光测距仪",
+    "category": "观瞄",
+    "model": "Models/Scope.glb",
+    "size_m": [0.15, 0.12, 0.2],
+    "mass_kg": 3.5,
+    "vehicles": ["tank"],
+    "parameters": {
+      "range_m": {
+        "type": "number",
+        "default": 300,
+        "min": 50,
+        "max": 1200,
+        "step": 10,
+        "label": "测距范围"
+      }
+    },
+    "components": [
+      { "type": "display", "text": "测距 {distance}" },
+      { "type": "sensor" }
+    ]
+  }
+}
+```
+
+要点：
+
+- 键必须匹配 `^[a-z][a-z0-9_]{0,31}$`，最多 24 个字段定义；每项与 `settings` 同款结构，`default` 必须通过校验。
+- 脚本通过 `ctx.params` 读取当前设备的参数，例如 `ctx.params.range_m`。
+- 这只是参数声明示例，`Models/Scope.glb` 必须替换为包内真实存在、通过模型校验的 `glb/gltf`；否则会报“资源缺失”。
+- `parameters` 不是 `settings`：前者属于设备条目并进入 `ctx.params`，后者是清单级配置并进入 `ctx.settings`。

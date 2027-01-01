@@ -227,11 +227,20 @@ def shell(
             f'<a href="{root}index.html#{group_link}">{html.escape(page_group or "")}</a></div>'
             if page_group else ""
         )
+        related = ""
+        if active and page_group:
+            group_pages = next((pages for group, pages in NAV_GROUPS if group == page_group), [])
+            others = [(name, title) for name, title, _ in group_pages if name != active]
+            if others:
+                related_links = " · ".join(
+                    f'<a href="{name}.html">{html.escape(title)}</a>' for name, title in others
+                )
+                related = f'<div class="wiki-related"><span>相关条目：</span>{related_links}</div>'
         article_html = (
             '<article class="prose">'
             f'<header class="wiki-title"><h1>{html.escape(page_title)}</h1>'
             '<div class="wiki-site-sub">来自装甲工程师模组开发文档 · 游戏 0.80.0</div></header>'
-            f'{toc_box}{body}{categories}</article>'
+            f'{toc_box}{body}{related}{categories}</article>'
         )
     elif is_home:
         wiki_tabs = (

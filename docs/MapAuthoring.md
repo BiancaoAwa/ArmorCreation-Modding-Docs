@@ -127,6 +127,94 @@
 | `地图边长范围 50–4096 m` | `size_m` 越界 | 调整到 50~4096 m |
 | `资源缺失` | 高度图/贴图/预览图/模型文件不存在 | 补齐文件并检查相对路径 |
 
+## 本地布局自检
+
+打包前可以用下面脚本先检查 `layout` 的字段、数量和坐标范围；它不检查资源文件是否存在，资源仍需靠 `modkit.py check` 与实装加载验证。
+
+```python
+import json
+import sys
+
+
+def check(path):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+
+    errors = []
+    size = data.get("size_m")
+    if not isinstance(size, (int, float)) or isinstance(size, bool) or not (50 <= size <= 4096):
+        raise SystemExit("size_m 必须是 50~4096 的有限数")
+
+    half = size / 2
+
+    def inside(point):
+        return (
+            isinstance(point, list)
+            and len(point) == 2
+            and all(
+                isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) <= half
+                for v in point
+            )
+        )
+
+    nodes = data.get("nodes", [])
+    if not (2 <= len(nodes) <= 4096):
+        errors.append("nodes 数量必须在 2~4096")
+    for i, node in enumerate(nodes):
+        if not inside(node):
+            errors.append(f"nodes[{i}] 超出地图范围")
+
+    for i, road in enumerate(data.get("roads", [])):
+        if not (isinstance(road, list) and len(road) == 3):
+            errors.append(f"roads[{i}] 必须是 [a, b, width]")
+            continue
+        a, b, width = road
+        if not (
+            isinstance(a, int)
+            and isinstance(b, int)
+            and 0 <= a < len(nodes)
+            and 0 <= b < len(nodes)
+            and a != b
+            and width > 0
+        ):
+            errors.append(f"roads[{i}] 下标或宽度无效")
+
+    spawns = data.get("spawns", [])
+    if (
+        len(spawns) != 2
+        or not all(inside(p) for p in spawns)
+        or spawns[0] == spawns[1]
+    ):
+        errors.append("spawns 必须是两个地图内且不重合的 [x, z]")
+
+    objective = data.get("objective", [])
+    if len(objective) != 3 or objective[2] <= 0:
+        errors.append("objective 必须是 [x, z, radius] 且 radius > 0")
+
+    for i, building in enumerate(data.get("buildings", [])):
+        if (
+            not isinstance(building, list)
+            or len(building) != 5
+            or not inside(building[:2])
+            or any(v <= 0 for v in building[2:])
+        ):
+            errors.append(f"buildings[{i}] 无效")
+
+    for i, prop in enumerate(data.get("props", [])):
+        if not inside(prop):
+            errors.append(f"props[{i}] 超出地图范围")
+
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print("layout OK:", path)
+
+
+if __name__ == "__main__":
+    check(sys.argv[1])
+```
+
+用法：`python CheckLayout.py Maps/TestFieldLayout.json`。
+
 ## 设计检查清单
 
 - [ ] `size_m` 在 50~4096 m

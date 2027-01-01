@@ -425,6 +425,19 @@ button { font: inherit; color: inherit; }
   line-height: 1.7;
 }
 .wiki-categories a { color: var(--link); }
+.wiki-related {
+  margin-top: 24px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-tint);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.wiki-related span { color: var(--ink); font-weight: 700; }
+.wiki-related a { color: var(--link); }
 
 /* Pager & footer */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0 0; }

@@ -17,11 +17,11 @@
 | [mod.json 清单](docs/Manifest.md) | 必填/可选字段、版本规则、依赖、加载顺序、配置项、API 2 权限 |
 | [内容条目](docs/Content.md) | `content/` 与 `patches/`、`add/patch/replace/remove`、命名空间、模板与校验 |
 | [护甲、复合装甲与附加板](docs/ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
-| [常见做法](docs/Recipes.md) | 新增材料、引用外部材料、超 150 mm 复合结构、附加板、跨模组补丁 |
-| [条目类型与字段速查](docs/ReferenceFields.md) | 全部 `type` 与字段表、通用规则、关键校验、地图布局 |
+| [常见做法](docs/Recipes.md) | 新增材料、引用外部材料、超 150 mm 复合结构、附加板、跨模组补丁、官方模板、可调配置与参数 |
+| [条目类型与字段速查](docs/ReferenceFields.md) | 全部 `type` 的字段类型、通用规则、关键校验、地图规则与错误定位 |
 | [原版 core id 速查](docs/CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id |
-| [API 2 与 Lua](docs/Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时、返回值与预算 |
-| [地图与布局](docs/MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则与排错 |
+| [API 2 与 Lua](docs/Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时、设备开发流程与脚本模板 |
+| [地图与布局](docs/MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则、本地自检与排错 |
 | [视觉、音频与本地内容](docs/VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`livery` 与 LOCAL 配置 |
 | [加载、安装与生命周期](docs/LoadOrderAndLifecycle.md) | 启动加载、安装升级、事务恢复、组合、存档保护与联机切换 |
 | [打包与发布](docs/ToolsAndRelease.md) | ModKit、`.aemod`、`.aemodpack`、版本规则、发布仓库结构与检查清单 |
