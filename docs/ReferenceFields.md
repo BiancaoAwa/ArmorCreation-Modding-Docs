@@ -1,6 +1,6 @@
 # 条目类型与字段速查
 
-对应游戏 `0.81.0` 的条目规范。本页把 `fields.json` 允许的字段与类型集中列出：**表中没有列出的字段不允许写入；没有列出的 `type` 不能通过数据包新增。**
+对应游戏 `0.81.1` 的条目规范。本页把 `fields.json` 允许的字段与类型集中列出：**表中没有列出的字段不允许写入；没有列出的 `type` 不能通过数据包新增。**
 
 ## 怎么读这页
 
@@ -37,7 +37,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 
 ## 使用范围速查 {: #usage-scope }
 
-下表按 `0.81.0` 的实际用途与限制归类。能写进文件不等于一定会写入全局注册表或实际生效。
+下表按 `0.81.1` 的实际用途与限制归类。能写进文件不等于一定会写入全局注册表或实际生效。
 
 | 类别 | 类型/字段 | 实际作用 |
 | --- | --- | --- |
@@ -46,9 +46,10 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 | 本地配置 | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head` | 由对应系统读取；`crew_look.binding_version` 取 `1` 时使用官方一代骨架骨名集合，取 `2` 时使用新版骨架 |
 | 机枪弹药 | `ammo` | 只用于 `machine_gun.ammo`，不能给坦克炮、榴弹炮、机炮或导弹新增弹种 |
 | API 1 导弹 | `missile`（API 1） | API 1 只写 `name`、`mass_kg`、`speed_m_s`、`cost`、`base`；完整弹种参数、模型、制导与战斗部需要 API 2 |
-| 装饰件模型字段 | `part.model` | `size_m`、`mass_kg` 生效；`model` 会通过格式与资源校验，但 `0.81.0` 运行时不用于替换外观模型，实际模型取 `base` 对应原版件，无有效 `base` 时用 `crate` |
+| 电动设备电网负载 | `device.power_spec` | 仅 `power:"electric"` 的坦克设备可写；声明该设备接入车载直流电网时的待机/工作/峰值功率、优先级、启动门槛、电压与活动度来源；详见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec) |
+| 装饰件模型字段 | `part.model` | `size_m`、`mass_kg` 生效；`model` 会通过格式与资源校验，但 `0.81.1` 运行时不用于替换外观模型，实际模型取 `base` 对应原版件，无有效 `base` 时用 `crate` |
 | 官方基础库模板 | `template` | 只能由 `official.base_lib` 写入；第三方包声明依赖后可引用，不能新增或改写 |
-| 弃用的旧版车辆设计内容 | 不属于模组 `type` | 旧蓝图发动机、旧版基础/四挡传动、旧式变速箱、旧版散热器、旧版自动装弹机、旧版分层装甲、旧版固定顶盖观察塔等已弃用，弃用时间与 `0.81.0` 兼容方式见各主题页与[兼容性与版本边界](Compatibility.md) |
+| 弃用的旧版车辆设计内容 | 不属于模组 `type` | 旧蓝图发动机、旧版基础/四挡传动、旧式变速箱、旧版散热器、旧版自动装弹机、旧版分层装甲、旧版固定顶盖观察塔等已弃用，弃用时间与 `0.81.1` 兼容方式见各主题页与[兼容性与版本边界](Compatibility.md) |
 
 ## 全部类型与字段类型 {: #all-fields }
 
@@ -60,7 +61,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 | `ammo` | `name`(str), `speed_m_s`(pos), `penetration_mm`(num) |
 | `missile` | `name`(str), `base`(str), `mass_kg`(pos), `speed_m_s`(pos), `cost`(num), `stock_m`(vec), `caliber_mm`(pos), `penetration_mm`(num), `damage`(pos), `flight_s`(pos), `control`(str), `warhead`(str), `attack`(str), `model`(str), `flight_model`(str), `icon`(str), `sound`(str), `motor_sound`(str), `trail`(num), `interface`(str), `allow`(list), `deny`(list), `phase`(num) |
 | `launcher` | `name`(str), `model`(str), `icon`(str), `size_m`(vec), `mass_kg`(pos), `cost`(num), `ports`(list), `style`(str), `interface`(str), `allow`(list), `deny`(list), `remote`(bool), `phase`(num), `hosts`(list) |
-| `device` | `name`(str), `category`(str), `translations`(map), `model`(str), `icon`(str), `sound`(str), `size_m`(vec), `mass_kg`(pos), `center_m`(vec), `collision_m`(vec), `durability`(pos), `vehicles`(list), `mounts`(list), `parameters`(map), `components`(list), `key`(str), `power`(str), `period_s`(pos), `enabled`(bool), `action`(str) |
+| `device` | `name`(str), `category`(str), `translations`(map), `model`(str), `icon`(str), `sound`(str), `size_m`(vec), `mass_kg`(pos), `center_m`(vec), `collision_m`(vec), `durability`(pos), `vehicles`(list), `mounts`(list), `parameters`(map), `components`(list), `key`(str), `power`(str), `power_spec`(map), `period_s`(pos), `enabled`(bool), `action`(str) |
 | `component` | `version`(str), `fields`(map), `handler`(str), `requires`(list) |
 | `service` | `version`(str), `fields`(map), `handler`(str) |
 | `event` | `version`(str), `fields`(map) |
@@ -106,7 +107,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 - `armor`：`protection` 每项 ≥0；`density_kg_m3`、`durability` 为有限非负数；`base` 必须是原版护甲 id。
 - `composite`：`layers` 不能为空；每层必须是 `{material: 字符串, thickness_mm: >0}`；`material` 必须写 `core:` 原版材料或完整模组材料 id，无前缀核心 id 会报“缺少材料”；`shell_mm` 只要求 ≥0 有限数。内容加载校验较宽松，但作为车间可用方案必须满足：层数 `1~12`、每层 `≥2 mm`、`shell_mm` 为 `0` 或 `2~32 mm`、总厚 `2×shell_mm + Σ层厚 ≤150 mm`、方案名不超过 48 字符；`shell_mm` 是两侧各一层同厚轧制钢的单片厚度，计入总厚、质量与防护。
 - `plate`：`width_m ≤7.1`、`height_m ≤3.9`、`thickness_mm ≤150`；默认宽 1、高 1、厚 30；超出报“装甲板超出车间尺寸”。
-- `part`：`size_m` 每维必须 `>0`；`base` 必须是对应类型的 `core:` 原版 id。省略 `base` 时数据回退 `crate`；`model` 字段在 `0.81.0` 只做格式与资源校验，运行时不用于替换装饰件模型。
+- `part`：`size_m` 每维必须 `>0`；`base` 必须是对应类型的 `core:` 原版 id。省略 `base` 时数据回退 `crate`；`model` 字段在 `0.81.1` 只做格式与资源校验，运行时不用于替换装饰件模型。
 - 缺省回退：省略 `base` 的 `armor`、`engine`、`suspension`、`machine_gun` 分别沿用 `rolled`、`v_gas`、`S06`、`mg_0` 的数据；如果本意是新建独立参数，建议显式写 `base`，避免静默继承。
 
 ### 武器、乘员与科技
@@ -132,7 +133,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 | `missile` 独立弹种 | 不写 `base` 且 id 不是 `core:*`；必填 `name`、`mass_kg`、`speed_m_s`、`cost`、`stock_m`、`caliber_mm`、`penetration_mm`、`damage`、`flight_s`、`control`、`warhead`、`model`、`icon` |
 | `missile` 继承弹种 | 写了 `base` 或 id 为 `core:*`；只允许 `base`、`name`、`mass_kg`、`speed_m_s`、`cost` |
 | `launcher` | 必填 `name`、`model`、`icon`、`mass_kg`、`cost`、`size_m`、`ports`、`style`；`style` 取 `tube/box/rail`；`ports` 为 1~16 个 `[x,y,z]`；`hosts` 取 `hull/turret` 或省略 |
-| `device` | 必填 `name`、`category`、`model`、`size_m`、`mass_kg`、`vehicles`；`vehicles` ⊆ `tank/helicopter` 且非空；`components` ≤12 |
+| `device` | 必填 `name`、`category`、`model`、`size_m`、`mass_kg`、`vehicles`；`vehicles` ⊆ `tank/helicopter` 且非空；`components` ≤12；电气设备可选 `power_spec`（仅 `power:"electric"`） |
 | `component` | `version` 三段版本、`handler` 函数名、`fields` ≤24 个字段定义；`requires` 为权限数组 |
 | `service` | `version` 三段版本、`handler` 函数名、`fields` ≤24 个字段定义 |
 | `event` | `version` 三段版本、`fields` ≤24 个字段定义；不需要 `handler` |
@@ -141,7 +142,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 
 `launcher`：`size_m` 每维 0.001~40；`ports` 每个分量绝对值 ≤20；`phase` 整数 ≤2；`hosts` 显式填写时必须非空；发射架与弹种双方 `deny` 任一命中即拒绝，否则任一方 `allow` 命中或 `interface` 相同即接受。
 
-`device`：`size_m` 与 `collision_m` 每维 0.001~40；`center_m` 每维绝对值 ≤20；`mounts` 省略时允许 `hull`、`turret`、`airframe`；`power` ∈ `none/engine/electric`（默认 `none`），非 `none` 时在线还要求对应引擎/电力在线；`period_s` 0.05~10（默认 0.2）；`key` ≤24 字符且是游戏可识别的按键名，写 `key` 必须同时声明 `input` 权限；`sound` 扩展名 `ogg/wav/mp3`；`parameters` ≤24 个字段定义，键满足 `^[a-z][a-z0-9_]{0,31}$`。直升机设备随设计存入 `mod_devices`：最多 32 个，坐标 `x/y/z` 绝对值 ≤20 m、旋转 `rx/ry/rz` 绝对值 ≤180°，`decor_id` 为 1~99999999 的唯一整数。
+`device`：`size_m` 与 `collision_m` 每维 0.001~40；`center_m` 每维绝对值 ≤20；`mounts` 省略时允许 `hull`、`turret`、`airframe`；`power` ∈ `none/engine/electric`（默认 `none`），含 `helicopter` 时不能为 `electric`；`engine` 要求引擎运转，`electric` 在 `0.81.1` 按该设备在车载电网中实际分到的供电比例 `ratio>0` 判在线（不是只看全车有电）；`power_spec` 只能配合 `power:"electric"` 使用，须为对象，可写 `standby_w`、`work_w`、`peak_w`、`peak_s`、`minimum`、`priority`、`volts`、`activity`：数值字段有限且 0~1,000,000，`peak_s ≤60`，`priority 0~4`，`minimum ≤1`（运行时夹到 0.01~1.0），`volts` 取 0/12/24/48，`activity` 为字符串（`engine/motion/lights` 或其它常开值）；不写时模组设备默认待机 8 W、工作 60 W、峰值 60 W、优先级 3、启动门槛 1.0、常开、电压不挑；非法时报“data.power_spec 需要电气设备和有限非负参数”；详见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec)。`period_s` 0.05~10（默认 0.2）；`key` ≤24 字符且是游戏可识别的按键名，写 `key` 必须同时声明 `input` 权限；`sound` 扩展名 `ogg/wav/mp3`；`parameters` ≤24 个字段定义，键满足 `^[a-z][a-z0-9_]{0,31}$`。直升机设备随设计存入 `mod_devices`：最多 32 个，坐标 `x/y/z` 绝对值 ≤20 m、旋转 `rx/ry/rz` 绝对值 ≤180°，`decor_id` 为 1~99999999 的唯一整数。
 
 `component`/`service`：`handler` 满足 `^[A-Za-z_][A-Za-z0-9_]{0,48}$`；`fields` 键规则同 `parameters`，字段定义采用 `settings` 同款结构且 `default` 必须通过校验；声明 `component`/`service` 的包必须有 `script`，`requires` 权限必须在 `capabilities` 中。
 
@@ -163,6 +164,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 | `主动防御需要原型 base` | `aps.base` 是否在原版 APS 原型列表中 |
 | `装甲板超出车间尺寸` | `plate` 是否超出 7.1 / 3.9 / 150 上限 |
 | `缺少材料` | `composite.layers[].material` 是否拼错、未写 `core:` 或写成了无前缀核心 id，或目标材料未加载/被移除 |
+| `data.power_spec 需要电气设备和有限非负参数` | 设备 `power` 是否为 `electric`，`power_spec` 是否为对象，字段是否为有限非负数且不超过 0~1,000,000，`volts`/`priority`/`minimum`/`peak_s`/`activity` 是否符合枚举和上限 |
 | `条目格式错误` | JSON 是否可解析、是否 UTF-8 无 BOM、顶层是否为对象或数组、是否缺 `type`/`id` |
 | `坐标不在地图内 xxx` / `地图边长范围 50–4096 m` | `map.layout` 坐标或 `size_m` 是否越界 |
 

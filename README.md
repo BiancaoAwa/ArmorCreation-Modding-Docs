@@ -1,10 +1,10 @@
 # 装甲工程师（ArmorCreation）模组开发文档
 
-《装甲工程师》（ArmorCreation，简称 AC）模组作者文档，对应游戏 `0.81.0`。
+《装甲工程师》（ArmorCreation，简称 AC）模组作者文档，对应游戏 `0.81.1`。
 
 在线文档：<https://biancaoawa.github.io/ArmorCreation-Modding-Docs/>
 
-文档站采用维基百科 Vector 风格与响应式布局，主题色为 `#858177`；正文中的字段、示例与排错口径对应游戏 `0.81.0`。
+文档站采用维基百科 Vector 风格与响应式布局，主题色为 `#858177`；正文中的字段、示例与排错口径对应游戏 `0.81.1`。
 
 覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试；字段与校验以当前游戏版本为准。文档站同时面向 AI Agent 提供 `/llms.txt`、`/llms-full.txt`、`/search-index.json` 机器可读入口；AI Agent 与拆包主题独立成组，并按“客观规则/参考”和“流程/教程”分页，入口见[AI Agent 支持总览](docs/AgentSupport.md)。
 
@@ -26,6 +26,7 @@
 | 内容专题 | [装甲与弹道结算逻辑](docs/ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
 | 内容专题 | [武器、装填与火控逻辑](docs/WeaponFireControl.md) | 炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布 |
 | 内容专题 | [动力、传动与机动逻辑](docs/MobilityPowertrain.md) | 发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地 |
+| 内容专题 | [电力、蓄电池与辅助动力](docs/ElectricalPowerSystem.md) | 车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 `device.power_spec` |
 | 内容专题 | [生涯、科技树与经济](docs/CareerResearchEconomy.md) | 每日时段、企业等级、经营规则预设、科技节点与型号研发费用、`research`/`economy` 条目与奖励结算 |
 | 内容专题 | [生产、合同与市场经营](docs/ProductionContractsMarket.md) | 样车与登记、工位与材料采购、工单、合同验收与交付结算、公开市场挂牌、兵工供货与同行竞争 |
 | 内容专题 | [试验、展会、竞赛与自主科研](docs/TrialsExposCompetitionsResearch.md) | 试车任务与同版本试验记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑 |
@@ -52,7 +53,7 @@
 | 参考与排错 | [原版 core id 速查](docs/CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围 |
 | 参考与排错 | [游戏更新日志](docs/GameChangelog.md) | 各版本游戏内容与 API 变化、弃用节点与模组迁移影响 |
 | 参考与排错 | [调试与常见错误](docs/Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
-| 参考与排错 | [兼容性与版本边界](docs/Compatibility.md) | `0.81.0` 支持范围、联机矩阵、存档依赖、旧版本适配 |
+| 参考与排错 | [兼容性与版本边界](docs/Compatibility.md) | `0.81.1` 支持范围、联机矩阵、存档依赖、旧版本适配 |
 | 参考与排错 | [常见问题](docs/Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |
 | 参考与排错 | [术语表](docs/Glossary.md) | AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语 |
 

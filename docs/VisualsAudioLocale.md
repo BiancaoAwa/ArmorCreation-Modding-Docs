@@ -21,7 +21,7 @@
 | `livery` | `name`(str), `base`(str), `texture`(str) | `base` 必须是原版 `core:` 涂装 id |
 | `template` | 仅官方库声明 | 第三方只通过条目的 `template` 字段引用，不在内容里自建模板 |
 
-`decal`、`fx` 只出现在 LOCAL 配置允许列表中；`0.81.0` 的 `fields.json` 没有列出这两个条目类型。除非后续游戏版本明确提供对应 `type` 与字段，否则不要在 `content/` 中自建 `decal`/`fx` 条目。
+`decal`、`fx` 只出现在 LOCAL 配置允许列表中；`0.81.1` 的 `fields.json` 没有列出这两个条目类型。除非后续游戏版本明确提供对应 `type` 与字段，否则不要在 `content/` 中自建 `decal`/`fx` 条目。
 
 `preview` 是 `mod.json` 的清单字段，不是 LOCAL 条目，也不能用于 `{"setting": ...}` 替换；它指向包内图片，文件必须存在。
 
@@ -71,7 +71,7 @@
 
 `theme` 属于 LOCAL，可以引用 `sync: false` 的本地配置：
 
-运行时由 `ui/skin.gd` 读取 `DB.last("theme")`：**最后一个已加载且未移除的 `theme` 条目**的 `accent` 会写入 `Label`、`Button`、`OptionButton`、`CheckButton`、`PopupMenu`、`MenuButton`、`LineEdit` 的 `font_hover_color` 与 `font_pressed_color`（悬停/按下文字色）。未写 `accent` 或没有 `theme` 条目时使用默认强调色 `e6bb78`。焦点框、`PrimaryAction` 按钮背景、进度条等其余样式在 `0.81.0` 仍使用内置 `ACCENT` 常量，不会随 `accent` 改变。`accent` 必须是合法 HTML 颜色串。
+运行时由 `ui/skin.gd` 读取 `DB.last("theme")`：**最后一个已加载且未移除的 `theme` 条目**的 `accent` 会写入 `Label`、`Button`、`OptionButton`、`CheckButton`、`PopupMenu`、`MenuButton`、`LineEdit` 的 `font_hover_color` 与 `font_pressed_color`（悬停/按下文字色）。未写 `accent` 或没有 `theme` 条目时使用默认强调色 `e6bb78`。焦点框、`PrimaryAction` 按钮背景、进度条等其余样式在 `0.81.1` 仍使用内置 `ACCENT` 常量，不会随 `accent` 改变。`accent` 必须是合法 HTML 颜色串。
 
 `mod.json` 片段：
 
@@ -152,7 +152,7 @@
 
 原版语音核心 id 有 `en`、`ru`、`de`、`ja`、`zh`、`he`、`es`、`fr`。新增语音条目使用 `包id:键名` 形式的 id，启用后会追加进 `CrewLanguages.IDS`，并出现在全局音频设置的“车组语音”、载具设计的 `crew_language` 以及乘员的“个人语言”选项中。
 
-### 0.81.0 实际加载规则
+### 0.81.1 实际加载规则
 
 - 新增的模组语言 id 含冒号 `:` 时，游戏以原版中文语音包 `assets/audio/crew/zh/lines.json` 作为基础台词库：字幕、其他事件和未匹配到 `event` 的片段全部沿用原版中文车组。
 - 播放当前事件时，只有条目自带的 `event` 与正在播放的语音事件相等，才会把音频换成该条目的 `sound`；若未写 `event`，只替换 `battle_ready`。
@@ -201,7 +201,7 @@
 }
 ```
 
-### 0.81.0 语音事件（92 个）
+### 0.81.1 语音事件（92 个）
 
 以下名称来自 `audio/crew_voice.gd` 的 `EVENTS`，与原版 `assets/audio/crew/zh/lines.json` 的 `events` 键一致；`voice.event` 必须取其中一个才有实际效果。
 
@@ -271,7 +271,7 @@ dismount_check  remount_done  outside_call  battle_relief
 - `texture` 是包内贴图路径，运行时作为 `pattern_mask` 图案遮罩叠加，颜色仍来自 `base` 原版预设的调色板；它不会直接覆盖成整张成品涂装。涂装选择卡片与缩略图则直接显示 `texture`。
 - 未写 `base` 时运行期会回退到第一个原版预设，容易得到非预期配色/图案，建议始终显式写 `base`。
 - 新增条目会写入原版涂装预设表并出现在涂装选择列表中。
-- `0.81.0` 的 `livery` 原版预设共 72 个，包括新增的 `F` 法制系列 `CAM_F_001`～`CAM_F_012`。
+- `0.81.1` 的 `livery` 原版预设共 72 个，包括新增的 `F` 法制系列 `CAM_F_001`～`CAM_F_012`。
 - 不要在没有确认原版 id 的情况下手写 `base`；从开发者面板复制完整 `core:` id 最稳妥。
 
 ## 本地配置与联机

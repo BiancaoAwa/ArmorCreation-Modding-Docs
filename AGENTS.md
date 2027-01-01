@@ -4,7 +4,7 @@
 
 ## 仓库职责
 
-- 本仓库是《装甲工程师》（ArmorCreation，简称 AC）的模组开发文档站，规则基线为游戏 `0.81.0`。
+- 本仓库是《装甲工程师》（ArmorCreation，简称 AC）的模组开发文档站，规则基线为游戏 `0.81.1`。
 - `docs/*.md` 是正文唯一来源；`site/` 由 `Tools/BuildSite.py` 生成且被 `.gitignore` 忽略，不要手改或提交 `site/`。
 - `Tools/BuildSite.py` 同时生成 `search-index.json`、`llms.txt` 与 `llms-full.txt`；页面列表来自其中的 `NAV_GROUPS`。
 - 公开站点：<https://biancaoawa.github.io/ArmorCreation-Modding-Docs/>。
@@ -12,7 +12,7 @@
 ## 写作与规范
 
 - 面向读者的正文使用中文，先给结论再给规则和示例；不写内部推理过程、资料来源说明或待办。
-- 不编造字段、报错文案或校验规则。涉及游戏行为时，以 `0.81.0` 实际接口为准，并与 `docs/ReferenceFields.md`、`docs/Compatibility.md` 保持一致。
+- 不编造字段、报错文案或校验规则。涉及游戏行为时，以 `0.81.1` 实际接口为准，并与 `docs/ReferenceFields.md`、`docs/Compatibility.md` 保持一致。
 - 文档通用化：示例包统一用 `example.*`、`other.*`；`awa.armor` 只作为真实第三方示例，不把任何单一模组写成框架前提。
 - 区分游戏强制规则与作者建议：目录组织、版本位选择、发布和检查流程写为建议；游戏校验与运行期行为写为规则。
 - 文件名与文本文件使用 PascalCase，不加编号或版本前缀；游戏固定文件名（`mod.json`、`profiles.json`、`search-index.json` 等）和固定目录名（`content/`、`patches/`、`scripts/`）保持原样。

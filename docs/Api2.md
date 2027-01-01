@@ -1,6 +1,6 @@
 # API 2 与 Lua
 
-API 2 在数据包基础上增加设备、发射架、独立弹种、组件、服务、事件和 Lua 脚本。只做材料、数值、复合装甲时继续用 API 1；需要脚本行为时再用 API 2。完整可套用的条目与脚本示例见[API 2 实战配方](Api2Recipes.md)。
+API 2 在数据包基础上增加设备、发射架、独立弹种、组件、服务、事件和 Lua 脚本。只做材料、数值、复合装甲时继续用 API 1；需要脚本行为时再用 API 2。完整可套用的条目与脚本示例见[API 2 实战配方](Api2Recipes.md)；`0.81.1` 起电动设备接入车载直流电网，负载档案、在线判定与 `ctx.power` 见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec)。
 
 ## 清单与权限
 
@@ -114,7 +114,8 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `collision_m` | 若写，每维 0.001~40 |
 | `center_m` | 若写，每维绝对值 ≤20 |
 | `mounts` | 省略时允许 `hull`、`turret`、`airframe`；显式填写必须非空且 ⊆ 这三者；含 `tank` 时须包含 `hull` 或 `turret`；含 `helicopter` 时须包含 `airframe` |
-| `power` | `none` / `engine` / `electric`，默认 `none`；`vehicles` 含 `helicopter` 时不能为 `electric`；非 `none` 时在线还要求引擎运转或电力在线 |
+| `power` | `none` / `engine` / `electric`，默认 `none`；`vehicles` 含 `helicopter` 时不能为 `electric`。`engine` 在线要求引擎运转；`electric` 在 `0.81.1` 接入车载直流电网，按该设备实际分到的供电比例 `ratio > 0` 判在线（不是只看全车有电）；`none` 不要求供电 |
+| `power_spec` | 可选，`map`；仅 `power:"electric"` 设备可写，是接入电网时的负载档案。校验失败报“data.power_spec 需要电气设备和有限非负参数”；字段、限制与默认值见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec) |
 | `period_s` | 0.05~10，默认 0.2 |
 | `components` | 最多 12 个 |
 | `key` | ≤24 字符，且是游戏可识别的按键名；声明 `key` 必须在 `capabilities` 中包含 `input`，否则报“缺少 input 权限” |
@@ -172,6 +173,12 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 
 `api`、`event`、`handler`、`id`、`type`、`dt`、`enabled`、`online`、`health`、`angle`、`time`、`speed`、`platform`（`"tank"` 或 `"helicopter"`）、`params`、`state`、`settings`、`reply`
 
+条件字段（不依赖权限，不满足条件时不出现）：
+
+| 字段 | 出现条件 | 含义 |
+| --- | --- | --- |
+| `power` | 安装在坦克上、`power:"electric"` 的模组设备，且该设备已注册到车载电网 | `{requested_w, received_w, ratio, reason}`：当前请求功率、实际分到功率（单位 W，`requested_w=0` 时按供电/关闭状态给 `received_w=0`）、分配比例 `ratio`（`got/want`，0~1），以及状态原因（`"功率不足"`、`"等待供电稳定"`、`"降功率"`、`"已关闭"`、`"设备已关闭"`、`"模块失效"` 等，或空串） |
+
 按权限附带：
 
 | 字段 | 权限 | 含义 |
@@ -190,7 +197,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `handler` | 当前执行的 handler 名 |
 | `id`、`type` | 当前设备或组件对应的条目 id 与类型 |
 | `dt`、`time` | 本次调用的时间步长与累计运行时间 |
-| `enabled`、`online` | 设备是否启用、当前是否在线 |
+| `enabled`、`online` | 设备是否启用、当前是否在线；`power:"electric"` 模组设备在 `0.81.1` 要求启用、健康 >0.05 且所在电网的分配比例 `ratio >0` 才算在线（部分降功率但 `ratio >0` 仍算在线） |
 | `health` | 设备当前健康值 |
 | `angle`、`speed` | 设备当前角度与速度状态 |
 | `platform` | 所在平台：`"tank"` 或 `"helicopter"` |
@@ -251,7 +258,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 1. **定接口**：只做数据扩展用 API 1；需要设备/脚本时清单 `api_version` 与 `schema_version` 都写 `2`。
 2. **列功能**：列出要用的内置组件与返回值（如 `display`、`sensor`、`input`），按“按功能选权限”取并集写入 `capabilities`。
 3. **写清单**：声明 `script` 与 `lua` 成对；需要依赖或官方模板时补 `dependencies`。
-4. **写条目**：在 `content/` 放置 `device` 条目，填齐 `name`、`category`、`model`、`size_m`、`mass_kg`、`vehicles` 等必填字段。
+4. **写条目**：在 `content/` 放置 `device` 条目，填齐 `name`、`category`、`model`、`size_m`、`mass_kg`、`vehicles` 等必填字段；`power:"electric"` 设备可按需补 `power_spec` 声明用电档案。
 5. **准备资源**：`model` 必须是包内真实 `glb/gltf`，并通过 PackedScene、网格数量与 glTF 扩展校验。
 6. **写脚本**：定义 `register(ctx)`（返回空表）与 `device(ctx)`；只返回文档列出的键，标量表保持扁平。
 7. **校验打包**：运行 `modkit.py check`、`modkit.py pack`，确认清单、资源、字段与版本规则通过。

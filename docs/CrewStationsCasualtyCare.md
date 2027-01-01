@@ -1,6 +1,6 @@
 # 乘员、车组与战伤救护（Crew Stations & Casualty Care）
 
-对应游戏 `0.81.0`。本页说明载具乘员席位的岗位与副职、姿态工效、设计期的站位与武器站效率、战斗中乘员的伤情/失血/急救/医疗包/休养与自动换岗。乘员受伤结算后转入营区疗养、永久伤情限制、退役返聘的流程见[员工、军营与医疗](WorkforceCampMedical.md#medical-care)；岗位效率如何进入火炮装填与射控公式见[武器、装填与火控逻辑](WeaponFireControl.md)。
+对应游戏 `0.81.1`。本页说明载具乘员席位的岗位与副职、姿态工效、设计期的站位与武器站效率、战斗中乘员的伤情/失血/急救/医疗包/休养与自动换岗。乘员受伤结算后转入营区疗养、永久伤情限制、退役返聘的流程见[员工、军营与医疗](WorkforceCampMedical.md#medical-care)；岗位效率如何进入火炮装填与射控公式见[武器、装填与火控逻辑](WeaponFireControl.md)。
 
 ## 五个主岗位与副职权限 {: #crew-roles }
 
@@ -35,7 +35,7 @@
 | 6 | 敞口靠沿站立 | 敞篷车、开放武器环与顶置机枪常态依托姿态 | 1.35 |
 | 7 | 紧凑蜷坐 | 双膝与双肩内收，适配极窄轻型车体与微型炮塔 | 0.84 |
 
-- `POSE_ERGONOMICS[0]` 会直接乘进自动乘员从舱口升起/探身的 `move_toward` 速度，越高越快；当前 `0.81.0` 的脚本中只读取了每行的第一项，后两项没有其他计算引用。
+- `POSE_ERGONOMICS[0]` 会直接乘进自动乘员从舱口升起/探身的 `move_toward` 速度，越高越快；当前 `0.81.1` 的脚本中只读取了每行的第一项，后两项没有其他计算引用。
 - `pose = 3`（半躺）在座位站位与武器站计算里还会额外乘 `lift = 0.8`，同时影响**车长站位**与**装填手装填站位**；其余姿态的 `lift = 1.0`。`pose = 1`（站姿）在游戏文案中强调装填快，但在 `crew_roster` 的数值里并没有额外的装填乘数；它的实际收益主要在人体包围盒与探身倍率。
 
 ## 设计期：站位、适配与武器站效率 {: #station-placement }
@@ -252,4 +252,4 @@
 
 - 五个主岗位、`hull_gunner` 副职、8 种姿态、`POSE_ERGONOMICS` 表、`fit_range` 的距离阈值、炮塔 `space` 与 `rack_distance`、`confined` 的 `crew_fit` 折减、健康/失血阈值、伤情部位倍率、医疗包规格（`medkit_light` / `medkit_crew`）、自救/互救时长、`75 秒` 休养与自动换岗优先级都没有对应的模组数据条目或字段，**不能通过数据包改写**。
 - 模组能调整的是载具设计/蓝图本身：选择原版乘员模块的 `type`、位置、楼层区域、`turret_id`、`pose`、`seat_height`、`duties` 与炮位/弹架布局；安装 `medkit_light`、`medkit_crew`；通过 `crew_look`、`crew_head` 等 LOCAL 条目更换乘员外观与头部外观（见[视觉、音频与本地内容](VisualsAudioLocale.md)）。这些选择会通过上述设计与战斗公式间接影响乘员效率与存活，但不能新增岗位、修改失血常量或绕过医疗包次数。
-- `vehicle/crew_life.gd`、`vehicle/crew_change.gd`、`vehicle/crew_system.gd` 中的函数是游戏内部脚本逻辑，不是稳定模组 API；`0.81.0` 的公开模组接口不应假定可以直接调用或覆盖它们。
+- `vehicle/crew_life.gd`、`vehicle/crew_change.gd`、`vehicle/crew_system.gd` 中的函数是游戏内部脚本逻辑，不是稳定模组 API；`0.81.1` 的公开模组接口不应假定可以直接调用或覆盖它们。

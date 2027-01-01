@@ -1,6 +1,6 @@
 # 资源与模型规范
 
-本页汇总 `0.81.0` 对包内资源路径、图片、音频、3D 模型与资源重定向的校验口径。各字段属于哪个条目类型见[条目类型与字段速查](ReferenceFields.md)；地图专属资源尺寸与布局见[地图与布局](MapAuthoring.md)。
+本页汇总 `0.81.1` 对包内资源路径、图片、音频、3D 模型与资源重定向的校验口径。各字段属于哪个条目类型见[条目类型与字段速查](ReferenceFields.md)；地图专属资源尺寸与布局见[地图与布局](MapAuthoring.md)。
 
 ## 资源路径规则
 
@@ -69,7 +69,7 @@ API 2 包在安装校验时会对模型字段做加载检查：
 | `missile.model` / `launcher.model` / `device.model` | API 2 条目模型的可见外观；独立导弹、发射架、设备按各自契约填写并检查网格数 |
 | `missile.flight_model` | 导弹飞行阶段使用的模型；和 `model` 一样接受 API 2 的 PackedScene 与网格检查 |
 | `machine_gun.model` | 机枪外观模型；省略时沿用 `base` 或原版模型 |
-| `part.model` | `0.81.0` 会做格式与资源检查，但安装与渲染**不使用**该字段；装饰件模型实际取 `base` 对应原版模型，缺省回退 `crate` |
+| `part.model` | `0.81.1` 会做格式与资源检查，但安装与渲染**不使用**该字段；装饰件模型实际取 `base` 对应原版模型，缺省回退 `crate` |
 
 ## 资源重定向 assets_redirects
 

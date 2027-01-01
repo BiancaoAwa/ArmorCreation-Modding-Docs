@@ -19,7 +19,7 @@ from pygments.formatters import HtmlFormatter
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 SITE_TITLE = "装甲工程师模组开发文档"
-SITE_DESC = "面向《装甲工程师》（ArmorCreation）模组作者与 AI Agent 的中文文档，对应游戏 0.81.0。"
+SITE_DESC = "面向《装甲工程师》（ArmorCreation）模组作者与 AI Agent 的中文文档，对应游戏 0.81.1。"
 SITE_URL = "https://biancaoawa.github.io/ArmorCreation-Modding-Docs"
 REPO_URL = "https://github.com/BiancaoAwa/ArmorCreation-Modding-Docs"
 
@@ -47,6 +47,7 @@ NAV_GROUPS = [
             ("ArmorBallistics", "装甲与弹道结算逻辑", "穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则。"),
             ("WeaponFireControl", "武器、装填与火控逻辑", "炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布。"),
             ("MobilityPowertrain", "动力、传动与机动逻辑", "发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地。"),
+            ("ElectricalPowerSystem", "电力、蓄电池与辅助动力", "车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 device.power_spec。"),
             ("CareerResearchEconomy", "生涯、科技树与经济", "每日时段、企业等级、经营规则预设、76 个科技节点与型号研发费用、research/economy 条目与奖励结算。"),
             ("ProductionContractsMarket", "生产、合同与市场经营", "样车与登记、工厂产线与材料采购、订单合同验收与交付结算、公开市场挂牌、兵工供货、同行竞争与岗位加成。"),
             ("TrialsExposCompetitionsResearch", "试验、展会、竞赛与自主科研", "59 项试车任务与同版本记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑。"),
@@ -93,7 +94,7 @@ NAV_GROUPS = [
             ("CoreIds", "原版 core id 速查", "护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围。"),
             ("GameChangelog", "游戏更新日志", "各版本游戏内容与 API 变化、弃用节点和模组迁移影响。"),
             ("Debugging", "调试与常见错误", "诊断入口、profiles.json 引用、报错对照与症状排查。"),
-            ("Compatibility", "兼容性与版本边界", "0.81.0 支持范围、联机矩阵、存档依赖与旧版本适配。"),
+            ("Compatibility", "兼容性与版本边界", "0.81.1 支持范围、联机矩阵、存档依赖与旧版本适配。"),
             ("Faq", "常见问题", "按安装、条目、资源、API 2、联机发布与文档工具分类的问答。"),
             ("Glossary", "术语表", "AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语。"),
         ],
@@ -282,7 +283,7 @@ def shell(
         article_html = (
             '<article class="prose">'
             f'<header class="wiki-title"><h1>{html.escape(page_title)}</h1>'
-            '<div class="wiki-site-sub">游戏 0.81.0</div></header>'
+            '<div class="wiki-site-sub">游戏 0.81.1</div></header>'
             f'{toc_box}{body}{related}{categories}{footer_info}</article>'
         )
     elif is_home:
@@ -351,7 +352,7 @@ def shell(
         <span class="brand-text"><strong>装甲工程师</strong><small>MODDING DOCS</small></span>
       </a>
       <div class="topbar-actions">
-        <span class="version-pill">0.81.0</span>
+        <span class="version-pill">0.81.1</span>
         <button class="search-trigger" type="button" aria-label="搜索文档">
           {icons["search"]}<span class="search-label">搜索文档</span><span class="search-go">搜索</span>
         </button>
@@ -374,7 +375,7 @@ def shell(
         {article_html}
         {pager}
         <footer class="footer">
-          <span>《装甲工程师》（ArmorCreation）模组开发文档 · 游戏 0.81.0</span>
+          <span>《装甲工程师》（ArmorCreation）模组开发文档 · 游戏 0.81.1</span>
           <span><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a> · CC BY-SA 4.0</span>
         </footer>
       </div>
@@ -423,7 +424,7 @@ def write_agent_exports(markdown_pages: list[tuple[str, dict, str]]) -> None:
     summary = [
         f"# {SITE_TITLE}",
         "",
-        f"> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.81.0。",
+        f"> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.81.1。",
         "",
         f"- 站点：{base}/",
         f"- 全量正文：{base}/llms-full.txt",
@@ -456,7 +457,7 @@ def write_agent_exports(markdown_pages: list[tuple[str, dict, str]]) -> None:
     full = [
         f"# {SITE_TITLE}（完整正文）",
         "",
-        "> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.81.0。",
+        "> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.81.1。",
         f"> 在线站点：{base}/　搜索索引：{base}/search-index.json",
         "",
         "本文件由 `Tools/BuildSite.py` 自动生成，按导航顺序包含全部文档的 Markdown 原文。",
@@ -562,7 +563,7 @@ def build() -> None:
   <section class="wiki-welcome">
     <div class="wiki-welcome-head"><span>ARMORCREATION</span><span>MODDING DOCS</span></div>
     <h1>装甲工程师模组开发文档</h1>
-    <p class="wiki-lead">面向《装甲工程师》（ArmorCreation，简称 AC）模组作者的中文文档，对应游戏 <code>0.81.0</code>。覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试。</p>
+    <p class="wiki-lead">面向《装甲工程师》（ArmorCreation，简称 AC）模组作者的中文文档，对应游戏 <code>0.81.1</code>。覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试。</p>
     <div class="wiki-actions">
       <a class="btn primary" href="docs/GettingStarted.html">快速开始</a>
       <a class="btn" href="docs/Walkthrough.html">完整实战</a>
@@ -576,7 +577,7 @@ def build() -> None:
     <div class="wiki-infobox-title">文档概览</div>
     <table class="wiki-infobox-table">
       <tbody>
-        <tr><th>游戏版本</th><td><code>0.81.0</code></td></tr>
+        <tr><th>游戏版本</th><td><code>0.81.1</code></td></tr>
         <tr><th>接口</th><td>API 1 · API 2 / Lua</td></tr>
         <tr><th>文档</th><td>{len(PAGES)} 篇，{len(NAV_GROUPS)} 个分组</td></tr>
         <tr><th>示例包</th><td>2 套</td></tr>
