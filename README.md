@@ -24,6 +24,7 @@
 | 清单与内容规范 | [条目类型与字段速查](docs/ReferenceFields.md) | 全部 `type` 的字段类型、通用规则、关键校验与错误定位 |
 | 内容专题 | [护甲、复合装甲与附加板](docs/ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
 | 内容专题 | [装甲与弹道结算逻辑](docs/ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
+| 内容专题 | [武器、装填与火控逻辑](docs/WeaponFireControl.md) | 炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布 |
 | 内容专题 | [常见做法](docs/Recipes.md) | 新增材料、引用外部材料、超 150 mm 复合结构、附加板、跨模组补丁与配置 |
 | 内容专题 | [地图与布局](docs/MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则、本地自检与排错 |
 | 内容专题 | [视觉、音频与本地内容](docs/VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 配置 |

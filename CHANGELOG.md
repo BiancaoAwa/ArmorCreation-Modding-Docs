@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+- 新增[武器、装填与火控逻辑](docs/WeaponFireControl.md)：解析炮族与口径/倍径限制、5 套线膛母胚与滑膛/榴弹炮固定母胚、穿深/初速/质量/冲量/后坐行程/装填公式、可用弹种与弹道缩放、手动与自动装填、机枪/机炮过热、稳定器与测距仪、散布/后坐/故障文字与平衡调整含义。
+- 更新[术语表](docs/Glossary.md)、[文档目录](docs/Directory.md)、[常见问题](docs/Faq.md)、README 与首页导航，加入“武器与火控”术语和武器逻辑页入口。
 - 新增[装甲与弹道结算逻辑](docs/ArmorBallistics.md)：解析穿深预算与速度衰减、弹种跳弹/转正参数、单层等效厚度与过匹配、APFSDS/HEAT 倾角修正、HESH 背面剥落、复合层路径与 `shell_mm` 双层外壳、耐久与磨损/开孔、7 种原版反应装甲规则与材料数值表。
 - 修正复合装甲 `150 mm` 上限口径：[护甲、复合装甲与附加板](docs/ArmorCompositePlate.md)、[常见做法](docs/Recipes.md)、[完整实战](docs/Walkthrough.md)、[兼容性与版本边界](docs/Compatibility.md)、[常见问题](docs/Faq.md)、README 与示例包统一改为“内容加载校验较宽松，但车间方案必须满足 `2×shell_mm + Σ层厚 ≤150 mm`、每层 `≥2 mm`、`1~12` 层、`shell_mm` 为 `0` 或 `2~32 mm`”；明确 `shell_mm` 会在两侧各生成一层同厚轧制钢并计入总厚，超过 150 mm 的整体结构应使用基础结构装甲（`8~300 mm`）或模块化装甲。
 - 更新[术语表](docs/Glossary.md)、[文档目录](docs/Directory.md)、首页导航与站点描述，补充等效厚度、跳弹窗口、转正、过匹配与 `durability` 的真实作用。
