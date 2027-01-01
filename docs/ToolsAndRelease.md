@@ -14,6 +14,14 @@
 - 安装、升级恢复与 `profiles.json` 行为：[加载、安装与生命周期](LoadOrderAndLifecycle.md)。
 - 清单字段：[mod.json 清单](Manifest.md)。
 
+## 拆包与本地核验
+
+核实本机游戏版本、原版字段、默认值或资源路径时，使用“模组流程”里的拆包文档：
+
+- 先看格式与产物可信度：[游戏包与脚本格式](GamePackageFormat.md)。
+- 亲手提取、解码与检索：[手动拆包教程](UnpackManual.md)。
+- 让 AI Agent 把拆包结果当作证据使用：[AI 与拆包查证](AgentUnpack.md)。
+
 ## 快速命令
 
 ```text

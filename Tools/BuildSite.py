@@ -23,113 +23,263 @@ SITE_DESC = "面向《装甲工程师》（ArmorCreation）模组作者与 AI Ag
 SITE_URL = "https://biancaoawa.github.io/ArmorCreation-Modding-Docs"
 REPO_URL = "https://github.com/BiancaoAwa/ArmorCreation-Modding-Docs"
 
+def page(name: str, title: str, desc: str) -> dict:
+    return {"kind": "page", "name": name, "title": title, "desc": desc}
+
+
+def branch(title: str, children: list[dict]) -> dict:
+    return {"kind": "branch", "title": title, "children": children}
+
+
 NAV_GROUPS = [
     (
-        "入门与导览",
+        "模组流程",
         [
-            ("Directory", "文档目录", "全站分组索引、推荐学习路径、按任务找文档与文档约定。"),
-            ("GettingStarted", "快速开始", "API 1 / API 2 区别、安装目录与最小护甲模组。"),
-            ("Walkthrough", "完整实战", "从零制作带配置项的装甲包：材料、复合层、附加板、发布与升级。"),
+            branch(
+                "入门与导览",
+                [
+                    page("Directory", "文档目录", "全站分组索引、推荐学习路径、按任务找文档与文档约定。"),
+                    page("GettingStarted", "快速开始", "API 1 / API 2 区别、安装目录与最小护甲模组。"),
+                    page("Walkthrough", "完整实战", "从零制作带配置项的装甲包：材料、复合层、附加板、发布与升级。"),
+                ],
+            ),
+            branch(
+                "模组基础与规范",
+                [
+                    page("Manifest", "mod.json 清单", "必填与可选字段、版本规则、依赖、加载顺序、配置项。"),
+                    page("Content", "内容条目", "content / patches 扫描、add/patch/replace/remove、命名空间、继承与运行规则。"),
+                    page("ReferenceFields", "条目类型与字段速查", "全部 type 按系统分类、字段类型、通用规则、关键校验与错误定位。"),
+                    page("Recipes", "常见做法", "新增材料、引用外部材料、150 mm 上限复合结构、附加板、跨模组补丁与配置。"),
+                ],
+            ),
+            branch(
+                "脚本与扩展",
+                [
+                    page("Api2", "API 2 与 Lua", "能力声明、条目契约、内置组件、Lua 运行时、返回键与预算。"),
+                    page("Api2Recipes", "API 2 实战配方", "独立导弹与发射架、旋转测距仪、事件广播三套完整示例。"),
+                ],
+            ),
+            branch(
+                "打包、发布与生命周期",
+                [
+                    page("ToolsAndRelease", "打包与发布总览", "ModKit 与打包发布主题入口，区分客观规则页与流程建议页。"),
+                    page("PackagingRules", "打包格式与包体规则", "ModKit 接口、.aemod / .aemodpack 结构、包体限制、导入规则与版本字段规则。"),
+                    page("ReleaseWorkflow", "发布流程与模板", "目录组织、版本位选择、发布说明模板、更新流程、仓库结构与发布前自检建议。"),
+                    page("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、profiles.json、升级恢复、组合、存档保护与联机切换。"),
+                    page("BlueprintSharing", "车辆蓝图与设计码", ".aev、设计码、PNG 蓝图的格式、体积限制与模组依赖导入规则。"),
+                ],
+            ),
+            branch(
+                "拆包与本地核验",
+                [
+                    page("GamePackageFormat", "游戏包与脚本格式", "PCK、GDC/GDSC、令牌缓冲与拆包产物的客观结构。"),
+                    page("UnpackManual", "手动拆包教程", "准备、安装依赖、提取、脚本解码、检索、全资源导出与清理的完整步骤。"),
+                    page("AgentUnpack", "AI 与拆包查证", "为什么 AI 需要本地拆包、证据源映射、查证方法与上下文控制。"),
+                ],
+            ),
+            branch(
+                "调试与检查",
+                [
+                    page("Debugging", "调试与常见错误", "诊断入口、profiles.json 引用、报错对照与症状排查。"),
+                ],
+            ),
         ],
     ),
     (
-        "模组基础与规范",
+        "AI Agent",
         [
-            ("Manifest", "mod.json 清单", "必填与可选字段、版本规则、依赖、加载顺序、配置项。"),
-            ("Content", "内容条目", "content / patches 扫描、add/patch/replace/remove、命名空间、继承与运行规则。"),
-            ("ReferenceFields", "条目类型与字段速查", "全部 type、字段类型、通用规则、关键校验与错误定位。"),
-            ("Recipes", "常见做法", "新增材料、引用外部材料、150 mm 上限复合结构、附加板、跨模组补丁与配置。"),
+            branch(
+                "入口与提示词",
+                [
+                    page("AgentSupport", "AI Agent 界面", "文档入口与可复制提示词，直接连接常规模组开发页面。"),
+                ],
+            ),
+            branch(
+                "规则与工作流",
+                [
+                    page("AgentRules", "AI Agent 约束与边界", "模组内容边界、权限约束、本地研究边界、版本与证据规则。"),
+                    page("AgentWorkflow", "AI Agent 工作流", "从读文档、生成模组到 ModKit 与游戏内验证的流程、任务模板和失败模式。"),
+                ],
+            ),
+            branch(
+                "机器可读导出",
+                [
+                    page("AgentExports", "机器可读入口参考", "llms.txt、llms-full.txt、search-index.json 与 AGENTS.md 的结构和限制。"),
+                ],
+            ),
         ],
     ),
     (
-        "装甲与武器系统",
+        "机制",
         [
-            ("ArmorCompositePlate", "护甲、复合装甲与附加板", "armor、composite、plate 的字段、数值口径与示例。"),
-            ("ArmorBallistics", "装甲与弹道结算逻辑", "穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则。"),
-            ("WeaponFireControl", "武器、装填与火控逻辑", "炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布。"),
-        ],
-    ),
-    (
-        "载具与动力系统",
-        [
-            ("MobilityPowertrain", "动力、传动与机动逻辑", "发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地。"),
-            ("CoolingThermalManagement", "散热、液冷回路与热管理", "发动机产热与冷却方式、换热芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、寒冷泥水损伤、冷却页试算、热信号与旧散热器迁移。"),
-            ("ElectricalPowerSystem", "电力、蓄电池与辅助动力", "车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 device.power_spec。"),
-        ],
-    ),
-    (
-        "乘员与车内系统",
-        [
-            ("CrewStationsCasualtyCare", "乘员、车组与战伤救护", "5 个主岗位与副职、8 种姿态与工效、设计期站位/干涉/武器站效率、伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗。"),
-        ],
-    ),
-    (
-        "生涯与经营系统",
-        [
-            ("CareerResearchEconomy", "生涯、科技树与经济", "每日时段、企业等级、经营规则预设、76 个科技节点与型号研发费用、research/economy 条目与奖励结算。"),
-            ("ProductionContractsMarket", "生产、合同与市场经营", "样车与登记、工厂产线与材料采购、订单合同验收与交付结算、公开市场挂牌、兵工供货、同行竞争与岗位加成。"),
-            ("TrialsExposCompetitionsResearch", "试验、展会、竞赛与自主科研", "59 项试车任务与同版本记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑。"),
-            ("WorkforceCampMedical", "员工、军营与医疗", "9 个员工岗位与初始编制、聘任/班次/用餐/休假/培训与日薪、营区 8 时段与 7 个房间、伤情疗养/治疗加速、永久岗位限制与退役返聘。"),
-        ],
-    ),
-    (
-        "地图与视听资源",
-        [
-            ("MapAuthoring", "地图与布局", "map 条目、布局 JSON、资源要求、坐标规则与排错。"),
-            ("VisualsAudioLocale", "视觉、音频与本地内容", "theme、audio、music、voice、crew_look、crew_head、livery 与 LOCAL。"),
-            ("AssetsAndResources", "资源与模型规范", "路径安全、图片、音频、glTF/GLB 限制、assets_redirects 与同步。"),
-        ],
-    ),
-    (
-        "API 2 与脚本",
-        [
-            ("Api2", "API 2 与 Lua", "能力声明、条目契约、内置组件、Lua 运行时、返回键与预算。"),
-            ("Api2Recipes", "API 2 实战配方", "独立导弹与发射架、旋转测距仪、事件广播三套完整示例。"),
-        ],
-    ),
-    (
-        "工具与生命周期",
-        [
-            ("ToolsAndRelease", "打包与发布总览", "ModKit 与打包发布主题入口，区分客观规则页与流程建议页。"),
-            ("PackagingRules", "打包格式与包体规则", "ModKit 接口、.aemod / .aemodpack 结构、包体限制、导入规则与版本字段规则。"),
-            ("ReleaseWorkflow", "发布流程与模板", "目录组织、版本位选择、发布说明模板、更新流程、仓库结构与发布前自检建议。"),
-            ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、profiles.json、升级恢复、组合、存档保护与联机切换。"),
-            ("BlueprintSharing", "车辆蓝图与设计码", ".aev、设计码、PNG 蓝图的格式、体积限制与模组依赖导入规则。"),
-        ],
-    ),
-    (
-        "AI Agent 与拆包",
-        [
-            ("AgentSupport", "AI Agent 支持总览", "页面分工与类型标注（规则/参考/教程），给出按任务的阅读路径。"),
-            ("AgentRules", "AI Agent 约束与边界", "模组内容边界、权限约束、本地研究边界、版本与证据规则。"),
-            ("AgentExports", "机器可读入口参考", "llms.txt、llms-full.txt、search-index.json 与 AGENTS.md 的结构和限制。"),
-            ("GamePackageFormat", "游戏包与脚本格式", "PCK、GDC/GDSC、令牌缓冲与拆包产物的客观结构。"),
-            ("AgentUnpack", "AI 与拆包查证", "为什么 AI 需要本地拆包、证据源映射、查证方法与上下文控制。"),
-            ("UnpackManual", "手动拆包教程", "准备、安装依赖、提取、脚本解码、检索、全资源导出与清理的完整步骤。"),
-            ("AgentWorkflow", "AI Agent 工作流", "从读文档、生成模组到 ModKit 与游戏内验证的流程、任务模板和失败模式。"),
+            page("Mechanics", "机制界面", "按系统、分类、子分类聚合全部游戏机制文档。"),
+            branch(
+                "装甲与武器系统",
+                [
+                    branch(
+                        "防护",
+                        [
+                            page("ArmorCompositePlate", "护甲、复合装甲与附加板", "armor、composite、plate 的字段、数值口径与示例。"),
+                            page("ArmorBallistics", "装甲与弹道结算逻辑", "穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则。"),
+                        ],
+                    ),
+                    branch(
+                        "火力",
+                        [
+                            page("WeaponFireControl", "武器、装填与火控逻辑", "炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布。"),
+                        ],
+                    ),
+                ],
+            ),
+            branch(
+                "载具与动力系统",
+                [
+                    branch(
+                        "行走与传动",
+                        [
+                            page("MobilityPowertrain", "动力、传动与机动逻辑", "发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地。"),
+                        ],
+                    ),
+                    branch(
+                        "热管理",
+                        [
+                            page("CoolingThermalManagement", "散热、液冷回路与热管理", "发动机产热与冷却方式、换热芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、寒冷泥水损伤、冷却页试算、热信号与旧散热器迁移。"),
+                        ],
+                    ),
+                    branch(
+                        "车载电力",
+                        [
+                            page("ElectricalPowerSystem", "电力、蓄电池与辅助动力", "车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 device.power_spec。"),
+                        ],
+                    ),
+                ],
+            ),
+            branch(
+                "乘员与车内系统",
+                [
+                    branch(
+                        "车组",
+                        [
+                            page("CrewStationsCasualtyCare", "乘员、车组与战伤救护", "5 个主岗位与副职、8 种姿态与工效、设计期站位/干涉/武器站效率、伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗。"),
+                        ],
+                    ),
+                ],
+            ),
+            branch(
+                "生涯与经营系统",
+                [
+                    branch(
+                        "科技与经济",
+                        [
+                            page("CareerResearchEconomy", "生涯、科技树与经济", "每日时段、企业等级、经营规则预设、76 个科技节点与型号研发费用、research/economy 条目与奖励结算。"),
+                        ],
+                    ),
+                    branch(
+                        "生产与市场",
+                        [
+                            page("ProductionContractsMarket", "生产、合同与市场经营", "样车与登记、工厂产线与材料采购、订单合同验收与交付结算、公开市场挂牌、兵工供货、同行竞争与岗位加成。"),
+                        ],
+                    ),
+                    branch(
+                        "试验与科研",
+                        [
+                            page("TrialsExposCompetitionsResearch", "试验、展会、竞赛与自主科研", "59 项试车任务与同版本记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑。"),
+                        ],
+                    ),
+                    branch(
+                        "人力与医疗",
+                        [
+                            page("WorkforceCampMedical", "员工、军营与医疗", "9 个员工岗位与初始编制、聘任/班次/用餐/休假/培训与日薪、营区 8 时段与 7 个房间、伤情疗养/治疗加速、永久岗位限制与退役返聘。"),
+                        ],
+                    ),
+                ],
+            ),
+            branch(
+                "场景与表现系统",
+                [
+                    branch(
+                        "地图",
+                        [
+                            page("MapAuthoring", "地图与布局", "map 条目、布局 JSON、资源要求、坐标规则与排错。"),
+                        ],
+                    ),
+                    branch(
+                        "视听与本地化",
+                        [
+                            page("VisualsAudioLocale", "视觉、音频与本地内容", "theme、audio、music、voice、crew_look、crew_head、livery 与 LOCAL。"),
+                        ],
+                    ),
+                    branch(
+                        "资源管线",
+                        [
+                            page("AssetsAndResources", "资源与模型规范", "路径安全、图片、音频、glTF/GLB 限制、assets_redirects 与同步。"),
+                        ],
+                    ),
+                ],
+            ),
         ],
     ),
     (
         "参考与排错",
         [
-            ("CoreIds", "原版 core id 速查", "护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围。"),
-            ("GameChangelog", "游戏更新日志", "各版本游戏内容与 API 变化、弃用节点和模组迁移影响。"),
-            ("Debugging", "调试与常见错误", "诊断入口、profiles.json 引用、报错对照与症状排查。"),
-            ("Compatibility", "兼容性与版本边界", "0.81.1 支持范围、联机矩阵、存档依赖与旧版本适配。"),
-            ("Faq", "常见问题", "按安装、条目、资源、API 2、联机发布与文档工具分类的问答。"),
-            ("Glossary", "术语表", "AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语。"),
+            branch(
+                "版本与数据",
+                [
+                    page("CoreIds", "原版 core id 速查", "护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围。"),
+                    page("GameChangelog", "游戏更新日志", "各版本游戏内容与 API 变化、弃用节点和模组迁移影响。"),
+                ],
+            ),
+            branch(
+                "兼容与排错",
+                [
+                    page("Compatibility", "兼容性与版本边界", "0.81.1 支持范围、联机矩阵、存档依赖与旧版本适配。"),
+                    page("Faq", "常见问题", "按安装、条目、资源、API 2、联机发布与文档工具分类的问答。"),
+                ],
+            ),
+            branch(
+                "术语",
+                [
+                    page("Glossary", "术语表", "AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语。"),
+                ],
+            ),
         ],
     ),
 ]
 
 PAGES = []
 PAGE_META = {}
-for group, pages in NAV_GROUPS:
-    for name, title, desc in pages:
-        PAGES.append(name)
-        PAGE_META[name] = {"group": group, "title": title, "desc": desc}
+
+
+def _collect_pages(group_title: str, nodes: list[dict], path: list[str]) -> None:
+    for node in nodes:
+        if node["kind"] == "page":
+            name = node["name"]
+            PAGES.append(name)
+            PAGE_META[name] = {
+                "group": group_title,
+                "path": list(path),
+                "title": node["title"],
+                "desc": node["desc"],
+            }
+        else:
+            _collect_pages(group_title, node["children"], path + [node["title"]])
+
+
+for _group_title, _nodes in NAV_GROUPS:
+    _collect_pages(_group_title, _nodes, [])
 
 GROUP_IDS = {group: f"group-{index}" for index, (group, _) in enumerate(NAV_GROUPS)}
+NAV_GROUP_MAP = {group: nodes for group, nodes in NAV_GROUPS}
+
+
+def _find_branch_children(nodes: list[dict], path: list[str]) -> list[dict] | None:
+    if not path:
+        return nodes
+    for node in nodes:
+        if node["kind"] == "branch" and node["title"] == path[0]:
+            return _find_branch_children(node["children"], path[1:])
+    return None
+
 
 EXTRA_FILES = ["LICENSE"]
 
@@ -210,19 +360,33 @@ def toc_html(tokens: list[dict]) -> str:
     return render(items) if items else ""
 
 
-def nav_html(active: str, root: str) -> str:
-    parts = ['<nav class="site-nav" aria-label="文档导航"><div class="nav-heading">文档导航</div>']
-    for group, pages in NAV_GROUPS:
-        parts.append('<div class="nav-group">')
-        parts.append(f'<div class="nav-group-title">{html.escape(group)}</div>')
-        parts.append('<ul class="nav-list">')
-        for name, title, _ in pages:
+def _nav_nodes_html(nodes: list[dict], root: str, active: str, depth: int) -> str:
+    parts: list[str] = []
+    for node in nodes:
+        if node["kind"] == "page":
+            name = node["name"]
             cls = "active" if name == active else ""
             current = ' aria-current="page"' if name == active else ""
             parts.append(
-                f'<li><a class="{cls}" href="{root}docs/{name}.html"{current}>{html.escape(title)}</a></li>'
+                f'<li><a class="{cls}" href="{root}docs/{name}.html"{current}>{html.escape(node["title"])}</a></li>'
             )
-        parts.append("</ul></div>")
+        else:
+            children = _nav_nodes_html(node["children"], root, active, depth + 1)
+            parts.append(
+                f'<li class="nav-branch depth-{depth}">'
+                f'<div class="nav-branch-title">{html.escape(node["title"])}</div>'
+                f'<ul class="nav-list">{children}</ul></li>'
+            )
+    return "".join(parts)
+
+
+def nav_html(active: str, root: str) -> str:
+    parts = ['<nav class="site-nav" aria-label="文档导航"><div class="nav-heading">文档导航</div>']
+    for group, nodes in NAV_GROUPS:
+        parts.append('<div class="nav-group">')
+        parts.append(f'<div class="nav-group-title">{html.escape(group)}</div>')
+        parts.append(f'<ul class="nav-list">{_nav_nodes_html(nodes, root, active, 1)}</ul>')
+        parts.append("</div>")
     parts.append("</nav>")
     return "".join(parts)
 
@@ -283,15 +447,24 @@ def shell(
             if toc else ""
         )
         group_link = GROUP_IDS.get(page_group or "", "docs-index")
+        page_meta = PAGE_META.get(active or "", {})
+        page_path = page_meta.get("path", [])
+        crumb_parts = [f'<a href="{root}index.html#{group_link}">{html.escape(page_group or "")}</a>']
+        crumb_parts.extend(f'<span>{html.escape(part)}</span>' for part in page_path)
         categories = (
             '<div class="wiki-categories"><span>分类：</span>'
-            f'<a href="{root}index.html#{group_link}">{html.escape(page_group or "")}</a></div>'
+            + " / ".join(crumb_parts)
+            + "</div>"
             if page_group else ""
         )
         related = ""
         if active and page_group:
-            group_pages = next((pages for group, pages in NAV_GROUPS if group == page_group), [])
-            others = [(name, title) for name, title, _ in group_pages if name != active]
+            parent_nodes = _find_branch_children(NAV_GROUP_MAP.get(page_group, []), page_path) or []
+            others = [
+                (node["name"], node["title"])
+                for node in parent_nodes
+                if node["kind"] == "page" and node["name"] != active
+            ]
             if others:
                 related_links = " · ".join(
                     f'<a href="{name}.html">{html.escape(title)}</a>' for name, title in others
@@ -547,18 +720,34 @@ def build() -> None:
     rest_md = "## 示例包" + rest
     rest_html, _ = convert_markdown(rest_md, "README.md", "index.html")
 
+    def count_pages(nodes: list[dict]) -> int:
+        return sum(1 if node["kind"] == "page" else count_pages(node["children"]) for node in nodes)
+
+    def index_nodes_html(nodes: list[dict]) -> str:
+        items: list[str] = []
+        for node in nodes:
+            if node["kind"] == "page":
+                items.append(
+                    f'<li><a href="docs/{node["name"]}.html">'
+                    f'<span>{html.escape(node["title"])}</span>'
+                    f'<small>{html.escape(node["desc"])}</small></a></li>'
+                )
+            else:
+                items.append(
+                    f'<li class="index-branch"><div class="index-branch-title">{html.escape(node["title"])}</div>'
+                    f'<ul class="index-sublist">{index_nodes_html(node["children"])}</ul></li>'
+                )
+        return "".join(items)
+
     group_sections = []
-    for index, (group, pages) in enumerate(NAV_GROUPS):
-        items = "".join(
-            f'<li><a href="docs/{name}.html"><span>{html.escape(title)}</span><small>{html.escape(desc)}</small></a></li>'
-            for name, title, desc in pages
-        )
+    for index, (group, nodes) in enumerate(NAV_GROUPS):
+        size = count_pages(nodes)
         section = (
             f'<section class="index-group" id="group-{index}">'
-            f'<h3><span>{html.escape(group)}</span><small>{len(pages)} 篇</small></h3>'
-            f'<ul>{items}</ul></section>'
+            f'<h3><span>{html.escape(group)}</span><small>{size} 篇</small></h3>'
+            f'<ul class="index-root">{index_nodes_html(nodes)}</ul></section>'
         )
-        group_sections.append((len(pages), section))
+        group_sections.append((size, section))
     total_pages = sum(size for size, _ in group_sections)
     split_at = 0
     running = 0
@@ -589,7 +778,8 @@ def build() -> None:
       <a class="btn primary" href="docs/GettingStarted.html">快速开始</a>
       <a class="btn" href="docs/Walkthrough.html">完整实战</a>
       <a class="btn" href="docs/Directory.html">文档目录</a>
-      <a class="btn" href="docs/AgentSupport.html">AI Agent 支持</a>
+      <a class="btn" href="docs/AgentSupport.html">AI Agent 界面</a>
+      <a class="btn" href="docs/Mechanics.html">机制界面</a>
       <a class="btn" href="docs/ReferenceFields.html">字段速查</a>
       <a class="btn" href="docs/Api2.html">API 2 与 Lua</a>
     </div>

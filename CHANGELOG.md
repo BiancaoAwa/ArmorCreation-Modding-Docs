@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- 将站点重组为四个一级入口：“模组流程”“AI Agent”“机制”“参考与排错”。拆包资料（`GamePackageFormat`、`UnpackManual`、`AgentUnpack`）从原 AI 分组移入“模组流程”的“拆包与本地核验”；[AI Agent 界面](docs/AgentSupport.md)改写为“文档 + 提示词”形式，提供 8 组可复制提示词与常规模组开发页面直达链接；新增[机制界面](docs/Mechanics.md)，全部机制页按系统 → 分类 → 子分类聚合（装甲与武器、载具与动力、乘员与车内、生涯与经营、场景与表现五套系统）；`Directory.md`、README、首页索引、侧栏导航与 `AGENTS.md` 同步改为分层结构。
 - 重组站点导航、[文档目录](docs/Directory.md)、README 与[条目类型与字段速查](docs/ReferenceFields.md)：取消把 16 个不同主题混在一起的“内容专题”，拆为“装甲与武器系统”“载具与动力系统”“乘员与车内系统”“生涯与经营系统”“地图与视听资源”等系统分组，并把“常见做法”归入“模组基础与规范”；`ReferenceFields` 的全部条目类型改按装甲与板件、主动防护与烟幕、火炮/机枪/弹药、导弹与发射架、车体结构/行走/动力、航空器、生涯科技、乘员外观、视听本地化、地图、API 2 设备与脚本、官方模板 12 类列出，使用边界与关键校验同步按系统拆分。
 - 新增并细化[散热、液冷回路与热管理](docs/CoolingThermalManagement.md)（Cooling, Coolant Loops & Thermal Management）：拆解发动机产热/冷却方式（液冷、自然/强制风冷、燃机）与过热阈值；整理 10 种换热芯体、9 种风扇/集成总成、循环泵、冷却管路的参数、计算与质量/风阻/换热公式；说明车体开口与 9 类百叶/盖板、进排风匹配、污染/泥水/积雪修正、风扇增益与传动/电力驱动；给出液冷回路流量、芯体与机油/中冷换热、热平衡和设计器试算/诊断/模板/总成库；补充驾驶面板控制、热信号/残骸余热、战损漏液与检修修理；明确旧版散热器迁移及模组边界（无散热 `type`/字段，数据包不能扩展）。同步接入站点“内容专题”导航、[文档目录](docs/Directory.md)、README、[术语表](docs/Glossary.md)、[常见问题](docs/Faq.md)，并把[动力、传动与机动逻辑](docs/MobilityPowertrain.md#temperature-cooling)旧散热段改为“新热管理网络 + 纯发动机简化模型”双路径说明。
 - 更新文档基线到游戏 `0.81.1`，新增[电力、蓄电池与辅助动力](docs/ElectricalPowerSystem.md)（Electrical Power, Batteries & APU）：记录车载直流电网与 7 个电气页签、5 种蓄电池与串并联/损耗、基础发电与 3 种附属发电机、APU、牵引降压电源、低压隔离转换器、负载档案与优先级/启动门槛、电控盒修正、发电占用轴功率与热/燃油/传动联动、设计器/试车/联机控制、`device.power_spec` 校验与默认值、`ctx.power`/`ctx.online` 语义、旧 `power_module` 迁移及 F02 科技位置；同步接入站点“内容专题”导航、[文档目录](docs/Directory.md)、README 与各主题页。

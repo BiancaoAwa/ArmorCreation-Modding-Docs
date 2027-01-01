@@ -1,12 +1,13 @@
 # 文档目录
 
-本页是《装甲工程师》（ArmorCreation，简称 AC）模组开发文档的总目录，对应游戏 `0.81.1`。文档按“入门 → 模组基础与规范 → 装甲与武器系统 → 载具与动力系统 → 乘员与车内系统 → 生涯与经营系统 → 地图与视听资源 → API 2 → 工具与生命周期 → AI Agent 与拆包 → 参考与排错”组织；页面左侧导航、首页索引与本页保持一致。
+本页是《装甲工程师》（ArmorCreation，简称 AC）模组开发文档的总目录，对应游戏 `0.81.1`。文档按“模组流程（含拆包）→ AI Agent（文档 + 提示词）→ 机制（系统 / 分类 / 子分类）→ 参考与排错”组织；页面左侧导航、首页索引与本页保持一致。
 
 ## 怎么使用本目录
 
 - **第一次写模组**：从[快速开始](GettingStarted.md)进入，跟着[完整实战](Walkthrough.md)做一遍，再按需要查阅规范页。
 - **已经有明确目标**：直接看下方“按任务找文档”，再进入对应页面。
 - **查字段或报错**：用[条目类型与字段速查](ReferenceFields.md)、[原版 core id 速查](CoreIds.md)与[调试与常见错误](Debugging.md)。
+- **查游戏机制**：从[机制界面](Mechanics.md)按系统、分类、子分类进入；**让 AI Agent 协助开发**直接从 [AI Agent 界面](AgentSupport.md)复制提示词并跳到常规模组开发页面。
 - 每个页面顶部都有“本页目录”，可以跳转到该页的二、三级标题；页面底部提供上一篇、下一篇与同组条目。
 
 ## 推荐学习路径
@@ -27,7 +28,7 @@
 12. [生产、合同与市场经营](ProductionContractsMarket.md)：理解样车登记、工位与材料、工单、订单验收与交付结算、公开市场挂牌与竞争企业规则。
 13. [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)：理解试车任务与同版本试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑。
 14. [员工、军营与医疗](WorkforceCampMedical.md)：理解员工岗位与班次、培训与日薪、营区时段与房间、伤情疗养、永久岗位限制与退役返聘。
-15. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
+15. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md)、[手动拆包教程](UnpackManual.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装、本地只读核验和排查。
 
 ### 路径 B：数据包进阶与跨模组协作
 
@@ -59,7 +60,7 @@
 
 ### 路径 F：AI Agent 协作与本地研究
 
-1. [AI Agent 支持总览](AgentSupport.md)：页面类型标注与阅读路径。
+1. [AI Agent 界面](AgentSupport.md)：文档入口、可复制提示词与常规模组开发页面直达链接。
 2. [AI Agent 约束与边界](AgentRules.md)：动手前必须遵守的规则与边界。
 3. [AI Agent 工作流](AgentWorkflow.md)：模组开发闭环、任务模板与常见失败模式。
 4. [机器可读入口参考](AgentExports.md)：`/llms.txt`、`/llms-full.txt`、`/search-index.json` 与 `AGENTS.md` 的结构。
@@ -69,101 +70,72 @@
 
 ## 分组目录
 
-### 入门与导览
+### 模组流程
 
-| 文档 | 内容 |
-| --- | --- |
-| [文档目录](Directory.md) | 全站分组索引、学习路径与按任务找文档 |
-| [快速开始](GettingStarted.md) | API 1 / API 2 区别、安装目录、最小护甲模组、加载顺序 |
-| [完整实战](Walkthrough.md) | 从零做一个带配置项的装甲包：材料、复合层、附加板、文档、升级 |
+拆包与本地核验已归入本流程；从开始制作、条目规范到打包发布与排错都在同一组。
 
-### 模组基础与规范
-
-| 文档 | 内容 |
-| --- | --- |
-| [mod.json 清单](Manifest.md) | 必填与可选字段、版本规则、依赖、加载顺序、配置项、API 2 权限 |
-| [内容条目](Content.md) | `content/` 与 `patches/`、操作语义、命名空间、继承、实际作用与缺省回退 |
-| [条目类型与字段速查](ReferenceFields.md) | 全部 `type`、字段类型、按系统分类、通用规则、关键校验与错误定位 |
-| [常见做法](Recipes.md) | 新增材料、引用外部材料、150 mm 上限复合结构、附加板、跨包补丁、模板与可调配置 |
-
-### 装甲与武器系统
-
-| 文档 | 内容 |
-| --- | --- |
-| [护甲、复合装甲与附加板](ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
-| [装甲与弹道结算逻辑](ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
-| [武器、装填与火控逻辑](WeaponFireControl.md) | 炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布 |
-
-### 载具与动力系统
-
-| 文档 | 内容 |
-| --- | --- |
-| [动力、传动与机动逻辑](MobilityPowertrain.md) | 发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地 |
-| [散热、液冷回路与热管理](CoolingThermalManagement.md) | 发动机产热/冷却方式、换热芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、寒冷泥水损伤、冷却页试算、热信号与旧散热器迁移 |
-| [电力、蓄电池与辅助动力](ElectricalPowerSystem.md) | 车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 `device.power_spec` |
-
-### 乘员与车内系统
-
-| 文档 | 内容 |
-| --- | --- |
-| [乘员、车组与战伤救护](CrewStationsCasualtyCare.md) | 5 个主岗位与副职、8 种姿态与工效、设计期站位/干涉/武器站效率、伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗 |
-
-### 生涯与经营系统
-
-| 文档 | 内容 |
-| --- | --- |
-| [生涯、科技树与经济](CareerResearchEconomy.md) | 每日时段、企业等级、经营规则预设、科技节点与型号研发费用、`research`/`economy` 条目与奖励结算 |
-| [生产、合同与市场经营](ProductionContractsMarket.md) | 样车登记、工位与材料采购、工单与成本、合同验收与交付结算、公开市场、兵工供货与同行竞争 |
-| [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md) | 59 项试车任务与同版本记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑 |
-| [员工、军营与医疗](WorkforceCampMedical.md) | 9 个员工岗位与初始编制、聘任/班次/用餐/休假/培训与日薪、营区 8 时段与 7 个房间、伤情疗养与治疗加速、永久岗位限制、退役返聘与纪念记录 |
-
-### 地图与视听资源
-
-| 文档 | 内容 |
-| --- | --- |
-| [地图与布局](MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则与排错 |
-| [视觉、音频与本地内容](VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 规则 |
-| [资源与模型规范](AssetsAndResources.md) | 资源路径规则、图片/音频/模型限制、`assets_redirects` 与同步边界 |
-
-### API 2 与脚本
-
-| 文档 | 内容 |
-| --- | --- |
-| [API 2 与 Lua](Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时、返回键与预算 |
-| [API 2 实战配方](Api2Recipes.md) | 独立导弹与发射架、旋转测距仪、事件广播三套完整示例 |
-
-### 工具与生命周期
-
-| 文档 | 内容 |
-| --- | --- |
-| [打包与发布总览](ToolsAndRelease.md) | 打包发布主题入口，区分客观规则页与流程建议页 |
-| [打包格式与包体规则](PackagingRules.md) | ModKit 接口、`.aemod`、`.aemodpack`、包体限制、导入行为与版本字段规则 |
-| [发布流程与模板](ReleaseWorkflow.md) | 目录组织、版本位选择、发布说明模板、更新流程、仓库结构与自检建议 |
-| [加载、安装与生命周期](LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、升级恢复、组合、存档保护与联机切换 |
-| [车辆蓝图与设计码](BlueprintSharing.md) | 分享 `.aev`、设计码、蓝图 PNG；体积限制、来源署名与模组依赖导入规则 |
-
-### AI Agent 与拆包
-
-| 文档 | 类型 | 内容 |
+| 阶段 | 文档 | 内容 |
 | --- | --- | --- |
-| [AI Agent 支持总览](AgentSupport.md) | 导航 | 页面分工、类型标注与按任务的阅读路径 |
-| [AI Agent 约束与边界](AgentRules.md) | 规则 | 模组内容边界、权限约束、本地研究边界、版本与证据规则 |
-| [机器可读入口参考](AgentExports.md) | 参考 | `llms.txt`、`llms-full.txt`、`search-index.json` 与 `AGENTS.md` 的结构和限制 |
-| [游戏包与脚本格式](GamePackageFormat.md) | 规则 | PCK 独立/内嵌布局、GDC/GDSC、令牌缓冲与拆包产物布局 |
-| [AI 与拆包查证](AgentUnpack.md) | 说明 | 为什么 AI 需要拆包、证据源对照、查证方法与上下文控制 |
-| [手动拆包教程](UnpackManual.md) | 教程 | 准备、提取、脚本解码、检索、全资源导出与手工核对 |
-| [AI Agent 工作流](AgentWorkflow.md) | 教程 | 模组开发闭环、任务模板与常见失败模式 |
+| 入门与导览 | [文档目录](Directory.md) | 全站分组索引、学习路径与按任务找文档 |
+| 入门与导览 | [快速开始](GettingStarted.md) | API 1 / API 2 区别、安装目录、最小护甲模组、加载顺序 |
+| 入门与导览 | [完整实战](Walkthrough.md) | 从零做一个带配置项的装甲包：材料、复合层、附加板、文档、升级 |
+| 模组基础与规范 | [mod.json 清单](Manifest.md) | 必填与可选字段、版本规则、依赖、加载顺序、配置项、API 2 权限 |
+| 模组基础与规范 | [内容条目](Content.md) | `content/` 与 `patches/`、操作语义、命名空间、继承、实际作用与缺省回退 |
+| 模组基础与规范 | [条目类型与字段速查](ReferenceFields.md) | 全部 `type`、字段类型、按系统分类、通用规则、关键校验与错误定位 |
+| 模组基础与规范 | [常见做法](Recipes.md) | 新增材料、引用外部材料、150 mm 上限复合结构、附加板、跨包补丁、模板与可调配置 |
+| 脚本与扩展 | [API 2 与 Lua](Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时、返回键与预算 |
+| 脚本与扩展 | [API 2 实战配方](Api2Recipes.md) | 独立导弹与发射架、旋转测距仪、事件广播三套完整示例 |
+| 打包、发布与生命周期 | [打包与发布总览](ToolsAndRelease.md) | 打包发布主题入口，区分客观规则页与流程建议页 |
+| 打包、发布与生命周期 | [打包格式与包体规则](PackagingRules.md) | ModKit 接口、`.aemod`、`.aemodpack`、包体限制、导入行为与版本字段规则 |
+| 打包、发布与生命周期 | [发布流程与模板](ReleaseWorkflow.md) | 目录组织、版本位选择、发布说明模板、更新流程、仓库结构与自检建议 |
+| 打包、发布与生命周期 | [加载、安装与生命周期](LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、升级恢复、组合、存档保护与联机切换 |
+| 打包、发布与生命周期 | [车辆蓝图与设计码](BlueprintSharing.md) | 分享 `.aev`、设计码、蓝图 PNG；体积限制、来源署名与模组依赖导入规则 |
+| 拆包与本地核验 | [游戏包与脚本格式](GamePackageFormat.md) | PCK 独立/内嵌布局、GDC/GDSC、令牌缓冲与拆包产物布局 |
+| 拆包与本地核验 | [手动拆包教程](UnpackManual.md) | 准备、提取、脚本解码、检索、全资源导出与手工核对 |
+| 拆包与本地核验 | [AI 与拆包查证](AgentUnpack.md) | 为什么 AI 需要拆包、证据源对照、查证方法与上下文控制 |
+| 调试与检查 | [调试与常见错误](Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
+
+### AI Agent
+
+这一界面采用“文档 + 提示词”的形式，并直接连接常规模组开发页面；拆包文档已移入“模组流程”。
+
+| 栏目 | 文档 | 内容 |
+| --- | --- | --- |
+| 入口与提示词 | [AI Agent 界面](AgentSupport.md) | 文档入口、8 组可复制提示词与常规模组开发页面直达链接 |
+| 规则与工作流 | [AI Agent 约束与边界](AgentRules.md) | 模组内容边界、权限约束、本地研究边界、版本与证据规则 |
+| 规则与工作流 | [AI Agent 工作流](AgentWorkflow.md) | 模组开发闭环、任务模板与常见失败模式 |
+| 机器可读导出 | [机器可读入口参考](AgentExports.md) | `llms.txt`、`llms-full.txt`、`search-index.json` 与 `AGENTS.md` 的结构和限制 |
+
+### 机制
+
+完整的系统 → 分类 → 子分类界面见[机制界面](Mechanics.md)。
+
+| 系统 | 分类 | 子分类（文档） | 内容 |
+| --- | --- | --- | --- |
+| 装甲与武器系统 | 防护 | [护甲、复合装甲与附加板](ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
+| 装甲与武器系统 | 防护 | [装甲与弹道结算逻辑](ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲 |
+| 装甲与武器系统 | 火力 | [武器、装填与火控逻辑](WeaponFireControl.md) | 炮族与口径倍径、弹种与弹药缩放、装填、测距/稳定器、射击判定与后坐散布 |
+| 载具与动力系统 | 行走与传动 | [动力、传动与机动逻辑](MobilityPowertrain.md) | 发动机配置与多机权重、变速箱与主减速比、牵引转向、悬挂与履带接地 |
+| 载具与动力系统 | 热管理 | [散热、液冷回路与热管理](CoolingThermalManagement.md) | 发动机产热/冷却、芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、旧散热器迁移 |
+| 载具与动力系统 | 车载电力 | [电力、蓄电池与辅助动力](ElectricalPowerSystem.md) | 车载直流电网、蓄电池组、基础发电/附属发电机/APU、负载优先级与降级、旧供电迁移 |
+| 乘员与车内系统 | 车组 | [乘员、车组与战伤救护](CrewStationsCasualtyCare.md) | 乘员岗位与副职、姿态工效、设计期站位与武器站效率、伤情/失血/防护、急救与换岗 |
+| 生涯与经营系统 | 科技与经济 | [生涯、科技树与经济](CareerResearchEconomy.md) | 每日时段、企业等级、经营预设、科技节点与型号研发费用、`research`/`economy` 边界 |
+| 生涯与经营系统 | 生产与市场 | [生产、合同与市场经营](ProductionContractsMarket.md) | 样车登记、工位与材料采购、工单、合同验收与交付结算、公开市场、兵工供货与竞争 |
+| 生涯与经营系统 | 试验与科研 | [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md) | 试车任务与试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑 |
+| 生涯与经营系统 | 人力与医疗 | [员工、军营与医疗](WorkforceCampMedical.md) | 员工岗位与班次、聘任/培训/日薪、营区时段与房间、伤情疗养、永久岗位限制与退役返聘 |
+| 场景与表现系统 | 地图 | [地图与布局](MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则与排错 |
+| 场景与表现系统 | 视听与本地化 | [视觉、音频与本地内容](VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 规则 |
+| 场景与表现系统 | 资源管线 | [资源与模型规范](AssetsAndResources.md) | 资源路径规则、图片/音频/模型限制、`assets_redirects` 与同步边界 |
 
 ### 参考与排错
 
-| 文档 | 内容 |
-| --- | --- |
-| [原版 core id 速查](CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围 |
-| [游戏更新日志](GameChangelog.md) | 各版本游戏内容与 API 变化、弃用节点与模组迁移影响 |
-| [调试与常见错误](Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
-| [兼容性与版本边界](Compatibility.md) | `0.81.1` 支持范围、联机矩阵、存档依赖、迁移速查 |
-| [常见问题](Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |
-| [术语表](Glossary.md) | AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语 |
+| 分类 | 文档 | 内容 |
+| --- | --- | --- |
+| 版本与数据 | [原版 core id 速查](CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围 |
+| 版本与数据 | [游戏更新日志](GameChangelog.md) | 各版本游戏内容与 API 变化、弃用节点与模组迁移影响 |
+| 兼容与排错 | [兼容性与版本边界](Compatibility.md) | `0.81.1` 支持范围、联机矩阵、存档依赖、迁移速查 |
+| 兼容与排错 | [常见问题](Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |
+| 术语 | [术语表](Glossary.md) | AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语 |
 
 ## 按任务找文档
 
@@ -204,4 +176,4 @@
 - **规则与建议**：游戏校验规则以各规范页与源码口径为准；目录组织、版本号选择、发布流程与更新步骤属于作者建议，可以按项目需要调整。规则页与流程/教程页已尽量分开，典型拆分见[打包格式与包体规则](PackagingRules.md)与[发布流程与模板](ReleaseWorkflow.md)，以及 [AI Agent 约束与边界](AgentRules.md)与[AI Agent 工作流](AgentWorkflow.md)。
 - **文件命名**：文档页、示例内容文件与仓库内文本文件统一使用 PascalCase；游戏固定文件名（`mod.json`、`profiles.json` 等）与固定目录（`content/`、`patches/`、`scripts/`）保持原样。
 - **路径与标识**：模组 `id` 使用 `作者.包名`；新增条目 id 使用 `包id:条目名`；原版条目使用 `core:` 前缀。
-- **AI Agent 入口**：总览见 [AI Agent 支持总览](AgentSupport.md)；规则见[约束与边界](AgentRules.md)，教程见[手动拆包教程](UnpackManual.md)与[工作流](AgentWorkflow.md)；机器可读输出为 `/llms.txt`、`/llms-full.txt`、`/search-index.json`；文档仓库维护约定见仓库根目录 `AGENTS.md`。
+- **AI Agent 入口**：文档与提示词见 [AI Agent 界面](AgentSupport.md)；规则见[约束与边界](AgentRules.md)，工作流见[工作流](AgentWorkflow.md)；拆包在“模组流程”中见[手动拆包教程](UnpackManual.md)；机器可读输出为 `/llms.txt`、`/llms-full.txt`、`/search-index.json`；文档仓库维护约定见仓库根目录 `AGENTS.md`。

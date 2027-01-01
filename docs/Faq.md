@@ -238,7 +238,7 @@ ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；�
 ## AI Agent 与本地拆包
 
 **怎么让 AI Agent 直接读取这套文档？**
-站点构建会生成 `/llms.txt`（分组摘要与链接）、`/llms-full.txt`（全部文档 Markdown 原文）和 `/search-index.json`（按页搜索索引）；文档仓库根目录还有 `AGENTS.md`。结构与限制见[机器可读入口参考](AgentExports.md)，页面总览见 [AI Agent 支持总览](AgentSupport.md)。
+站点构建会生成 `/llms.txt`（分组摘要与链接）、`/llms-full.txt`（全部文档 Markdown 原文）和 `/search-index.json`（按页搜索索引）；文档仓库根目录还有 `AGENTS.md`。结构与限制见[机器可读入口参考](AgentExports.md)，页面总览见 [AI Agent 界面](AgentSupport.md)（文档 + 提示词）。
 
 **怎样在本地拆包查字段或原版脚本行为？**
 完整手动步骤见[手动拆包教程](UnpackManual.md)：在本地运行 `python Tools\UnpackGame.py "<游戏安装目录>\ArmorCreation.pck" Research\Extracted`（`0.81.0` 及以后；`0.80.0` 及更早版本改传 `ArmorCreation.exe`）提取数据与脚本令牌缓冲，再运行 `python Tools\DecodeGameScripts.py Research\Extracted Research\Decoded` 生成伪源码；`--all` 可导出贴图、模型、音频等资源。脚本解压需要 `zstandard`（`requirements-tools.txt`），工具只读原文件，不会修改游戏文件。为什么 AI 需要这些产物见 [AI 与拆包查证](AgentUnpack.md)，格式原理见[游戏包与脚本格式](GamePackageFormat.md)。
