@@ -91,13 +91,15 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 - `armor`：`protection` 每项 ≥0；`density_kg_m3`、`durability` 为有限非负数；`base` 必须是原版护甲 id。
 - `composite`：`layers` 不能为空；每层必须是 `{material: 字符串, thickness_mm: >0}`；`material` 必须写 `core:` 原版材料或完整模组材料 id，无前缀核心 id 会报“缺少材料”；模组复合装甲没有 150 mm 总厚上限；`shell_mm` 只要求 ≥0 有限数。
 - `plate`：`width_m ≤7.1`、`height_m ≤3.9`、`thickness_mm ≤150`；默认宽 1、高 1、厚 30；超出报“装甲板超出车间尺寸”。
-- `part`：`size_m` 每维必须 `>0`；`base` 必须是对应类型的 `core:` 原版 id。
+- `part`：`size_m` 每维必须 `>0`；`base` 必须是对应类型的 `core:` 原版 id。省略 `base` 时数据回退 `crate`；`model` 字段在 `0.80.0` 只做格式与资源校验，运行时不用于替换装饰件模型。
+- 缺省回退：省略 `base` 的 `armor`、`engine`、`suspension`、`machine_gun` 分别沿用 `rolled`、`v_gas`、`S06`、`mg_0` 的数据；如果本意是新建独立参数，建议显式写 `base`，避免静默继承。
 
 ### 武器、乘员与科技
 
 - `research`：`name` ≤64 字符；`branch` 取原版科技分支代码（默认 `H`）；`era ≤5`；`requires` 只能引用存在的 `core:` 原版科技 id。
 - `aps`：`base`（缺省取自身去 `core:`）必须是原版 APS 原型 id；`charges` 必须是整数；`half_angle_deg` 默认 90，`>180` 报错；`charges`、`cooldown_s`、`range_m`、`half_angle_deg` 仅在原型支持时允许写。
-- `smoke`：参数必须符合原版发烟装置的合法范围。
+- `smoke`：`count` 1~16、`pattern` 0~5、`spacing_m` 0.13~0.48、`fan_deg` 0~120、`elevation_deg` -15~75、`name` ≤18 字符；缺省值取自原版发烟器默认配置。
+- `ammo`：只为 `machine_gun.ammo` 提供 `speed_m_s`/`penetration_mm`，不会影响坦克炮、导弹或已有核心弹药表；`machine_gun.ammo` 必须指向已加载的 `ammo` 完整 id。
 - `crew_look.binding_version` 只支持 `1` 或 `2`；`crew_head` 必须有 `model`，`role` 取原版乘员岗位列表。
 - `music.place` 取 `menu` 或 `field`；`voice`、`audio`、`music` 必须有 `sound`，扩展名 `ogg/wav/mp3`。`voice` 的 `event` 可选，缺省 `battle_ready`，一个条目只替换一个语音事件；可用事件见[视觉、音频与本地内容](VisualsAudioLocale.md#voice)。
 - `part`、`crew_head`、`livery` 等类型的 `base` 必须是对应类型的 `core:` 原版 id。

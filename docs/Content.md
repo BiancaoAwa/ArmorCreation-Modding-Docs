@@ -102,7 +102,7 @@
 
 - 目标必须已存在：`core:` 原版、自己的条目或 `dependencies` 声明的包。
 - `data` 与原对象做合并，只覆盖列出的字段。
-- 注意：修改 `core:rolled` 会影响所有以它为 `base` 的派生材料；只想新增材料时不要用 `patch` 改原版。
+- 注意：修改 `core:rolled` 会改变原版 rolled 材料本身，之后加载的、以它为 `base` 的派生材料也会读到修改后的数值；只想新增材料时不要用 `patch` 改原版。
 
 ### replace
 
@@ -144,7 +144,7 @@
 | `armor` | `composite.layers[].material`、其他护甲的 `base`、存档中的材料引用 |
 | `composite` / `plate` | 载具设计、旧存档、其他模组的配方或说明 |
 | `machine_gun` | 载具武器槽、`ammo` 字段引用、以它为 `base` 的机枪 |
-| `ammo` | 机枪的 `ammo` 字段、以它为 `interface` 的弹药匹配 |
+| `ammo` | 机枪的 `ammo` 字段（只影响机枪的初速与穿深） |
 | `engine` / `suspension` / `part` | 载具设计与以它们为 `base` 的派生条目 |
 | `map` | 地图选择列表、依赖该地图 id 的存档或组合 |
 | `device` / `launcher` / `missile` | 载具挂点、`components`、`allow` / `deny` / `interface` 匹配 |
@@ -185,6 +185,44 @@
 | `vec` | 恰好 3 个数字的数组 |
 
 写入了字段表之外的字段会直接报“字段无效”。不同 `type` 还有额外校验，见[条目类型与字段速查](ReferenceFields.md)。
+
+## 条目的实际作用与缺省行为
+
+除护甲复合、地图、API 2 条目与本地视觉音频条目外，其余类型在 `0.80.0` 的实际处理如下。
+
+### 数据与目录类
+
+| type | 生效方式 | 必填与缺省 | 注意 |
+| --- | --- | --- | --- |
+| `armor` | 写入护甲材料表，供 `composite.layers[].material` 引用 | 无强制必填；省略 `base` 时沿用 `core:rolled` 的数值，`name` 缺省为完整 id | 建议显式写 `base`，否则新材料的未写数值会悄悄继承 rolled |
+| `composite` | 追加到复合装甲预设列表 | `layers` 非空，每层 `material` + `thickness_mm > 0`；`shell_mm` 缺省 0；`name` 缺省为 id | `material` 必须写 `core:` 原版材料或完整模组材料 id |
+| `machine_gun` | 追加新机枪或改已有基础机枪 | 省略 `base` 时按 `core:mg_0` 的数据填充；`ammo` 可选 | `ammo` 必须是已加载的模组 `ammo` 完整 id；会覆盖机枪的 `speed`/`pierce` |
+| `ammo` | 不进入全局弹药表，只供 `machine_gun.ammo` 引用 | `name` 与两个数值字段按需填写 | 当前只影响机枪，不会作用于坦克炮或导弹；单独新增 `ammo` 没有效果 |
+| `aps` | 写入/替换 APS 原型表 | 新增条目必须写 `base`（原版 APS 原型 id） | 只能写原型支持的字段，`charges` 必须为整数 |
+| `engine` | 写入/替换发动机表；新增条目进入发动机选择器 | 省略 `base` 时沿用 `core:v_gas` 数据；`name` 缺省为 id | `power_kw`、`mass_kg` 覆盖对应参数 |
+| `suspension` | 写入/替换悬挂表；新增条目进入悬挂选择器 | 省略 `base` 时改用 `S06` 数据与外观模型；道路/履带分类跟随 `base` | `spring`、`damping`、`travel_m`、`mass_kg` 覆盖对应参数 |
+| `part` | 追加到装饰件/配件目录 | 省略 `base` 时沿用 `crate` 数据；`name` 缺省为 id；`size_m`、`mass_kg` 可选覆盖 | **`model` 字段会通过校验与资源检查，但 `0.80.0` 安装时未使用**；实际模型取 `base` 对应的原版装饰件，无有效 `base` 时用 `crate` |
+| `research` | 写入科技树节点 | 新节点缺省 `branch=H`、`era=0`、`lane=0`、`points=10`、`funds=0` | `requires` 只能引用 `core:` 原版科技；启用 `official.compat_pack` 时，新增节点若与已有节点同分支/时代/栏位会自动后移 `lane` |
+| `economy` | `DB.factor()` 读取系数 | `enabled` 缺省 `true`；未配置对应键时系数为 1.0 | `cash_factor`/`research_factor` 作用于职业收益，`order_factor` 作用于订单/采购费用；启用 `official.compat_pack` 时多个条目相乘，否则后加载条目覆盖前值 |
+| `livery` | 写入涂装预设表并进入涂装选择列表 | `base` 建议必写；省略时回退第一个原版预设 | 详见[视觉、音频与本地内容](VisualsAudioLocale.md#livery) |
+| `audio`、`music`、`theme`、`voice`、`crew_look`、`crew_head` | LOCAL 条目，由对应系统运行时读取 | 见字段表与专题页 | 详见[视觉、音频与本地内容](VisualsAudioLocale.md) |
+
+### 载具与航空编辑器预设类
+
+`gun`、`autocannon`、`plate`、`smoke`、`hull`、`turret`、`airframe`、`wing`、`rotor`、`air_engine` 没有 `catalog.install` 全局注册；它们在编辑器里显示为 `MOD` 预设按钮（`mods/templates.gd`），点击后把字段应用到当前设计或新装的部件，并把条目 id 记入该部件的 `mod_preset`。应用后数值已经写进设计本身；其中只有 `plate` 会在渲染时回查 `mod_preset` 读取模型。
+
+| type | 应用位置 | 字段映射与缺省 | 限制与注意 |
+| --- | --- | --- | --- |
+| `gun` | 装甲车辆/坦克编辑器加装火炮 | `caliber_mm`→`gun.size`，`barrel_calibers`→`gun.calibers`；未写字段保留当前值 | `name` 用于预设按钮标题；写入 `mod_preset` |
+| `autocannon` | 加装机炮 | 同 `gun`，另可用 `capacity` 覆盖机炮容量（取整） | 安装受炮位数量限制 |
+| `plate` | 添加一块附加装甲板 | `width_m`→`width`，`height_m`→`height`，`thickness_mm`→`thickness` | `width_m ≤7.1`、`height_m ≤3.9`、`thickness_mm ≤150`；`model` 存在且模组启用时会实例化并按宽/高/厚缩放，预设缺失则改画程序化装甲板 |
+| `smoke` | 在已安装的发烟器上应用参数 | `name`→`smoke.name`，`count`/`pattern`/`spacing_m`/`fan_deg`/`elevation_deg` 分别映射到发烟器参数 | 缺省参数来自 `Smoke.DEFAULT`；合法范围：`count` 1~16、`pattern` 0~5、`spacing_m` 0.13~0.48、`fan_deg` 0~120、`elevation_deg` -15~75、`name` ≤18 字符 |
+| `hull` | 当前车体尺寸 | `width_m`→`width`，`length_m`→`length`，`height_m`→`height`；未写字段保留当前值 | 只修改当前车体尺寸，不新建车体 |
+| `turret` | 新建炮塔并应用尺寸 | 同 `hull` 的三个尺寸映射 | 安装新炮塔受编辑器炮塔上限限制 |
+| `airframe` | 航空编辑器机身分段 | `section` 选择分段（缺省 1），`width_m`/`length_m`/`height_m`→`w`/`l`/`h` | `section` 必须是 0~5 的整数；未写尺寸保留原值 |
+| `wing` | 航空编辑器添加一对机翼 | `span_m`/`root_chord_m`/`tip_chord_m`/`sweep_deg` 映射到机翼参数并同步左右翼 | 受机翼数量上限限制 |
+| `rotor` | 旋翼配置 | `blades`/`radius_m`/`root_chord_m`/`tip_chord_m` 写入旋翼 | `blades` 2~12、`radius_m ≤20`；共轴双旋翼且同步层开启时同时写入上下旋翼 |
+| `air_engine` | 已安装航空发动机的调校 | `tune`/`diameter`/`length`/`air`/`pipe`/`radiator` 覆盖发动机配置 | 未先安装发动机不会应用；范围按 `aviation/powerplant.gd` 的 `LIMIT`：`tune` 0.65~1.32、`diameter` 0.65~1.5、`length` 0.65~1.65、`air`/`pipe` 0.55~1.55、`radiator` 0.35~1.8 |
 
 ## 配置值替换
 

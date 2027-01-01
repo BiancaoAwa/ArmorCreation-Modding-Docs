@@ -71,6 +71,8 @@
 
 `theme` 属于 LOCAL，可以引用 `sync: false` 的本地配置：
 
+运行时由 `ui/skin.gd` 读取 `DB.last("theme")`：**最后一个已加载且未移除的 `theme` 条目**的 `accent` 会写入 `Label`、`Button`、`OptionButton`、`CheckButton`、`PopupMenu`、`MenuButton`、`LineEdit` 的 `font_hover_color` 与 `font_pressed_color`（悬停/按下文字色）。未写 `accent` 或没有 `theme` 条目时使用默认强调色 `e6bb78`。焦点框、`PrimaryAction` 按钮背景、进度条等其余样式在 `0.80.0` 仍使用内置 `ACCENT` 常量，不会随 `accent` 改变。`accent` 必须是合法 HTML 颜色串。
+
 `mod.json` 片段：
 
 ```json
@@ -134,6 +136,9 @@
 - `music.place` 只能取 `menu` 或 `field`。
 - 声音文件必须在包内且真实存在。
 - `audio` 的原版核心 id 取自原版 `audio` 条目的音频键名；引擎动态缓存键不是核心 id。
+- `audio` 安装时会把 `sound` 放进 `SoundBank.CLIPS`，键名是条目 id 去掉 `core:` 前缀；所以用 `op: patch` / `replace` 写 `core:ui_click` 这类 id 可以替换对应原版音效。新增的 `包id:键名` 条目会以完整 id 存入，但原版播放器只按内置键名取音效，新键不会自动播放；设备音效请直接写 `device.sound`。
+- `music` 在 `audio/game_audio.gd set_ambience(place)` 中按加载顺序收集所有 `place` 匹配的条目，作为该场景的自定义曲目列表循环播放；`field` 有自定义曲目时替代原版战场曲目列表，`menu` 自定义曲目也进入同一播放器；未配置时使用原版曲目。`name` 仅作条目显示名，不参与筛选。
+- `audio`、`music`、`theme` 都是 LOCAL 条目，不参与联机同步内容哈希。
 
 ## voice
 
@@ -241,17 +246,31 @@ dismount_check  remount_done  outside_call  battle_relief
 `name`、`role`、`model`、`replace_headgear`
 
 - `crew_head` 必须有 `model`。
-- `role` 必须是原版乘员岗位列表中的有效岗位。
+- `role` 必须是原版乘员岗位列表（`driver`、`commander`、`gunner`、`loader`、`radio_operator`）中的有效岗位；缺省或写错会报校验错误。
 - `crew_head`、`crew_look` 等引用资源时，路径与文件必须有效。
 - `crew_look.binding_version` 只支持 `1` 或 `2`。
 - 若使用 `base`，必须是同类型原版 `core:` id。
+
+`crew_look` 运行规则：
+
+- `model` 必须能在场景内找到 `Skeleton3D`，且满足 `binding_version` 的骨架要求：`1` 需要官方一代骨架的骨名集合，`2` 需要 `assets/crew/skeleton_v2.json` 中全部核心骨名。骨架缺失或骨名不全时，自定义模型会被忽略并回退官方乘员模型，不会导致崩溃。
+- `avatar` 用作乘员状态面板的圆形头像；`portrait` 用作乘员卡片点击后的照片弹窗。
+- 未指定个人 `look.model` 时，使用最后一个未移除的 `crew_look` 作为默认；个人界面可在全部已加载条目中选择。
+
+`crew_head` 运行规则：
+
+- `role` 与 `model` 都必需。装备到模型时隐藏原头部表面与 `Eyes*` 网格，再把自定义 `model` 挂到 `Head` 骨骼下。
+- `replace_headgear` 缺省为 `true`；为 `true` 时同时隐藏原版头盔/帽子节点，为 `false` 时保留原头饰。
+- 未指定个人 `look.head` 时，`Mods.crew_head(role)` 使用**最后一个加载且未移除、`role` 匹配的条目**；同岗位配置多个时后加载者覆盖默认选择。
 
 ## livery
 
 `livery` 字段：`name`、`base`、`texture`。
 
 - `base` 必须是原版 `livery` 的 `core:` id；完整列表见游戏 **MOD 管理器 → 开发者** 面板。
-- `texture` 是包内贴图路径。
+- `texture` 是包内贴图路径，运行时作为 `pattern_mask` 图案遮罩叠加，颜色仍来自 `base` 原版预设的调色板；它不会直接覆盖成整张成品涂装。涂装选择卡片与缩略图则直接显示 `texture`。
+- 未写 `base` 时运行期会回退到第一个原版预设，容易得到非预期配色/图案，建议始终显式写 `base`。
+- 新增条目会写入原版涂装预设表并出现在涂装选择列表中。
 - `0.80.0` 的 `livery` 原版预设共 72 个，包括新增的 `F` 法制系列 `CAM_F_001`～`CAM_F_012`。
 - 不要在没有确认原版 id 的情况下手写 `base`；从开发者面板复制完整 `core:` id 最稳妥。
 

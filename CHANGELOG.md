@@ -3,6 +3,7 @@
 ## 2027-01-01
 
 - 核对 `0.80.0` 语音系统源码，重写[视觉、音频与本地内容](docs/VisualsAudioLocale.md)的 `voice` 段落：明确一个 `voice` 条目只替换一个事件（`event` 缺省 `battle_ready`），新增语言 id 含冒号时以原版中文语音包为基础，仅匹配事件改用 `sound`；补充原版 `core:en` 等 patch/replace 覆盖、`ja` 日语声库不走该替换路径、试听行为、LOCAL 联机边界与 92 个有效语音事件清单，并同步接口归档。
+- 核对其他模组内容类型：在[内容条目](docs/Content.md)补充数据目录类与载具/航空编辑器预设类的实际作用、字段映射、缺省回退和范围；在[视觉、音频与本地内容](docs/VisualsAudioLocale.md)补充 `theme` 实际影响范围、`audio` 新键行为、`music` 播放列表、`livery` 遮罩规则、`crew_look`/`crew_head` 骨架与岗位回退；同步修正 `ammo` 说明、`part.model` 不生效等源码差异。
 
 - 细化全部文档：补充字段规则、加载顺序、跨包权限、数值口径、校验示例与排错路径。
 - 新增[常见做法](docs/Recipes.md)与 `examples/ExampleArmorPack`、`examples/ExampleConfigArmorPack` 示例包。
