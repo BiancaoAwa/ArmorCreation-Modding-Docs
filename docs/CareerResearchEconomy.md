@@ -1,6 +1,6 @@
 # 生涯、科技树与经济（Career, Research & Economy）
 
-对应游戏 `0.81.0`。本页说明生涯企业的日程、经营规则、企业等级、科技树结构与研发费用，以及模组 `research`、`economy` 条目在生涯中的实际作用。样车登记、工厂排产、订单验收交付与公开市场规则见[生产、合同与市场经营](ProductionContractsMarket.md)；试车任务、试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑见[试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)。版本与联机规则见[兼容性与版本边界](Compatibility.md)。
+对应游戏 `0.81.0`。本页说明生涯企业的日程、经营规则、企业等级、科技树结构与研发费用，以及模组 `research`、`economy` 条目在生涯中的实际作用。样车登记、工厂排产、订单验收交付与公开市场规则见[生产、合同与市场经营](ProductionContractsMarket.md)；试车任务、试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑见[试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)；员工岗位与班次、营区时段、培训、疗养与退役规则见[员工、军营与医疗](WorkforceCampMedical.md)。版本与联机规则见[兼容性与版本边界](Compatibility.md)。
 
 ## 生涯时间与企业等级
 
