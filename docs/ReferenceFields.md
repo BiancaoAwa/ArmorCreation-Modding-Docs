@@ -1,13 +1,12 @@
 # 条目类型与字段速查
 
-对应游戏 `0.81.0` 的条目规范。本页把 `fields.json` 允许的字段与类型集中列出：**表中没有列出的字段不允许写入；没有列出的 `type` 不能通过数据包新增。** 各 `type` 当前是一般支持、仅官方、部分支持还是未生效字段，见[旧版弃用内容与当前支持总表](LegacySupport.md)。
+对应游戏 `0.81.0` 的条目规范。本页把 `fields.json` 允许的字段与类型集中列出：**表中没有列出的字段不允许写入；没有列出的 `type` 不能通过数据包新增。**
 
 ## 怎么读这页
 
 - 字段名、类型名与报错文本保留英文原名，便于直接对照游戏与开发者面板。
 - 字段后的括号是字段类型，例如 `mass_kg`（pos）表示必须大于 0。
-- 先按 [API 分组](#按-api-分组) 确认类型是否可用，再查 [全部类型与字段类型](#全部类型与字段类型)。
-- 只写“当前支持/部分支持/仅官方”的差异要看[旧版弃用内容与当前支持总表](LegacySupport.md)：例如 `template` 仅官方、`ammo` 只服务机枪、`part.model` 当前不生效、`missile` 的 API 1 仅支持受限字段。
+- 先按 [API 分组](#按-api-分组) 确认类型是否可用，再查[支持状态速查](#支持状态速查)与 [全部类型与字段类型](#全部类型与字段类型)。
 - 各类型的详细用法见对应专题页：[护甲、复合装甲与附加板](ArmorCompositePlate.md)、[地图与布局](MapAuthoring.md)、[视觉、音频与本地内容](VisualsAudioLocale.md)、[API 2 与 Lua](Api2.md)。
 
 ## 字段类型系统
@@ -35,6 +34,21 @@
 | 仅官方库 | `template` |
 
 API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `device`、`launcher`、`component`、`service`、`event`、独立 `missile` 只能来自模组自己的命名空间。
+
+## 支持状态速查
+
+下表按 `0.81.0` 的实际使用限制归类。未列入例外表的通用类型均为**当前支持**；但“能写进文件”不等于一定会写入全局注册表或实际生效。
+
+| 状态 | 类型/字段 | 说明 |
+| --- | --- | --- |
+| 当前支持（数据/目录类） | `armor`、`composite`、`machine_gun`、`research`、`economy`、`livery`、`map`、`aps`、`engine`、`suspension` | 写入或扩展对应数据表、科技树、地图、涂装等；`composite` 作为车间方案另受层数与 150 mm 总厚上限约束；`engine`/`suspension` 只扩展现代表 |
+| 当前支持（编辑器预设） | `gun`、`autocannon`、`plate`、`smoke`、`hull`、`turret`、`airframe`、`wing`、`rotor`、`air_engine` | 在编辑器显示为 `MOD` 预设按钮，点击后把字段写进当前设计或当前部件；不是全局注册表，也不等同于兵工厂产品或原生总成 |
+| 当前支持（LOCAL） | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head` | 由对应系统读取；`crew_look.binding_version` 的 `1` 与 `2` 都支持，`1` 需要官方一代骨架骨名集合 |
+| 部分支持 | `ammo` | 只服务 `machine_gun.ammo`，不能给坦克炮、榴弹炮、机炮或导弹新增弹种 |
+| 部分支持 | `missile`（API 1） | API 1 只能写 `name`、`mass_kg`、`speed_m_s`、`cost`、`base`；完整弹种参数、模型、制导与战斗部需要 API 2 |
+| 部分支持 | `part`（`model` 字段） | `size_m`、`mass_kg` 生效；`model` 会通过格式与资源校验，但 `0.81.0` 运行时不用于替换外观模型，实际模型取 `base` 对应原版件，无有效 `base` 时用 `crate` |
+| 仅官方 | `template` | 只能由 `official.base_lib` 写入；第三方包声明依赖后可引用，不能新增或改写 |
+| 不是模组 `type` | 旧版车辆设计内容 | 旧蓝图发动机、旧版基础/四挡传动、旧式变速箱、旧版散热器、旧版自动装弹机、旧版分层装甲、旧版固定顶盖观察塔等属于旧存档兼容保留，无法用数据包新建；见各主题页与[兼容性与版本边界](Compatibility.md) |
 
 ## 全部类型与字段类型
 
@@ -101,7 +115,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 - `aps`：`base`（缺省取自身去 `core:`）必须是原版 APS 原型 id；`charges` 必须是整数；`half_angle_deg` 默认 90，`>180` 报错；`charges`、`cooldown_s`、`range_m`、`half_angle_deg` 仅在原型支持时允许写。
 - `smoke`：`count` 1~16、`pattern` 0~5、`spacing_m` 0.13~0.48、`fan_deg` 0~120、`elevation_deg` -15~75、`name` ≤18 字符；缺省值取自原版发烟器默认配置。
 - `ammo`：只为 `machine_gun.ammo` 提供 `speed_m_s`/`penetration_mm`，不会影响坦克炮、导弹或已有核心弹药表；`machine_gun.ammo` 必须指向已加载的 `ammo` 完整 id。
-- `crew_look.binding_version` 只支持 `1` 或 `2`；`crew_head` 必须有 `model`，`role` 取原版乘员岗位列表。
+- `crew_look.binding_version` 的 `1`（旧版官方一代骨架，仍受支持）与 `2`（新版骨架）都可用；`crew_head` 必须有 `model`，`role` 取原版乘员岗位列表。
 - `music.place` 取 `menu` 或 `field`；`voice`、`audio`、`music` 必须有 `sound`，扩展名 `ogg/wav/mp3`。`voice` 的 `event` 可选，缺省 `battle_ready`，一个条目只替换一个语音事件；可用事件见[视觉、音频与本地内容](VisualsAudioLocale.md#voice)。
 - `part`、`crew_head`、`livery` 等类型的 `base` 必须是对应类型的 `core:` 原版 id。
 
