@@ -108,40 +108,38 @@
 
 ### 机制
 
-完整的系统 → 分类 → 子分类树状界面见[机制界面](Mechanics.md)。
+完整的**系统 → 分类 → 子分类 → 脚本条目**树状界面见[机制界面](Mechanics.md)：当前共 30 个系统、165 个子分类、651 条反编译脚本条目（每条独立页面，正文可待写）与 14 篇专题机制文档。
 
-- **装甲与武器系统**
-  - **防护**
-    - [护甲、复合装甲与附加板](ArmorCompositePlate.md)：`armor`、`composite`、`plate` 字段、数值口径、示例与选型
-    - [装甲与弹道结算逻辑](ArmorBallistics.md)：穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲
-  - **火力**
-    - [武器、装填与火控逻辑](WeaponFireControl.md)：炮族与口径倍径、弹种与弹药缩放、装填、测距/稳定器、射击判定与后坐散布
-- **载具与动力系统**
-  - **行走与传动**
-    - [动力、传动与机动逻辑](MobilityPowertrain.md)：发动机配置与多机权重、变速箱与主减速比、牵引转向、悬挂与履带接地
-  - **热管理**
-    - [散热、液冷回路与热管理](CoolingThermalManagement.md)：发动机产热/冷却、芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、旧散热器迁移
-  - **车载电力**
-    - [电力、蓄电池与辅助动力](ElectricalPowerSystem.md)：车载直流电网、蓄电池组、基础发电/附属发电机/APU、负载优先级与降级、旧供电迁移
-- **乘员与车内系统**
-  - **车组**
-    - [乘员、车组与战伤救护](CrewStationsCasualtyCare.md)：乘员岗位与副职、姿态工效、设计期站位与武器站效率、伤情/失血/防护、急救与换岗
-- **生涯与经营系统**
-  - **科技与经济**
-    - [生涯、科技树与经济](CareerResearchEconomy.md)：每日时段、企业等级、经营预设、科技节点与型号研发费用、`research`/`economy` 边界
-  - **生产与市场**
-    - [生产、合同与市场经营](ProductionContractsMarket.md)：样车登记、工位与材料采购、工单、合同验收与交付结算、公开市场、兵工供货与竞争
-  - **试验与科研**
-    - [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)：试车任务与试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑
-  - **人力与医疗**
-    - [员工、军营与医疗](WorkforceCampMedical.md)：员工岗位与班次、聘任/培训/日薪、营区时段与房间、伤情疗养、永久岗位限制与退役返聘
-- **场景与表现系统**
-  - **地图**
-    - [地图与布局](MapAuthoring.md)：`map` 条目、完整布局 JSON、资源要求、坐标规则与排错
-  - **视听与本地化**
-    - [视觉、音频与本地内容](VisualsAudioLocale.md)：`theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 规则
-  - **资源管线**
-    - [资源与模型规范](AssetsAndResources.md)：资源路径规则、图片/音频/模型限制、`assets_redirects` 与同步边界
+- [1. 军械库与枪械工坊](Mechanics.md#system-1)：21 条脚本；分类：枪械设计与装配、供弹与枪管工具、展示与试射
+- [2. 装甲与防护](Mechanics.md#system-2)：18 条脚本；分类：装甲材料与结构、反应装甲、主动防护系统；专题：ArmorCompositePlate、ArmorBallistics
+- [3. 车体结构、模型与附件](Mechanics.md#system-3)：32 条脚本；分类：结构与装配、外部附件与装饰、外观与内部、模型与资源
+- [4. 武器、火控与供弹](Mechanics.md#system-4)：51 条脚本；分类：主炮与炮塔、自动炮与机枪、供弹系统、弹药与发射、火控与观瞄；专题：WeaponFireControl
+- [5. 动力、传动与电力](Mechanics.md#system-5)：24 条脚本；分类：动力总成、传动系统、车载电网、照明与信号；专题：MobilityPowertrain、ElectricalPowerSystem
+- [6. 行走与悬挂](Mechanics.md#system-6)：16 条脚本；分类：车架与悬挂、履带与车轮、行驶与接地
+- [7. 散热与热管理](Mechanics.md#system-7)：10 条脚本；分类：热网络与求解、热系统硬件、热系统控制；专题：CoolingThermalManagement
+- [8. 乘员与车内系统](Mechanics.md#system-8)：23 条脚本；分类：车组管理、驾驶舱、车内安全与救护；专题：CrewStationsCasualtyCare
+- [9. 载具模拟、损伤与平衡](Mechanics.md#system-9)：11 条脚本；分类：综合模拟、损伤系统
+- [10. 载具设计工作台](Mechanics.md#system-10)：59 条脚本；分类：编辑框架与部件库、载具结构与防护表单、武器与供弹表单、动力行走与热控表单、乘员内饰与外观表单
+- [11. 工程分析与 Pro 建模](Mechanics.md#system-11)：19 条脚本；分类：工程分析、Pro 建模
+- [12. 蓝图分享与工坊仓储](Mechanics.md#system-12)：9 条脚本；分类：蓝图分享、工坊仓储与恢复
+- [13. 航空系统](Mechanics.md#system-13)：32 条脚本；分类：飞行控制与仪表、机体结构与动力、挂载与武器、航空工坊与试验
+- [14. 舰船与港口](Mechanics.md#system-14)：21 条脚本；分类：舰船设计、港口与海域
+- [15. 战斗与战术](Mechanics.md#system-15)：27 条脚本；分类：战术 AI 与指挥、遭遇战与部署、战斗界面与记录
+- [16. 试验场与测试设备](Mechanics.md#system-16)：22 条脚本；分类：靶场与训练、试验与诊断、驾驶与观察设备
+- [17. 天气、气候与植被](Mechanics.md#system-17)：16 条脚本；分类：气候系统、地表与植被
+- [18. 战斗特效与弹道表现](Mechanics.md#system-18)：21 条脚本；分类：弹道与抛射、烟尘与火焰、反馈与资源
+- [19. 世界地图与场景](Mechanics.md#system-19)：19 条脚本；分类：地图框架与路网、区域地图；专题：MapAuthoring
+- [20. 生涯与企业经营](Mechanics.md#system-20)：35 条脚本；分类：企业治理、研发与产业、生产与经营；专题：CareerResearchEconomy、ProductionContractsMarket、TrialsExposCompetitionsResearch
+- [21. 营区与人员生活](Mechanics.md#system-21)：33 条脚本；分类：营区日常、人员外观与工坊；专题：WorkforceCampMedical
+- [22. 乘员装备与野战](Mechanics.md#system-22)：21 条脚本；分类：乘员管理与装备、野战与医疗
+- [23. 展会与展示空间](Mechanics.md#system-23)：21 条脚本；分类：展会运行、军械展厅、展示与整备空间
+- [24. 音频与语音](Mechanics.md#system-24)：16 条脚本；分类：载具与战斗音频、乘员语音、环境音频；专题：VisualsAudioLocale
+- [25. 界面与平台](Mechanics.md#system-25)：37 条脚本；分类：战斗 HUD 与仪表、菜单与流程界面、主题、皮肤与平台
+- [26. 网络与联机](Mechanics.md#system-26)：15 条脚本；分类：发现与目录、协议与传输、大厅与对战
+- [27. 模组与数据扩展](Mechanics.md#system-27)：12 条脚本；分类：模组包与契约、模组运行时、模组战场与模板
+- [28. 性能优化](Mechanics.md#system-28)：7 条脚本；分类：预算与追踪、批处理作业
+- [29. 资源与开发工具](Mechanics.md#system-29)：2 条脚本；分类：资源数据、开发工具；专题：AssetsAndResources
+- [30. 游戏入口与主控](Mechanics.md#system-30)：1 条脚本；分类：启动入口
 
 ### 参考与排错
 

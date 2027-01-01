@@ -406,7 +406,8 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
 }
 .mech-tree-system > summary,
-.mech-tree-category > summary {
+.mech-tree-category > summary,
+.mech-tree-subcategory > summary {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -416,12 +417,15 @@ button { font: inherit; color: inherit; }
   color: var(--ink);
 }
 .mech-tree-system > summary::-webkit-details-marker,
-.mech-tree-category > summary::-webkit-details-marker { display: none; }
+.mech-tree-category > summary::-webkit-details-marker,
+.mech-tree-subcategory > summary::-webkit-details-marker { display: none; }
 .mech-tree-system > summary { padding: 8px 12px; background: var(--accent-tint); border-left: 3px solid var(--accent); font-size: 14px; }
 .mech-tree-system > summary::before,
-.mech-tree-category > summary::before { content: "▸"; flex: 0 0 10px; color: var(--muted); font-size: 10px; }
+.mech-tree-category > summary::before,
+.mech-tree-subcategory > summary::before { content: "▸"; flex: 0 0 10px; color: var(--muted); font-size: 10px; }
 .mech-tree-system[open] > summary::before,
-.mech-tree-category[open] > summary::before { content: "▾"; }
+.mech-tree-category[open] > summary::before,
+.mech-tree-subcategory[open] > summary::before { content: "▾"; }
 .mech-tree-system > summary strong { font-size: 15px; }
 .mech-tree-system > summary small { margin-left: auto; color: var(--muted); font-size: 11.5px; font-weight: 400; white-space: nowrap; }
 .mech-tree-body { padding: 2px 12px 8px 14px; }
@@ -429,6 +433,11 @@ button { font: inherit; color: inherit; }
 .mech-tree-category > summary { padding: 4px 4px; font-size: 13px; }
 .mech-tree-category > summary strong { font-weight: 700; }
 .mech-tree-category > summary small { color: var(--muted); font-size: 11.5px; }
+.mech-tree-subcategory { margin-top: 5px; padding-left: 8px; }
+.mech-tree-subcategory > summary { padding: 3px 4px; font-size: 12.5px; }
+.mech-tree-subcategory > summary strong { font-weight: 600; color: var(--ink); }
+.mech-tree-subcategory > summary small { color: var(--muted); font-size: 11px; }
+.mech-tree-curated { margin-top: 2px; }
 .mech-tree-kind {
   padding: 0 4px;
   border: 1px solid var(--line);

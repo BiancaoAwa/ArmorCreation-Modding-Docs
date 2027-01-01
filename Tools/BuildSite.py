@@ -112,109 +112,69 @@ NAV_GROUPS = [
     (
         "机制",
         [
-            page("Mechanics", "机制界面", "按系统、分类、子分类聚合全部游戏机制文档。"),
+            page("Mechanics", "机制界面", "按 30 个系统、165 个子分类聚合全部机制专题与 651 条反编译脚本条目。"),
             branch(
-                "装甲与武器系统",
+                "装甲与防护",
                 [
-                    branch(
-                        "防护",
-                        [
-                            page("ArmorCompositePlate", "护甲、复合装甲与附加板", "armor、composite、plate 的字段、数值口径与示例。"),
-                            page("ArmorBallistics", "装甲与弹道结算逻辑", "穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则。"),
-                        ],
-                    ),
-                    branch(
-                        "火力",
-                        [
-                            page("WeaponFireControl", "武器、装填与火控逻辑", "炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布。"),
-                        ],
-                    ),
+                    page("ArmorCompositePlate", "护甲、复合装甲与附加板", "armor、composite、plate 的字段、数值口径与示例。"),
+                    page("ArmorBallistics", "装甲与弹道结算逻辑", "穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则。"),
                 ],
             ),
             branch(
-                "载具与动力系统",
+                "武器、火控与供弹",
                 [
-                    branch(
-                        "行走与传动",
-                        [
-                            page("MobilityPowertrain", "动力、传动与机动逻辑", "发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地。"),
-                        ],
-                    ),
-                    branch(
-                        "热管理",
-                        [
-                            page("CoolingThermalManagement", "散热、液冷回路与热管理", "发动机产热与冷却方式、换热芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、寒冷泥水损伤、冷却页试算、热信号与旧散热器迁移。"),
-                        ],
-                    ),
-                    branch(
-                        "车载电力",
-                        [
-                            page("ElectricalPowerSystem", "电力、蓄电池与辅助动力", "车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 device.power_spec。"),
-                        ],
-                    ),
+                    page("WeaponFireControl", "武器、装填与火控逻辑", "炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布。"),
+                ],
+            ),
+            branch(
+                "动力、传动与电力",
+                [
+                    page("MobilityPowertrain", "动力、传动与机动逻辑", "发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地。"),
+                    page("ElectricalPowerSystem", "电力、蓄电池与辅助动力", "车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级。"),
+                ],
+            ),
+            branch(
+                "散热与热管理",
+                [
+                    page("CoolingThermalManagement", "散热、液冷回路与热管理", "发动机产热与冷却方式、换热芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡。"),
                 ],
             ),
             branch(
                 "乘员与车内系统",
                 [
-                    branch(
-                        "车组",
-                        [
-                            page("CrewStationsCasualtyCare", "乘员、车组与战伤救护", "5 个主岗位与副职、8 种姿态与工效、设计期站位/干涉/武器站效率、伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗。"),
-                        ],
-                    ),
+                    page("CrewStationsCasualtyCare", "乘员、车组与战伤救护", "乘员岗位与副职、姿态工效、设计期站位与武器站效率、伤情/失血/防护、医疗包与自救互救。"),
                 ],
             ),
             branch(
-                "生涯与经营系统",
+                "生涯与企业经营",
                 [
-                    branch(
-                        "科技与经济",
-                        [
-                            page("CareerResearchEconomy", "生涯、科技树与经济", "每日时段、企业等级、经营规则预设、76 个科技节点与型号研发费用、research/economy 条目与奖励结算。"),
-                        ],
-                    ),
-                    branch(
-                        "生产与市场",
-                        [
-                            page("ProductionContractsMarket", "生产、合同与市场经营", "样车与登记、工厂产线与材料采购、订单合同验收与交付结算、公开市场挂牌、兵工供货、同行竞争与岗位加成。"),
-                        ],
-                    ),
-                    branch(
-                        "试验与科研",
-                        [
-                            page("TrialsExposCompetitionsResearch", "试验、展会、竞赛与自主科研", "59 项试车任务与同版本记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑。"),
-                        ],
-                    ),
-                    branch(
-                        "人力与医疗",
-                        [
-                            page("WorkforceCampMedical", "员工、军营与医疗", "9 个员工岗位与初始编制、聘任/班次/用餐/休假/培训与日薪、营区 8 时段与 7 个房间、伤情疗养/治疗加速、永久岗位限制与退役返聘。"),
-                        ],
-                    ),
+                    page("CareerResearchEconomy", "生涯、科技树与经济", "每日时段、企业等级、经营规则预设、科技节点与型号研发费用、research/economy 边界。"),
+                    page("ProductionContractsMarket", "生产、合同与市场经营", "样车与登记、工厂产线与材料采购、订单合同验收与交付结算、公开市场与兵工供货。"),
+                    page("TrialsExposCompetitionsResearch", "试验、展会、竞赛与自主科研", "试车任务与记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑。"),
                 ],
             ),
             branch(
-                "场景与表现系统",
+                "营区与人员生活",
                 [
-                    branch(
-                        "地图",
-                        [
-                            page("MapAuthoring", "地图与布局", "map 条目、布局 JSON、资源要求、坐标规则与排错。"),
-                        ],
-                    ),
-                    branch(
-                        "视听与本地化",
-                        [
-                            page("VisualsAudioLocale", "视觉、音频与本地内容", "theme、audio、music、voice、crew_look、crew_head、livery 与 LOCAL。"),
-                        ],
-                    ),
-                    branch(
-                        "资源管线",
-                        [
-                            page("AssetsAndResources", "资源与模型规范", "路径安全、图片、音频、glTF/GLB 限制、assets_redirects 与同步。"),
-                        ],
-                    ),
+                    page("WorkforceCampMedical", "员工、军营与医疗", "员工岗位与编制、聘任/班次/培训与日薪、营区时段与房间、伤情疗养与退役返聘。"),
+                ],
+            ),
+            branch(
+                "世界地图与场景",
+                [
+                    page("MapAuthoring", "地图与布局", "map 条目、布局 JSON、资源要求、坐标规则与排错。"),
+                ],
+            ),
+            branch(
+                "音频与语音",
+                [
+                    page("VisualsAudioLocale", "视觉、音频与本地内容", "theme、audio、music、voice、crew_look、crew_head、livery 与 LOCAL。"),
+                ],
+            ),
+            branch(
+                "资源与开发工具",
+                [
+                    page("AssetsAndResources", "资源与模型规范", "路径安全、图片、音频、glTF/GLB 限制、assets_redirects 与同步。"),
                 ],
             ),
         ],
@@ -267,6 +227,26 @@ def _collect_pages(group_title: str, nodes: list[dict], path: list[str]) -> None
 
 for _group_title, _nodes in NAV_GROUPS:
     _collect_pages(_group_title, _nodes, [])
+
+BASE_PAGE_COUNT = len(PAGES)
+SCRIPT_ENTRIES = []
+SCRIPT_PAGE_NAMES = set()
+_script_manifest = ROOT / "Tools" / "ScriptCatalog.json"
+if _script_manifest.exists():
+    _manifest_data = json.loads(_script_manifest.read_text(encoding="utf-8"))
+    SCRIPT_ENTRIES = _manifest_data.get("entries", [])
+    for _entry in SCRIPT_ENTRIES:
+        _name = _entry["page"]
+        if _name in PAGE_META:
+            raise RuntimeError(f"Script page collides with a regular page: {_name}")
+        SCRIPT_PAGE_NAMES.add(_name)
+        PAGES.append(_name)
+        PAGE_META[_name] = {
+            "group": "机制",
+            "path": [_entry["system"], _entry["category"], _entry["subcategory"]],
+            "title": _entry["title"],
+            "desc": f"{_entry['source']}（{_entry['system']} / {_entry['category']} / {_entry['subcategory']}）",
+        }
 
 GROUP_IDS = {group: f"group-{index}" for index, (group, _) in enumerate(NAV_GROUPS)}
 NAV_GROUP_MAP = {group: nodes for group, nodes in NAV_GROUPS}
@@ -700,8 +680,12 @@ def build() -> None:
         body, md = convert_markdown(markdown_text, f"docs/{name}.md", out_rel)
         toc = toc_html(md.toc_tokens)
         idx = PAGES.index(name)
-        prev_item = (PAGES[idx - 1], PAGE_META[PAGES[idx - 1]]["title"]) if idx > 0 else None
-        next_item = (PAGES[idx + 1], PAGE_META[PAGES[idx + 1]]["title"]) if idx + 1 < len(PAGES) else None
+        if name in SCRIPT_PAGE_NAMES:
+            prev_item = None
+            next_item = None
+        else:
+            prev_item = (PAGES[idx - 1], PAGE_META[PAGES[idx - 1]]["title"]) if idx > 0 else None
+            next_item = (PAGES[idx + 1], PAGE_META[PAGES[idx + 1]]["title"]) if idx + 1 < len(PAGES) else None
         page = shell(
             title=meta["title"],
             description=meta["desc"],
@@ -712,7 +696,7 @@ def build() -> None:
             page_title=meta["title"],
             page_group=meta["group"],
             prev_next=(prev_item, next_item),
-            updated=last_updated(f"docs/{name}.md"),
+            updated=None if name in SCRIPT_PAGE_NAMES else last_updated(f"docs/{name}.md"),
         )
         write_text(OUT / out_rel, page)
         plain = strip_html(body)
@@ -752,6 +736,8 @@ def build() -> None:
     group_sections = []
     for index, (group, nodes) in enumerate(NAV_GROUPS):
         size = count_pages(nodes)
+        if group == "机制" and SCRIPT_ENTRIES:
+            size += len(SCRIPT_ENTRIES)
         section = (
             f'<section class="index-group" id="group-{index}">'
             f'<h3><span>{html.escape(group)}</span><small>{size} 篇</small></h3>'
@@ -800,7 +786,8 @@ def build() -> None:
       <tbody>
         <tr><th>游戏版本</th><td><code>0.81.1</code></td></tr>
         <tr><th>接口</th><td>API 1 · API 2 / Lua</td></tr>
-        <tr><th>文档</th><td>{len(PAGES)} 篇，{len(NAV_GROUPS)} 个分组</td></tr>
+        <tr><th>文档</th><td>{BASE_PAGE_COUNT} 篇专题 · {len(SCRIPT_ENTRIES)} 条脚本</td></tr>
+        <tr><th>脚本条目</th><td>{len(SCRIPT_ENTRIES)} 个独立页面，按系统拆解</td></tr>
         <tr><th>示例包</th><td>2 套</td></tr>
         <tr><th>许可</th><td>CC BY-SA 4.0</td></tr>
       </tbody>
@@ -808,7 +795,7 @@ def build() -> None:
   </aside>
 </div>
 <section class="home-index" id="docs-index">
-  <div class="section-title"><h2>文档索引</h2><span>{len(PAGES)} 篇文档 · {len(NAV_GROUPS)} 个分组</span></div>
+  <div class="section-title"><h2>文档索引</h2><span>{BASE_PAGE_COUNT} 篇专题 · {len(SCRIPT_ENTRIES)} 条脚本条目 · {len(NAV_GROUPS)} 个分组</span></div>
   <div class="index-grid">{columns_html}</div>
 </section>
 <div class="home-content prose">{rest_html}</div>

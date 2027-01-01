@@ -6,7 +6,8 @@
 
 - 本仓库是《装甲工程师》（ArmorCreation，简称 AC）的模组开发文档站，规则基线为游戏 `0.81.1`。
 - `docs/*.md` 是正文唯一来源；`site/` 由 `Tools/BuildSite.py` 生成且被 `.gitignore` 忽略，不要手改或提交 `site/`。
-- `Tools/BuildSite.py` 同时生成 `search-index.json`、`llms.txt` 与 `llms-full.txt`；页面列表来自其中的 `NAV_GROUPS`。
+- `Tools/BuildScriptCatalog.py` 扫描本地反编译目录，用显式规则表生成 `Tools/ScriptCatalog.json`、`docs/Mechanics.md` 与每条反编译脚本的独立空壳页（`docs/*.md`）；分类规则改动后先运行该脚本。
+- `Tools/BuildSite.py` 同时生成 `search-index.json`、`llms.txt` 与 `llms-full.txt`；导航页面来自其中的 `NAV_GROUPS`，脚本空壳页从 `Tools/ScriptCatalog.json` 自动加入构建与搜索索引（不加入侧栏）。
 - 公开站点：<https://biancaoawa.github.io/ArmorCreation-Modding-Docs/>。
 
 ## 写作与规范
@@ -18,6 +19,7 @@
 - 文件名与文本文件使用 PascalCase，不加编号或版本前缀；游戏固定文件名（`mod.json`、`profiles.json`、`search-index.json` 等）和固定目录名（`content/`、`patches/`、`scripts/`）保持原样。
 - 页内链接用相对路径的 `.md` 文件（如 `[字段速查](ReferenceFields.md)`）；构建时会校验链接与跨页锚点，不要写失效链接。
 - 新增页面时同步更新：`Tools/BuildSite.py` 的 `NAV_GROUPS`、`README.md` 导航表、`docs/Directory.md` 分组表与按任务索引、`CHANGELOG.md`；需要时补充 `docs/Faq.md`。
+- 反编译脚本分类规则集中在 `Tools/BuildScriptCatalog.py` 的 `RULES` 中，按系统 → 分类 → 子分类维护；脚本条目页只放自动提取的路径/继承/规模信息，正文待写，不与无关脚本合并。
 - 脚本、JSON 与命令行示例必须可直接复制执行或解析；修改示例与字段时同时核对 `examples/` 下两套示例包。
 - 文本与文件规范以 `docs/Directory.md` 的“文档约定”为准；产物保持维基百科 Vector 风格与主题色 `#858177`。
 
@@ -26,6 +28,7 @@
 ```text
 docs/                 Markdown 正文
 examples/             可直接交给 ModKit check 的示例包
+Tools/BuildScriptCatalog.py  反编译脚本分类、机制树与空壳页生成（需要本地 decompiled_0811）
 Tools/BuildSite.py    构建站点、搜索索引、llms.txt 与 llms-full.txt
 Tools/UnpackGame.py   只读提取 ArmorCreation.pck（0.81.0+）或 ArmorCreation.exe 内嵌 PCK（≤0.80.0）
 Tools/DecodeGameScripts.py  解码 *.gddec.bin 令牌缓冲为伪源码
@@ -42,7 +45,8 @@ AGENTS.md             本文件
    python Tools/BuildSite.py
    ```
 
-   构建必须成功，输出的页数应与 `NAV_GROUPS` 中页面数加首页一致，且无未解析链接报错。
+   构建必须成功，输出的页数应与 `NAV_GROUPS` 页面数、`Tools/ScriptCatalog.json` 脚本条目数加首页一致，且无未解析链接报错。
+   修改反编译分类时，先用本地 `decompiled_0811` 运行 `python Tools/BuildScriptCatalog.py` 重新生成清单与机制树，再运行 `python Tools/BuildSite.py`。
 3. 如改动了 JSON 示例或新增文档页，检查新页的站内链接、文件生成与 `site/llms.txt`、`site/llms-full.txt` 是否包含该页。
 4. 不要提交 `site/`、临时测试目录或解包产物；提交信息简明描述改动，推送 `main` 后确认 GitHub Actions Pages 工作流成功。
 
