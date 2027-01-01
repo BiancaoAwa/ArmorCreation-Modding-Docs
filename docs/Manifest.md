@@ -6,7 +6,7 @@
 
 ```json
 {
-  "id": "biancao.example",
+  "id": "example.pack",
   "name": "示例扩展",
   "version": "0.1.0",
   "api_version": 1,
@@ -20,18 +20,20 @@
 
 | 字段 | 规则 | 示例 |
 | --- | --- | --- |
-| `id` | `^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$`，长度 ≤64；第三方不能以 `official.` 开头；安装目录名必须与它一致 | `biancao.armor`、`awa.armor` |
-| `name` | 非空字符串 | `阿瓦的模组 · 装甲材料` |
+| `id` | `^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$`，长度 ≤64；第三方不能以 `official.` 开头；安装目录名必须与它一致 | `example.armor`、`other.armor` |
+| `name` | 非空字符串 | `示例装甲材料模组` |
 | `version` | `x.y.z`，三段数字，每段 ≤6 位 | `0.2.1` |
 | `api_version` | `1` 或 `2` | `1` |
 | `schema_version` | 必须与 `api_version` 相同 | `1` |
 
 `id` 示例：
 
-- 合法：`biancao.example`、`awa.armor`、`some_author.pack_2`
-- 不合法：`Biancao.Example`、`biancao`、`biancao..example`、`official.anything`
+- 合法：`example.pack`、`other.armor`、`some_author.pack_2`
+- 不合法：`Example.Example`、`example`、`example..example`、`official.anything`
 
 每段只能使用小写字母、数字、下划线，不能为空；至少包含一个点，即“作者.包名”。
+
+文档统一使用 `example.*` 与 `other.*` 作为通用占位包 id；`awa.armor` 只是真实第三方模组示例之一，任何模组都按同样的 `作者.包名` 规则引用，文档不依赖它。
 
 ## 可选字段
 
@@ -58,9 +60,9 @@
 
 ```json
 {
-  "id": "biancao.example",
+  "id": "example.pack",
   "name": "示例扩展",
-  "authors": ["Biancao Awa"],
+  "authors": ["示例作者"],
   "version": "0.1.0",
   "api_version": 1,
   "schema_version": 1,
@@ -104,10 +106,10 @@
 {
   "dependencies": {
     "official.base_lib": ">=1.0.0",
-    "awa.armor": ">=0.2.1"
+    "other.armor": ">=0.2.1"
   },
   "optional_dependencies": {
-    "awa.partexpansion": ">=0.1.0"
+    "other.partexpansion": ">=0.1.0"
   }
 }
 ```
@@ -122,7 +124,7 @@
 
 ```json
 {
-  "load_before": ["awa.armor"],
+  "load_before": ["other.armor"],
   "load_after": ["official.base_lib"]
 }
 ```
@@ -135,7 +137,7 @@
 
 ```json
 {
-  "incompatible": ["biancao.other_pack"]
+  "incompatible": ["example.other_pack"]
 }
 ```
 

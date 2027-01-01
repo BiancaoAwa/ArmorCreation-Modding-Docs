@@ -7,7 +7,7 @@
 ```json
 {
   "type": "map",
-  "id": "biancao.example:test_field",
+  "id": "example.pack:test_field",
   "op": "add",
   "data": {
     "name": "示例战术地图",

@@ -1,5 +1,7 @@
 # 快速开始
 
+本页是开始制作模组的建议路径，可按需要调整；游戏实际校验规则以各规范页为准。示例统一使用 `example.*`、`other.*` 作为通用占位包 id，不依赖任何特定模组；`awa.armor` 只是真实第三方模组的示例之一。
+
 ## 先选 API
 
 | | API 1 数据包 | API 2 数据包 / Lua 包 |
@@ -40,7 +42,7 @@
 目录：
 
 ```text
-biancao.example/
+example.pack/
 ├─ mod.json
 └─ content\
    └─ Armor.json
@@ -50,9 +52,9 @@ biancao.example/
 
 ```json
 {
-  "id": "biancao.example",
+  "id": "example.pack",
   "name": "示例护甲",
-  "authors": ["Biancao Awa"],
+  "authors": ["示例作者"],
   "version": "0.1.0",
   "api_version": 1,
   "schema_version": 1,
@@ -72,7 +74,7 @@ biancao.example/
 ```json
 {
   "type": "armor",
-  "id": "biancao.example:duplex_steel",
+  "id": "example.pack:duplex_steel",
   "op": "add",
   "data": {
     "base": "core:rolled",
@@ -96,19 +98,19 @@ biancao.example/
 用 ModKit：
 
 ```text
-python modkit.py check biancao.example\mod
-python modkit.py pack  biancao.example\mod --out biancao.example\dist
+python modkit.py check example.pack\mod
+python modkit.py pack  example.pack\mod --out example.pack\dist
 ```
 
-得到 `biancao.example\dist\biancao.example-0.1.0.aemod`。
+得到 `example.pack\dist\example.pack-0.1.0.aemod`。
 
 ### 4. 安装与启用
 
 任选一种：
 
-- 手动：把整个 `biancao.example` 目录放入 `%APPDATA%\Godot\app_userdata\装甲造物\mods\installed\biancao.example\`。
+- 手动：把整个 `example.pack` 目录放入 `%APPDATA%\Godot\app_userdata\装甲造物\mods\installed\example.pack\`。
 - 导入：在游戏 **MOD 管理器** 导入 `.aemod`，确认安装。
-- ModKit：`python modkit.py install biancao.example\dist\biancao.example-0.1.0.aemod --enable`。
+- ModKit：`python modkit.py install example.pack\dist\example.pack-0.1.0.aemod --enable`。
 
 然后在 MOD 管理器勾选启用，完全退出并重启游戏。导入包不会自动勾选启用。
 
@@ -140,7 +142,7 @@ python modkit.py pack  biancao.example\mod --out biancao.example\dist
 
 ```json
 {
-  "id": "biancao.example",
+  "id": "example.pack",
   "name": "示例扩展",
   "version": "0.1.0",
   "api_version": 2,

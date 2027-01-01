@@ -13,7 +13,7 @@
 ```json
 {
   "type": "armor",
-  "id": "biancao.example:duplex_steel",
+  "id": "example.pack:duplex_steel",
   "op": "add",
   "data": {
     "base": "core:rolled",
@@ -65,7 +65,7 @@
 ```json
 {
   "type": "armor",
-  "id": "biancao.example:new_steel",
+  "id": "example.pack:new_steel",
   "op": "add",
   "data": { "base": "core:rolled", "name": "新钢", "protection": [1.06, 1.00, 1.02] }
 }
@@ -89,7 +89,7 @@
 ```json
 {
   "type": "composite",
-  "id": "biancao.example:heavy_array",
+  "id": "example.pack:heavy_array",
   "op": "add",
   "data": {
     "name": "示例重型复合装甲",
@@ -112,7 +112,7 @@
 
 规则：
 
-- `material` 可写 `core:` 原版材料、无前缀核心 id，或已加载模组的材料 id，例如 `awa.armor:steel_675`。为了可读性和避免歧义，建议统一写 `core:` 前缀。
+- `material` 可写 `core:` 原版材料、无前缀核心 id，或已加载模组的材料 id，例如 `other.armor:steel_675`。为了可读性和避免歧义，建议统一写 `core:` 前缀。
 - 引用模组材料时，对应模组必须已加载，并在本包 `dependencies` 中声明。
 - `layers` 不能为空；每层 `thickness_mm` 必须 `>0`，可以写小数。
 - 模组复合装甲校验**没有 150 mm 总厚上限**；上例总厚 `35 + 65 + 25 + 45 = 170 mm` 是合法的复合结构。
@@ -138,7 +138,7 @@
 ```json
 {
   "type": "composite",
-  "id": "biancao.example:shelled_array",
+  "id": "example.pack:shelled_array",
   "op": "add",
   "data": {
     "name": "带外壳的复合结构",
@@ -171,7 +171,7 @@
 ```json
 {
   "dependencies": {
-    "awa.armor": ">=0.2.1"
+    "other.armor": ">=0.2.1"
   }
 }
 ```
@@ -181,15 +181,15 @@
 ```json
 {
   "type": "composite",
-  "id": "biancao.example:composite_with_awa",
+  "id": "example.pack:composite_with_other",
   "op": "add",
   "data": {
     "name": "外部材料复合层",
     "shell_mm": 0,
     "layers": [
-      { "material": "awa.armor:hha", "thickness_mm": 30 },
-      { "material": "awa.armor:alumina_99", "thickness_mm": 60 },
-      { "material": "awa.armor:rha", "thickness_mm": 40 }
+      { "material": "other.armor:hha", "thickness_mm": 30 },
+      { "material": "other.armor:alumina_99", "thickness_mm": 60 },
+      { "material": "other.armor:rha", "thickness_mm": 40 }
     ]
   }
 }
@@ -200,7 +200,7 @@
 ```json
 {
   "type": "plate",
-  "id": "biancao.example:demo_plate",
+  "id": "example.pack:demo_plate",
   "op": "add",
   "data": {
     "name": "示例附加板",
@@ -248,7 +248,7 @@
 
 | 记录项 | 示例 | 说明 |
 | --- | --- | --- |
-| 条目 id | `biancao.armor:hha` | 固定 id 便于回滚 |
+| 条目 id | `example.armor:hha` | 固定 id 便于回滚 |
 | `base` | `core:hard` | 记录继承的原版模板 |
 | `protection` | `[1.35, 1.05, 1.10]` | 依次记动能 / 破甲 / 高爆 |
 | `density_kg_m3` | `7850` | 只影响装甲质量，不直接增加防护 |

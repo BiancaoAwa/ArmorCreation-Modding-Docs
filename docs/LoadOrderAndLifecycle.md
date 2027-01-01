@@ -20,17 +20,17 @@
 假设 `profiles.json` 的 `enabled` 为：
 
 ```json
-["official.base_lib", "official.config_ui", "biancao.patch", "awa.armor"]
+["official.base_lib", "official.config_ui", "example.patch", "other.armor"]
 ```
 
-其中 `biancao.patch` 的 `dependencies` 声明了 `"awa.armor": ">=0.2.1"`，`awa.armor` 的 `load_after` 声明了 `"official.base_lib"`。最终顺序会保证依赖与约束同时满足，例如：
+其中 `example.patch` 的 `dependencies` 声明了 `"other.armor": ">=0.2.1"`，`other.armor` 的 `load_after` 声明了 `"official.base_lib"`。最终顺序会保证依赖与约束同时满足，例如：
 
 1. `official.base_lib`
 2. `official.config_ui`
-3. `awa.armor`
-4. `biancao.patch`
+3. `other.armor`
+4. `example.patch`
 
-因此 `biancao.patch` 可以修改 `awa.armor` 的条目；如果把 `biancao.patch` 的依赖改到 `optional_dependencies`，它会失去修改权限并报“未声明依赖”。如果 A 依赖 B（要求 B 先加载），同时 A 又写 `load_before: ["B"]`（要求 A 先加载），就形成环并报“循环依赖或排序冲突”。
+因此 `example.patch` 可以修改 `other.armor` 的条目；如果把 `example.patch` 的依赖改到 `optional_dependencies`，它会失去修改权限并报“未声明依赖”。如果 A 依赖 B（要求 B 先加载），同时 A 又写 `load_before: ["B"]`（要求 A 先加载），就形成环并报“循环依赖或排序冲突”。
 
 ## 二、配置与启用状态
 
@@ -87,7 +87,7 @@
 {
   "format": 1,
   "packages": [
-    { "id": "biancao.example", "version": "0.1.0" }
+    { "id": "example.pack", "version": "0.1.0" }
   ]
 }
 ```

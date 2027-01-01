@@ -1,7 +1,7 @@
 {
-  "id": "biancao.example_armor",
+  "id": "example.armor",
   "name": "示例装甲包",
-  "authors": ["Biancao Awa"],
+  "authors": ["示例作者"],
   "version": "0.1.0",
   "api_version": 1,
   "schema_version": 1,

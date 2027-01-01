@@ -1,7 +1,7 @@
 [
   {
     "type": "armor",
-    "id": "biancao.armorpack:duplex_steel",
+    "id": "example.armorpack:duplex_steel",
     "op": "add",
     "data": {
       "base": "core:rolled",
@@ -14,7 +14,7 @@
   },
   {
     "type": "armor",
-    "id": "biancao.armorpack:cermet",
+    "id": "example.armorpack:cermet",
     "op": "add",
     "data": {
       "base": "core:ceramic",

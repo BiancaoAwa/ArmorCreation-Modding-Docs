@@ -7,7 +7,7 @@
 不需要。纯数据用 API 1（`api_version` 与 `schema_version` 都填 `1`）即可；只有需要设备、发射架、独立弹种、组件、服务、事件或 Lua 时才用 API 2。
 
 **`id` 应该怎么写？目录名要一致吗？**
-写成 `作者.包名`，例如 `biancao.example` 或 `awa.armor`；只用小写字母、数字、下划线，至少包含一个点。安装目录名必须与 `id` 完全一致，第三方不能以 `official.` 开头。
+写成 `作者.包名`，例如 `example.pack` 或 `other.armor`；只用小写字母、数字、下划线，至少包含一个点。安装目录名必须与 `id` 完全一致，第三方不能以 `official.` 开头。
 
 **为什么复合装甲能超过 150 mm，附加板不行？**
 150 mm 是 `plate`（附加装甲板）的车间尺寸上限；`composite` 的 `layers` 只要求每层 `thickness_mm >0`，模组条目校验没有总厚上限。
@@ -19,7 +19,7 @@
 `base` 只接受 `core:` 原版 id。模组材料只能作为复合装甲的 `layers[].material` 等引用，不能作为 `base`。
 
 **复合装甲引用别的模组材料，为什么报“缺少材料”或“未声明依赖”？**
-先确认目标材料 `id` 没拼错并且目标模组已启用；跨包引用必须在 `dependencies` 写入目标包及版本，例如 `"awa.armor": ">=0.2.1"`。`optional_dependencies` 只表示可选，不提供修改权限，也可能未安装。
+先确认目标材料 `id` 没拼错并且目标模组已启用；跨包引用必须在 `dependencies` 写入目标包及版本，例如 `"other.armor": ">=0.2.1"`。`optional_dependencies` 只表示可选，不提供修改权限，也可能未安装。
 
 **为什么引用别的模组报“未声明依赖”？**
 跨包引用或修改必须在 `dependencies` 写入目标包及版本；`optional_dependencies` 只表示可选，不提供修改权限。要改可选依赖的条目时，把它挪到 `dependencies`。

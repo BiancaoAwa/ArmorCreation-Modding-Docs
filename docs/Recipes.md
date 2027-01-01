@@ -1,6 +1,6 @@
 # 常见做法
 
-下面示例都以 `biancao.example` 为包 id；直接复制时记得替换成自己的 id。
+下面示例都以 `example.pack` 为包 id；直接复制时记得替换成自己的 id。
 
 ## 1. 新增材料 + 自用复合装甲 + 附加板
 
@@ -8,9 +8,9 @@
 
 ```json
 {
-  "id": "biancao.example",
+  "id": "example.pack",
   "name": "示例装甲包",
-  "authors": ["Biancao Awa"],
+  "authors": ["示例作者"],
   "version": "0.1.0",
   "api_version": 1,
   "schema_version": 1,
@@ -26,7 +26,7 @@
 ```json
 {
   "type": "armor",
-  "id": "biancao.example:duplex_steel",
+  "id": "example.pack:duplex_steel",
   "op": "add",
   "data": {
     "base": "core:rolled",
@@ -44,7 +44,7 @@
 ```json
 {
   "type": "composite",
-  "id": "biancao.example:duplex_array",
+  "id": "example.pack:duplex_array",
   "op": "add",
   "data": {
     "name": "双相钢复合层",
@@ -52,7 +52,7 @@
     "layers": [
       { "material": "core:hard", "thickness_mm": 30 },
       { "material": "core:ceramic", "thickness_mm": 60 },
-      { "material": "biancao.example:duplex_steel", "thickness_mm": 40 }
+      { "material": "example.pack:duplex_steel", "thickness_mm": 40 }
     ]
   }
 }
@@ -63,7 +63,7 @@
 ```json
 {
   "type": "plate",
-  "id": "biancao.example:duplex_plate",
+  "id": "example.pack:duplex_plate",
   "op": "add",
   "data": {
     "name": "双相钢附加板",
@@ -82,13 +82,13 @@
 
 ```json
 {
-  "id": "biancao.example",
+  "id": "example.pack",
   "name": "外部材料示例",
   "version": "0.1.0",
   "api_version": 1,
   "schema_version": 1,
   "dependencies": {
-    "awa.armor": ">=0.2.1"
+    "other.armor": ">=0.2.1"
   },
   "game_version": ">=0.71.0"
 }
@@ -99,15 +99,15 @@
 ```json
 {
   "type": "composite",
-  "id": "biancao.example:awa_array",
+  "id": "example.pack:external_array",
   "op": "add",
   "data": {
     "name": "外部材料复合层",
     "shell_mm": 0,
     "layers": [
-      { "material": "awa.armor:hha", "thickness_mm": 30 },
-      { "material": "awa.armor:alumina_99", "thickness_mm": 60 },
-      { "material": "awa.armor:rha", "thickness_mm": 40 }
+      { "material": "other.armor:hha", "thickness_mm": 30 },
+      { "material": "other.armor:alumina_99", "thickness_mm": 60 },
+      { "material": "other.armor:rha", "thickness_mm": 40 }
     ]
   }
 }
@@ -122,7 +122,7 @@
 ```json
 {
   "type": "composite",
-  "id": "biancao.example:thick_array",
+  "id": "example.pack:thick_array",
   "op": "add",
   "data": {
     "name": "厚复合结构",
@@ -144,7 +144,7 @@
 ```json
 {
   "type": "plate",
-  "id": "biancao.example:max_plate",
+  "id": "example.pack:max_plate",
   "op": "add",
   "data": {
     "name": "150 mm 附加板",
@@ -176,13 +176,13 @@
 
 ```json
 {
-  "id": "biancao.patch",
+  "id": "example.patch",
   "name": "装甲材料补丁",
   "version": "0.1.0",
   "api_version": 1,
   "schema_version": 1,
   "dependencies": {
-    "awa.armor": ">=0.2.1"
+    "other.armor": ">=0.2.1"
   },
   "game_version": ">=0.71.0"
 }
@@ -193,7 +193,7 @@
 ```json
 {
   "type": "armor",
-  "id": "awa.armor:rha",
+  "id": "other.armor:rha",
   "op": "patch",
   "data": {
     "durability": 1.02
@@ -219,7 +219,7 @@
 
 ```json
 {
-  "id": "biancao.example",
+  "id": "example.pack",
   "name": "资源替换示例",
   "version": "0.1.0",
   "api_version": 1,
@@ -255,7 +255,7 @@
 ```json
 {
   "type": "armor",
-  "id": "biancao.example:template_steel",
+  "id": "example.pack:template_steel",
   "op": "add",
   "template": "official.base_lib:armor",
   "data": {
@@ -293,7 +293,7 @@
 ```json
 {
   "type": "composite",
-  "id": "biancao.example:precision_array",
+  "id": "example.pack:precision_array",
   "op": "add",
   "data": {
     "name": "小数厚度复合层",
@@ -315,7 +315,7 @@
 
 ```json
 {
-  "id": "biancao.tunable",
+  "id": "example.tunable",
   "name": "可调材料示例",
   "version": "0.1.0",
   "api_version": 1,
@@ -340,7 +340,7 @@
 ```json
 {
   "type": "armor",
-  "id": "biancao.tunable:duplex_steel",
+  "id": "example.tunable:duplex_steel",
   "op": "add",
   "data": {
     "base": "core:rolled",
@@ -362,7 +362,7 @@
 ```json
 {
   "type": "armor",
-  "id": "biancao.example:old_steel",
+  "id": "example.pack:old_steel",
   "op": "remove"
 }
 ```
@@ -381,7 +381,7 @@ API 2 设备可以用 `parameters` 声明随设备保存的参数，结构同 `s
 ```json
 {
   "type": "device",
-  "id": "biancao.rangefinder:scope",
+  "id": "example.rangefinder:scope",
   "op": "add",
   "data": {
     "name": "激光测距仪",

@@ -13,7 +13,7 @@
 [
   {
     "type": "armor",
-    "id": "biancao.example:duplex_steel",
+    "id": "example.pack:duplex_steel",
     "op": "add",
     "data": {
       "base": "core:rolled",
@@ -23,13 +23,13 @@
   },
   {
     "type": "composite",
-    "id": "biancao.example:demo_array",
+    "id": "example.pack:demo_array",
     "op": "add",
     "data": {
       "name": "示例复合装甲",
       "shell_mm": 0,
       "layers": [
-        { "material": "biancao.example:duplex_steel", "thickness_mm": 40 },
+        { "material": "example.pack:duplex_steel", "thickness_mm": 40 },
         { "material": "core:ceramic", "thickness_mm": 60 },
         { "material": "core:rolled", "thickness_mm": 30 }
       ]
@@ -54,7 +54,7 @@
 
 | op | 语义 | 适用目标 | 示例 |
 | --- | --- | --- | --- |
-| `add` | 新增条目 | 只能新增到本包命名空间 | 新增 `biancao.example:duplex_steel` |
+| `add` | 新增条目 | 只能新增到本包命名空间 | 新增 `example.pack:duplex_steel` |
 | `patch` | 在已有对象上合并 `data`，只改列出的字段 | `core:`、自己或 `dependencies` 包 | 修改 `core:rolled` 的 `durability` |
 | `replace` | 丢弃原对象，用 `data` 新建对象替代 | 自己、`core:` 或 `dependencies` 包 | 完整重写一个原版发动机 |
 | `remove` | 标记 `{"removed": true}`，不校验字段 | 自己、`core:` 或 `dependencies` 包 | 移除某个条目 |
@@ -75,7 +75,7 @@
 ```json
 {
   "type": "armor",
-  "id": "biancao.example:hard_steel",
+  "id": "example.pack:hard_steel",
   "op": "add",
   "data": {
     "base": "core:hard",
@@ -86,7 +86,7 @@
 }
 ```
 
-- owner（冒号前的 `biancao.example`）必须是本包 `id`。
+- owner（冒号前的 `example.pack`）必须是本包 `id`。
 - id 不能重复；不能新增 `core:`、`official.` 或其他模组命名空间的条目。
 
 ### patch
@@ -128,7 +128,7 @@
 ```json
 {
   "type": "armor",
-  "id": "biancao.example:unused_material",
+  "id": "example.pack:unused_material",
   "op": "remove"
 }
 ```
@@ -193,7 +193,7 @@
 ```json
 {
   "type": "armor",
-  "id": "biancao.example:tuned_steel",
+  "id": "example.pack:tuned_steel",
   "op": "add",
   "data": {
     "base": "core:rolled",

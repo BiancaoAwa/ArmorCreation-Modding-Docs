@@ -1,11 +1,13 @@
 # 打包与发布
 
-## 目录约定
+本页区分两类内容：工具和游戏的校验规则（如 `.aemod` 结构、包体限制）需要满足；目录组织、版本号选择、发布说明、检查与更新步骤只是作者流程建议，可以按项目需要调整。
 
-只把运行需要的文件放进 `mod/`；README、CHANGELOG、`dist/` 和临时文件留在 `mod/` 外。
+## 目录组织建议
+
+建议只把运行需要的文件放进 `mod/`；README、CHANGELOG、`dist/` 和临时文件可以留在 `mod/` 外。
 
 ```text
-awa.example/
+other.example/
 ├─ mod\
 │  ├─ mod.json
 │  ├─ content\
@@ -13,14 +15,14 @@ awa.example/
 │  ├─ scripts\        # 仅 API 2 + Lua
 │  └─ 资源文件
 ├─ dist\
-│  └─ awa.example-0.1.0.aemod
-├─ awa.example-0.1.0-README.md
-└─ awa.example-0.1.0-CHANGELOG.md
+│  └─ other.example-0.1.0.aemod
+├─ other.example-0.1.0-README.md
+└─ other.example-0.1.0-CHANGELOG.md
 ```
 
-- `mod/` 是唯一打包源。
-- 修改 `mod/` 后重新 `check`、`pack`；不要手动改 `.aemod` 内部文件。
-- `dist/` 中保留当前版本产物；旧版本是否保留由发布策略决定。
+- `mod/` 作为打包源目录；`modkit.py pack` 默认读取它。
+- 修改 `mod/` 后建议重新 `check`、`pack`；不建议手动改 `.aemod` 内部文件。
+- `dist/` 中可以保留当前版本产物；旧版本是否保留由作者自行决定。
 
 ## ModKit
 
@@ -40,9 +42,9 @@ python modkit.py new     <author.pack> [--name 名称]
 
 注意：
 
-- ModKit 内置的静态规则版本以 `--help` 输出为准；发布前对照目标游戏版本的接口文档与游戏内实际校验。
-- 静态校验通过不代表 Lua 运行期一定无错；API 2 脚本必须在游戏里启用并重启测试。
-- 不要为通过旧版 ModKit 而删掉新版游戏允许的字段；先核对工具规则版本。
+- ModKit 内置的静态规则版本以 `--help` 输出为准；建议发布前对照目标游戏版本的接口文档与游戏内实际校验。
+- 静态校验通过不代表 Lua 运行期一定无错；建议在游戏里启用并重启测试 API 2 脚本。
+- 不建议为通过旧版 ModKit 而删掉新版游戏允许的字段；先核对工具规则版本。
 
 ## 单包 .aemod
 
@@ -59,11 +61,11 @@ Preview.png 等资源
 不能把 `mod/` 目录本身作为 zip 顶层再套一层；`mod.json` 必须在 zip 根目录。打包命令：
 
 ```text
-python modkit.py check awa.example\mod
-python modkit.py pack  awa.example\mod --out awa.example\dist
+python modkit.py check other.example\mod
+python modkit.py pack  other.example\mod --out other.example\dist
 ```
 
-产物：`awa.example\dist\awa.example-0.1.0.aemod`。
+产物：`other.example\dist\other.example-0.1.0.aemod`。
 
 包体限制同样适用于 `.aemod`：
 
@@ -78,7 +80,7 @@ python modkit.py pack  awa.example\mod --out awa.example\dist
 
 ```text
 bundle.json
-awa.example.aemod
+other.example.aemod
 ...
 ```
 
@@ -88,7 +90,7 @@ awa.example.aemod
 {
   "format": 1,
   "packages": [
-    { "id": "awa.example", "version": "0.1.0" }
+    { "id": "other.example", "version": "0.1.0" }
   ]
 }
 ```
@@ -101,7 +103,7 @@ awa.example.aemod
 - 导出时所有子包 `.aemod` 合计 ≤40 MiB。
 - 导出按当前保存的组合（自动补全依赖）生成；组合为空或依赖有错会拒绝。
 
-导出与导入流程：
+导出与导入步骤：
 
 1. 游戏 **MOD 管理器 → 组合 → 导出当前整合包**。
 2. 导入时选择 `.aemod`、`.aemodpack`、`.zip` 或 `.aemod.1`。
@@ -112,10 +114,10 @@ awa.example.aemod
 ## 版本规则
 
 - `version` 使用 `x.y.z`，每段 1~6 位数字；各模组独立管理，不设系列总版本号。
-- 功能新增升中位或高位、修复升末位由作者按自身节奏决定；同一版本号不要对应不同包内容。
+- 功能新增升中位或高位、修复升末位由作者按自身节奏决定；建议同一版本号对应同一包内容。
 - `game_version` 只写最低兼容下界，例如 `>=0.71.0`，不写上界。
 - 只改数据、不依赖 API 2 时保持 `api_version=1`、`schema_version=1`；引入脚本、设备、发射架或独立弹种时改为 API 2。
-- 修改了其他模组依赖的条目或接口时，同步提升被依赖包的版本要求。
+- 修改了其他模组依赖的条目或接口时，建议同步提升被依赖包的版本要求。
 
 ### 版本位选择参考
 
@@ -127,13 +129,13 @@ awa.example.aemod
 | 新增条目、资源、配置项，旧 id 与旧存档仍兼容 | 中位 `y` | `0.2.2 → 0.3.0` |
 | 删除或重命名 id、改变既有字段语义、必需依赖变化 | 高位 `x` 或至少升中位并写明迁移 | `0.3.0 → 1.0.0` |
 | 从纯数据升级为含脚本/API 2 专属条目 | 至少升中位并注明仅离线 | `0.3.0 → 0.4.0` |
-| 只解决依赖包版本下界 | 按实际内容变更升位，并同步 `dependencies` | `"awa.armor": ">=0.2.1"` |
+| 只解决依赖包版本下界 | 按实际内容变更升位，并同步 `dependencies` | `"other.armor": ">=0.2.1"` |
 
-新版本能否读取旧存档需要实机测试；发布前至少用旧存档验证新增条目不会替换旧 id。
+新版本能否读取旧存档需要实机测试；建议发布前至少用旧存档验证新增条目不会替换旧 id。
 
 ## 发布说明模板
 
-`<id>-<version>-README.md` 建议只保留玩家需要的信息：
+以下为可选的写法建议，不是游戏或打包器的强制要求。`<id>-<version>-README.md` 可以只保留玩家需要的信息：
 
 ```markdown
 # <模组名称>（<id>）
@@ -166,42 +168,46 @@ awa.example.aemod
 - **迁移** 删除或重命名 id 时的替代项
 ```
 
-README 面向玩家，不写内部过程、设计依据、资料来源或内部路径；CHANGELOG 只写玩家能感知的变化与迁移说明。
+README 建议面向玩家，不写内部过程、设计依据、资料来源或内部路径；CHANGELOG 可以只写玩家能感知的变化与迁移说明。
 
-## 发布后更新流程
+## 发布后更新建议流程
+
+以下步骤只是参考，可按自己的发布节奏取舍：
 
 1. 更新 `mod.json` 的 `version`，同步修改 `mod/` 外的 README 与 CHANGELOG。
 2. 重新运行 `check`、`pack`，确认 `dist/` 产物文件名与版本号一致。
 3. 在旧版本已安装的环境中导入新包，验证覆盖升级、旧存档与启停循环。
 4. 推送发布仓库的 `.aemod`、README、CHANGELOG 与 `mod/` 源码。
-5. 更新发布仓库根 README 的版本列表与下载文件名；旧链接仍有效时不要删除旧产物。
+5. 更新发布仓库根 README 的版本列表与下载文件名；可以保留仍可用的旧链接与旧产物。
 6. 在干净环境按 README 安装一次，确认不依赖本机残留配置或缓存。
 
-## 发布仓库结构
+## 发布仓库结构建议
 
-模组发布仓库建议按模组 id 分目录：
+模组发布仓库可以按模组 id 分目录，如下只是结构示例：
 
 ```text
 ArmorCreation-Mods/
 ├─ README.md
 └─ mods\
-   ├─ awa.armor\
-   │  ├─ awa.armor-0.2.1.aemod
-   │  ├─ awa.armor-0.2.1-README.md
-   │  ├─ awa.armor-0.2.1-CHANGELOG.md
+   ├─ other.armor\
+   │  ├─ other.armor-0.2.1.aemod
+   │  ├─ other.armor-0.2.1-README.md
+   │  ├─ other.armor-0.2.1-CHANGELOG.md
    │  ├─ LICENSE
    │  └─ mod\                 # 源码
-   └─ awa.example\
+   └─ other.example\
       └─ ...
 ```
 
-README / CHANGELOG 约定：
+README / CHANGELOG 写法建议：
 
-- README 面向玩家：写版本、作者、许可、适用游戏、安装包文件名、内容概览、参数读法；不写内部过程、设计依据、资料来源或内部路径。
-- CHANGELOG 按版本列出改动，条目使用 `- **类型** 内容` 格式。
-- 版本号、下载链接、依赖版本和模组列表同步更新；删除旧版产物时确认 README 不再指向旧文件。
+- README 面向玩家时可以写版本、作者、许可、适用游戏、安装包文件名、内容概览、参数读法；内部过程、设计依据、资料来源或内部路径可留在维护笔记中。
+- CHANGELOG 可以按版本列出改动，条目采用 `- **类型** 内容` 格式只是便于阅读的建议。
+- 版本号、下载链接、依赖版本和模组列表可以同步更新；删除旧版产物时确认 README 不再指向旧文件。
 
-## 发布前检查清单
+## 发布前自检建议
+
+以下为建议自检项，不是游戏强制流程；可按模组类型增删：
 
 1. `mod.json`：`id`、`version`、`api_version`、`schema_version`、`game_version` 正确，id 与目录名一致。
 2. 内容：所有新增条目 id 属于本包命名空间；跨包引用已写入 `dependencies`。

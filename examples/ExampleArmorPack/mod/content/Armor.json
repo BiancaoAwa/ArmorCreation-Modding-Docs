@@ -1,6 +1,6 @@
 {
   "type": "armor",
-  "id": "biancao.example_armor:duplex_steel",
+  "id": "example.armor:duplex_steel",
   "op": "add",
   "data": {
     "base": "core:rolled",

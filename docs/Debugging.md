@@ -26,10 +26,10 @@
 
 ```json
 {
-  "enabled": ["official.base_lib", "official.config_ui", "biancao.example"],
+  "enabled": ["official.base_lib", "official.config_ui", "example.pack"],
   "safe_scripts": false,
   "profiles": {
-    "默认": ["official.base_lib", "official.config_ui", "biancao.example"]
+    "默认": ["official.base_lib", "official.config_ui", "example.pack"]
   },
   "bindings": {},
   "device_layout": {}
@@ -52,7 +52,7 @@
 
 | 报错 | 常见原因 | 处理 |
 | --- | --- | --- |
-| `mod.json 缺少有效的作者.包名` | `id` 不符合 `作者.包名`，或用了 `official.` 前缀 | 改成 `biancao.example` 这类 id |
+| `mod.json 缺少有效的作者.包名` | `id` 不符合 `作者.包名`，或用了 `official.` 前缀 | 改成 `example.pack` 这类 id |
 | `mod.json 需要 API / Schema 1 或 2，版本必须一致` | `api_version` 与 `schema_version` 不同，或填了别的值 | 同时填 `1` 或同时填 `2` |
 | `条目格式错误` | JSON 不能解析、带 BOM、顶层不是对象/数组、缺 `type`/`id` | 用 UTF-8 无 BOM 保存，检查条目结构 |
 | `重复或越权新增` | `add` 使用了别人的命名空间，或 id 重复 | 改用本包 `<id>:条目名` |

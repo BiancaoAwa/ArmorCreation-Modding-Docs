@@ -12,7 +12,7 @@
 
 ```json
 {
-  "id": "biancao.missilepack",
+  "id": "example.missilepack",
   "name": "示例导弹包",
   "version": "0.1.0",
   "api_version": 2,
@@ -28,7 +28,7 @@
 [
   {
     "type": "missile",
-    "id": "biancao.missilepack:atgm",
+    "id": "example.missilepack:atgm",
     "op": "add",
     "data": {
       "name": "示例反坦克导弹",
@@ -57,7 +57,7 @@
 ```json
 {
   "type": "launcher",
-  "id": "biancao.missilepack:atgm_tube",
+  "id": "example.missilepack:atgm_tube",
   "op": "add",
   "data": {
     "name": "示例单管发射架",
@@ -68,7 +68,7 @@
     "cost": 500,
     "ports": [[0, 0, 0]],
     "style": "tube",
-    "allow": ["biancao.missilepack:atgm"],
+    "allow": ["example.missilepack:atgm"],
     "hosts": ["hull", "turret"]
   }
 }
@@ -90,7 +90,7 @@
 
 ```json
 {
-  "id": "biancao.rangefinder",
+  "id": "example.rangefinder",
   "name": "旋转测距仪",
   "version": "0.1.0",
   "api_version": 2,
@@ -107,7 +107,7 @@
 ```json
 {
   "type": "device",
-  "id": "biancao.rangefinder:scope",
+  "id": "example.rangefinder:scope",
   "op": "add",
   "data": {
     "name": "旋转测距仪",
@@ -190,7 +190,7 @@ end
 
 ```json
 {
-  "id": "biancao.sensorlink",
+  "id": "example.sensorlink",
   "name": "测距事件示例",
   "version": "0.1.0",
   "api_version": 2,
@@ -198,7 +198,7 @@ end
   "capabilities": ["lua", "input", "hud", "events"],
   "script": "scripts/Main.lua",
   "uses_events": {
-    "biancao.sensorlink:ping": "^1.0.0"
+    "example.sensorlink:ping": "^1.0.0"
   },
   "redistribute": false,
   "game_version": ">=0.71.0"
@@ -210,7 +210,7 @@ end
 ```json
 {
   "type": "event",
-  "id": "biancao.sensorlink:ping",
+  "id": "example.sensorlink:ping",
   "op": "add",
   "data": {
     "version": "1.0.0",
@@ -233,7 +233,7 @@ end
 ```json
 {
   "type": "device",
-  "id": "biancao.sensorlink:node",
+  "id": "example.sensorlink:node",
   "op": "add",
   "data": {
     "name": "事件节点",
@@ -266,7 +266,7 @@ function device(ctx)
   if ctx.event == "input" then
     return {
       state = state,
-      emit = "biancao.sensorlink:ping",
+      emit = "example.sensorlink:ping",
       payload = { value = 1 },
       text = "已广播"
     }
@@ -274,7 +274,7 @@ function device(ctx)
 
   if ctx.event == "tick" then
     for _, ev in ipairs(ctx.events or {}) do
-      if ev.id == "biancao.sensorlink:ping" then
+      if ev.id == "example.sensorlink:ping" then
         state.rx = (state.rx or 0) + 1
       end
     end

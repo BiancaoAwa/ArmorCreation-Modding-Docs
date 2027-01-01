@@ -6,7 +6,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 
 ```json
 {
-  "id": "biancao.rangefinder",
+  "id": "example.rangefinder",
   "name": "测距仪",
   "version": "0.1.0",
   "api_version": 2,
@@ -134,7 +134,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 
 - 声明 `component` 或 `service` 的包必须有 `script`，且 `requires` 中每个权限都必须在当前包 `capabilities` 中。
 - `fields` 的键规则同 `parameters`；每个字段定义采用 `settings` 同款结构，`default` 必须通过校验。
-- 这些条目只能来自模组自己的命名空间，例如 `biancao.rangefinder:scope`。
+- 这些条目只能来自模组自己的命名空间，例如 `example.rangefinder:scope`。
 
 ## 设备内置组件
 
@@ -335,7 +335,7 @@ end
 
 ```json
 {
-  "id": "biancao.rangefinder",
+  "id": "example.rangefinder",
   "name": "测距仪",
   "version": "0.1.0",
   "api_version": 2,
@@ -352,7 +352,7 @@ end
 ```json
 {
   "type": "device",
-  "id": "biancao.rangefinder:scope",
+  "id": "example.rangefinder:scope",
   "op": "add",
   "data": {
     "name": "激光测距仪",

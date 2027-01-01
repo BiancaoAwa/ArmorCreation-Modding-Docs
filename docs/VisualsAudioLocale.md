@@ -55,7 +55,7 @@
 ```json
 {
   "type": "theme",
-  "id": "biancao.example:stone_theme",
+  "id": "example.pack:stone_theme",
   "op": "add",
   "data": {
     "name": "示例灰褐主题",
@@ -92,7 +92,7 @@
 ```json
 {
   "type": "theme",
-  "id": "biancao.example:stone_theme",
+  "id": "example.pack:stone_theme",
   "op": "add",
   "data": {
     "name": "示例灰褐主题",
@@ -106,7 +106,7 @@
 ```json
 {
   "type": "audio",
-  "id": "biancao.example:custom_click",
+  "id": "example.pack:custom_click",
   "op": "add",
   "data": {
     "name": "示例音效",
@@ -118,7 +118,7 @@
 ```json
 {
   "type": "music",
-  "id": "biancao.example:menu_theme",
+  "id": "example.pack:menu_theme",
   "op": "add",
   "data": {
     "name": "示例菜单音乐",
@@ -154,7 +154,7 @@
 ```json
 {
   "type": "crew_look",
-  "id": "biancao.example:crew_look",
+  "id": "example.pack:crew_look",
   "op": "add",
   "data": {
     "binding_version": 2,

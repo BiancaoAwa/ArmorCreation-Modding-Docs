@@ -1,15 +1,15 @@
 {
   "type": "composite",
-  "id": "biancao.armorpack:heavy_array",
+  "id": "example.armorpack:heavy_array",
   "op": "add",
   "data": {
     "name": "示例重型复合装甲",
     "shell_mm": 0,
     "layers": [
-      { "material": "biancao.armorpack:duplex_steel", "thickness_mm": 35 },
+      { "material": "example.armorpack:duplex_steel", "thickness_mm": 35 },
       { "material": "core:ceramic", "thickness_mm": 65 },
       { "material": "core:air", "thickness_mm": 25 },
-      { "material": "biancao.armorpack:duplex_steel", "thickness_mm": 45 }
+      { "material": "example.armorpack:duplex_steel", "thickness_mm": 45 }
     ]
   }
 }

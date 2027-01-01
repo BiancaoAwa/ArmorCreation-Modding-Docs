@@ -8,6 +8,8 @@
 
 覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试；字段与校验以当前游戏版本为准。
 
+文档不绑定任何特定模组：示例统一使用 `example.*`、`other.*` 等通用占位包 id，`awa.armor` 只作为真实第三方模组的示例出现。目录组织、版本管理、发布与检查步骤均为作者流程建议，游戏实际校验规则以各规范页为准。
+
 ## 文档导航
 
 | 文档 | 内容 |
@@ -25,7 +27,7 @@
 | [地图与布局](docs/MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则、本地自检与排错 |
 | [视觉、音频与本地内容](docs/VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`livery` 与 LOCAL 配置 |
 | [加载、安装与生命周期](docs/LoadOrderAndLifecycle.md) | 启动加载、安装升级、事务恢复、组合、存档保护与联机切换 |
-| [打包与发布](docs/ToolsAndRelease.md) | ModKit、`.aemod`、`.aemodpack`、版本规则、发布仓库结构与检查清单 |
+| [打包与发布](docs/ToolsAndRelease.md) | ModKit、`.aemod`、`.aemodpack`、版本规则、发布流程建议与自检建议 |
 | [调试与常见错误](docs/Debugging.md) | 诊断入口、`profiles.json`、报错对照、文件限制、按症状排查 |
 | [兼容性与版本边界](docs/Compatibility.md) | `0.80.0` 支持范围、联机矩阵、存档依赖、旧版本适配 |
 | [常见问题](docs/Faq.md) | 加载失败、复合装甲厚度、覆盖原版、配置项、脚本与联机等 |
@@ -54,9 +56,9 @@ python modkit.py check examples\ExampleConfigArmorPack\mod
 
 ## 快速规则
 
-- 第三方模组 `id` 采用 `作者.包名`，例如 `biancao.example`；安装目录名必须与 `id` 相同。
+- 第三方模组 `id` 采用 `作者.包名`，例如 `example.pack` 或 `other.armor`；安装目录名必须与 `id` 相同。
 - 数据包声明 `"api_version": 1, "schema_version": 1`；需要脚本或 API 2 条目时两者都填 `2`。
-- 新增条目只能使用本包的命名空间：`biancao.example:条目名`。
+- 新增条目只能使用本包的命名空间：`example.pack:条目名`。
 - 跨包修改或引用只允许 `core:`、自己或 `dependencies` 中声明的包；`optional_dependencies` 不算修改授权。
 - `game_version` 只写下界，例如 `>=0.71.0`，不写上界。
 - 复合装甲 `composite` 无模组总厚上限；附加板 `plate` 单板厚度上限 `150 mm`。
