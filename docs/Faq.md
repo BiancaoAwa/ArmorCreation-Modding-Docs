@@ -161,13 +161,13 @@ ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；�
 ## AI Agent 与本地拆包
 
 **怎么让 AI Agent 直接读取这套文档？**
-站点构建会生成 `/llms.txt`（分组摘要与链接）、`/llms-full.txt`（全部文档 Markdown 原文）和 `/search-index.json`（按页搜索索引）；文档仓库根目录还有 `AGENTS.md`。完整说明与任务模板见 [AI Agent 支持与拆包](AgentSupport.md)。
+站点构建会生成 `/llms.txt`（分组摘要与链接）、`/llms-full.txt`（全部文档 Markdown 原文）和 `/search-index.json`（按页搜索索引）；文档仓库根目录还有 `AGENTS.md`。结构与读取策略见[机器可读入口](AgentExports.md)，总览见[AI Agent 支持](AgentSupport.md)。
 
 **怎样在本地拆包查字段或原版脚本行为？**
-在本地运行 `python Tools\UnpackGame.py "<游戏安装目录>\ArmorCreation.exe" Research\Extracted` 提取数据与脚本令牌缓冲，再运行 `python Tools\DecodeGameScripts.py Research\Extracted Research\Decoded` 生成伪源码；`--all` 可导出贴图、模型、音频等资源。脚本解压需要 `zstandard`（`requirements-tools.txt`），工具只读原文件、不会修改 exe；细节见 [AI Agent 支持与拆包](AgentSupport.md)。
+在本地运行 `python Tools\UnpackGame.py "<游戏安装目录>\ArmorCreation.exe" Research\Extracted` 提取数据与脚本令牌缓冲，再运行 `python Tools\DecodeGameScripts.py Research\Extracted Research\Decoded` 生成伪源码；`--all` 可导出贴图、模型、音频等资源。脚本解压需要 `zstandard`（`requirements-tools.txt`），工具只读原文件、不会修改 exe；细节与 AI 查证流程见 [AI Agent 拆包与查证](AgentUnpack.md)。
 
 **拆包得到的 `.gd.txt` 能直接当模组脚本用吗？**
-不能。`.gd.txt` 是 token 级伪源码，只用于检索字段名、常量与接口逻辑，不保证可编译或语义完整；模组脚本只支持 API 2 的 Lua，原版脚本与资源也不得打包进模组或重新发布。
+不能。`.gd.txt` 是 token 级伪源码，只用于检索字段名、常量与接口逻辑，不保证可编译或语义完整；模组脚本只支持 API 2 的 Lua，原版脚本与资源也不得打包进模组或重新发布。详见 [AI Agent 拆包与查证](AgentUnpack.md)。
 
 **AI Agent 生成的模组文件能直接发布吗？**
-不能跳过验证。先确认字段和规则对应 `0.80.0`，运行 `python modkit.py check <mod目录>`，再重启游戏查看 **MOD 管理器 → 开发者** 的 `errors`，脚本与设备还要进游戏实测；发布前按[打包与发布](ToolsAndRelease.md)自检，并确认没有把 `Research/` 等研究产物混进 `mod/`。
+不能跳过验证。先确认字段和规则对应 `0.80.0`，运行 `python modkit.py check <mod目录>`，再重启游戏查看 **MOD 管理器 → 开发者** 的 `errors`，脚本与设备还要进游戏实测；发布前按[打包与发布](ToolsAndRelease.md)自检，并确认没有把 `Research/` 等研究产物混进 `mod/`。流程与任务模板见 [AI Agent 工作流](AgentWorkflow.md)。

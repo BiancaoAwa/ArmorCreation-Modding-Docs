@@ -46,9 +46,11 @@
 
 ### 路径 F：AI Agent 协作与本地研究
 
-1. [AI Agent 支持与拆包](AgentSupport.md)：机器可读入口、Agent 工作流、只读拆包与脚本伪源码解码。
-2. [条目类型与字段速查](ReferenceFields.md)与[原版 core id 速查](CoreIds.md)：用提取出的游戏数据交叉核对字段与 id。
-3. [资源与模型规范](AssetsAndResources.md)与[打包与发布](ToolsAndRelease.md)：保持研究产物、模组资源与发布包隔离。
+1. [AI Agent 支持](AgentSupport.md)：四页分工总览，以及“AI 与拆包如何挂钩”的简明因果。
+2. [AI Agent 工作流](AgentWorkflow.md)：模组开发闭环、硬约束、任务模板与常见失败模式。
+3. [机器可读入口](AgentExports.md)：`/llms.txt`、`/llms-full.txt`、`/search-index.json` 与 `AGENTS.md` 的读取方式。
+4. [AI Agent 拆包与查证](AgentUnpack.md)：只读拆包、证据源对照、伪源码读法与研究边界。
+5. [条目类型与字段速查](ReferenceFields.md)与[原版 core id 速查](CoreIds.md)：用提取出的游戏数据交叉核对字段与 id。
 
 ## 分组目录
 
@@ -90,7 +92,10 @@
 | 文档 | 内容 |
 | --- | --- |
 | [打包与发布](ToolsAndRelease.md) | ModKit、`.aemod`、`.aemodpack`、包体规则、发布流程与自检 |
-| [AI Agent 支持与拆包](AgentSupport.md) | 机器可读入口、Agent 工作流、只读拆包与脚本伪源码解码 |
+| [AI Agent 支持](AgentSupport.md) | AI Agent 协作总览、页面分工、与拆包的关系 |
+| [AI Agent 工作流](AgentWorkflow.md) | 模组开发闭环、硬约束、任务模板与常见失败模式 |
+| [机器可读入口](AgentExports.md) | `llms.txt`、`llms-full.txt`、`search-index.json` 与 `AGENTS.md` |
+| [AI Agent 拆包与查证](AgentUnpack.md) | 为什么 AI 需要拆包、证据源对照、只读拆包与伪源码解码 |
 | [加载、安装与生命周期](LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、升级恢复、组合、存档保护与联机切换 |
 
 ### 参考与排错
@@ -116,7 +121,9 @@
 | 添加自定义语音、涂装、乘员外观 | [视觉、音频与本地内容](VisualsAudioLocale.md) | [AssetsAndResources](AssetsAndResources.md) |
 | 编写设备、组件、事件或 Lua | [API 2 与 Lua](Api2.md) | [API 2 实战配方](Api2Recipes.md)、[Compatibility](Compatibility.md) |
 | 打包、升级与发布 | [打包与发布](ToolsAndRelease.md) | [加载、安装与生命周期](LoadOrderAndLifecycle.md) |
-| 用 AI Agent 辅助开发或本地拆包查接口 | [AI Agent 支持与拆包](AgentSupport.md) | [ReferenceFields](ReferenceFields.md)、[CoreIds](CoreIds.md)、[AssetsAndResources](AssetsAndResources.md) |
+| 用 AI Agent 辅助写模组与验证 | [AI Agent 支持](AgentSupport.md) | [AI Agent 工作流](AgentWorkflow.md)、[ReferenceFields](ReferenceFields.md) |
+| 给 AI Agent 接文档上下文 | [机器可读入口](AgentExports.md) | [AI Agent 支持](AgentSupport.md) |
+| 本地拆包查字段、默认值、报错或资源路径 | [AI Agent 拆包与查证](AgentUnpack.md) | [ReferenceFields](ReferenceFields.md)、[CoreIds](CoreIds.md)、[AssetsAndResources](AssetsAndResources.md) |
 | 排查报错或联机问题 | [调试与常见错误](Debugging.md) | [常见问题](Faq.md)、[兼容性与版本边界](Compatibility.md) |
 | 查某个字段或原版 id | [条目类型与字段速查](ReferenceFields.md) | [原版 core id 速查](CoreIds.md)、[术语表](Glossary.md) |
 
@@ -127,4 +134,4 @@
 - **规则与建议**：游戏校验规则以各规范页与源码口径为准；目录组织、版本号选择、发布流程与更新步骤属于作者建议，可以按项目需要调整。
 - **文件命名**：文档页、示例内容文件与仓库内文本文件统一使用 PascalCase；游戏固定文件名（`mod.json`、`profiles.json` 等）与固定目录（`content/`、`patches/`、`scripts/`）保持原样。
 - **路径与标识**：模组 `id` 使用 `作者.包名`；新增条目 id 使用 `包id:条目名`；原版条目使用 `core:` 前缀。
-- **AI Agent 入口**：机器可读输出为 `/llms.txt`、`/llms-full.txt`、`/search-index.json`；文档仓库的维护约定见仓库根目录 `AGENTS.md`，本地拆包流程见[AI Agent 支持与拆包](AgentSupport.md)。
+- **AI Agent 入口**：总览见[AI Agent 支持](AgentSupport.md)；机器可读输出为 `/llms.txt`、`/llms-full.txt`、`/search-index.json`；文档仓库维护约定见仓库根目录 `AGENTS.md`。

@@ -6,7 +6,7 @@
 
 文档站采用维基百科 Vector 风格与响应式布局，主题色为 `#858177`；正文中的字段、示例与排错口径对应游戏 `0.80.0`。
 
-覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试；字段与校验以当前游戏版本为准。文档站同时面向 AI Agent 提供 `/llms.txt`、`/llms-full.txt`、`/search-index.json` 机器可读入口，详见[AI Agent 支持与拆包](docs/AgentSupport.md)。
+覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试；字段与校验以当前游戏版本为准。文档站同时面向 AI Agent 提供 `/llms.txt`、`/llms-full.txt`、`/search-index.json` 机器可读入口，拆分为[AI Agent 支持](docs/AgentSupport.md)、[工作流](docs/AgentWorkflow.md)、[机器可读入口](docs/AgentExports.md)与[拆包与查证](docs/AgentUnpack.md)四页。
 
 文档不绑定任何特定模组：示例统一使用 `example.*`、`other.*` 等通用占位包 id，`awa.armor` 只作为真实第三方模组的示例出现。目录组织、版本管理、发布与检查步骤均为作者流程建议，游戏实际校验规则以各规范页为准。
 
@@ -30,7 +30,10 @@
 | API 2 与脚本 | [API 2 与 Lua](docs/Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时与脚本模板 |
 | API 2 与脚本 | [API 2 实战配方](docs/Api2Recipes.md) | 独立导弹与发射架、旋转测距仪、事件广播三套完整示例 |
 | 工具与生命周期 | [打包与发布](docs/ToolsAndRelease.md) | ModKit、`.aemod`、`.aemodpack`、版本规则、发布流程建议与自检建议 |
-| 工具与生命周期 | [AI Agent 支持与拆包](docs/AgentSupport.md) | 机器可读入口、Agent 工作流、只读拆包工具与脚本伪源码解码 |
+| 工具与生命周期 | [AI Agent 支持](docs/AgentSupport.md) | AI Agent 支持总览、三个主题页分工与“AI 与拆包如何挂钩” |
+| 工具与生命周期 | [AI Agent 工作流](docs/AgentWorkflow.md) | 模组开发闭环、硬约束、任务模板与常见失败模式 |
+| 工具与生命周期 | [机器可读入口](docs/AgentExports.md) | `llms.txt`、`llms-full.txt`、`search-index.json` 的结构与读取策略 |
+| 工具与生命周期 | [AI Agent 拆包与查证](docs/AgentUnpack.md) | AI 为什么需要拆包、证据源对照、只读拆包与脚本伪源码解码 |
 | 工具与生命周期 | [加载、安装与生命周期](docs/LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、安装升级、事务恢复、组合、存档保护与联机切换 |
 | 参考与排错 | [原版 core id 速查](docs/CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id |
 | 参考与排错 | [调试与常见错误](docs/Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |

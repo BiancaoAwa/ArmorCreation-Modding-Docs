@@ -62,7 +62,10 @@ NAV_GROUPS = [
         "工具与生命周期",
         [
             ("ToolsAndRelease", "打包与发布", "ModKit、.aemod、.aemodpack、包体规则、发布流程与自检。"),
-            ("AgentSupport", "AI Agent 支持与拆包", "机器可读入口、AI 工作流、只读拆包与脚本伪源码解码。"),
+            ("AgentSupport", "AI Agent 支持", "AI Agent 协作入口：页面分工、与拆包的关系和推荐阅读顺序。"),
+            ("AgentWorkflow", "AI Agent 工作流", "从读文档到生成模组、ModKit 校验与进游戏验证的闭环、硬约束和任务模板。"),
+            ("AgentExports", "机器可读入口", "llms.txt、llms-full.txt、search-index.json 与 AGENTS.md 的结构和读取方式。"),
+            ("AgentUnpack", "AI Agent 拆包与查证", "为什么 AI 需要本地拆包、证据源对照、只读拆包工具、伪源码读法与边界。"),
             ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、profiles.json、升级恢复、组合、存档保护与联机切换。"),
         ],
     ),

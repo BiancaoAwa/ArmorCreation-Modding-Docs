@@ -2,6 +2,7 @@
 
 ## 2027-01-01
 
+- 拆分 AI Agent 支持内容为四个页面：总览入口[AI Agent 支持](docs/AgentSupport.md)、[AI Agent 工作流](docs/AgentWorkflow.md)、[机器可读入口](docs/AgentExports.md)与[AI Agent 拆包与查证](docs/AgentUnpack.md)；在总览与拆包页明确说明“模型会猜字段、拆包提供本地事实源、Agent 检索后再生成并经 ModKit/游戏验证”的因果关系，并补充证据源对照表、伪源码读法与失败模式。
 - 新增[AI Agent 支持与拆包](docs/AgentSupport.md)页面：说明机器可读入口、AI Agent 模组工作流与任务模板、本地只读拆包原理与边界，并加入 `AGENTS.md` 仓库维护说明、`llms.txt` 与 `llms-full.txt` 构建输出。
 - 新增 `Tools/UnpackGame.py`（只读解析 `ArmorCreation.exe` 内嵌 PCK，导出数据与脚本令牌缓冲）与 `Tools/DecodeGameScripts.py`（令牌缓冲解码为伪源码）；同步更新导航、首页入口、文档目录、README 与 FAQ。
 - 重新整理站点导航为 6 个逻辑分组（入门与导览、清单与内容规范、内容专题、API 2 与脚本、工具与生命周期、参考与排错），首页索引按分组均衡分栏；新增[文档目录](docs/Directory.md)提供学习路径与按任务索引，将[常见问题](docs/Faq.md)按主题分节，并统一各页导语与文档入口说明。

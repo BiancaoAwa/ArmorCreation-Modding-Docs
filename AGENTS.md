@@ -51,4 +51,4 @@ AGENTS.md             本文件
 - `Tools/UnpackGame.py` 与 `Tools/DecodeGameScripts.py` 只用于本地版本兼容性研究，默认输出放在仓库外的临时目录，不要提交进本仓库。
 - 不得修改用户原始游戏安装目录或 `ArmorCreation.exe`；提取的原版脚本、数据、模型、贴图、音频不得打包进发布的模组或文档仓库。
 - 解码出的 `.gd.txt` 是 token 级伪源码，只用于检索字段名、常量和接口逻辑，不保证可编译；不要把它当作官方源码或活动模组内容发布。
-- 面向 AI Agent 的公开说明见 `docs/AgentSupport.md`；机器可读入口由构建产物提供：`/llms.txt`、`/llms-full.txt`、`/search-index.json`。
+- 面向 AI Agent 的公开说明见 `docs/AgentSupport.md`（总览）以及 `docs/AgentWorkflow.md`、`docs/AgentExports.md`、`docs/AgentUnpack.md`；机器可读入口由构建产物提供：`/llms.txt`、`/llms-full.txt`、`/search-index.json`。
