@@ -59,7 +59,7 @@
   });
 
   // TOC highlight
-  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.wiki-toc a[href^="#"]'));
   if (tocLinks.length) {
     var headingTargets = tocLinks.map(function (a) {
       var id = decodeURIComponent(a.getAttribute('href').slice(1));

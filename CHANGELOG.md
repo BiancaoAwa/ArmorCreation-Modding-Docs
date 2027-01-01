@@ -9,3 +9,4 @@
 - 新增[完整实战](docs/Walkthrough.md)、[加载、安装与生命周期](docs/LoadOrderAndLifecycle.md)、[地图与布局](docs/MapAuthoring.md)、[视觉、音频与本地内容](docs/VisualsAudioLocale.md)、[术语表](docs/Glossary.md)。
 - 文档页与示例内容文件统一为 PascalCase，并按 `0.80.0` 接口规范校对全部示例、字段说明与报错口径。
 - 新增 GitHub Pages 文档站点与自动构建发布流程。
+- 文档站界面改为维基风格：页面标签、可折叠目录框、分类栏、文档索引面板与响应式侧栏。

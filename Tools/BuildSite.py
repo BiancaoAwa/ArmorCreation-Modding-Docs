@@ -68,6 +68,8 @@ for group, pages in NAV_GROUPS:
         PAGES.append(name)
         PAGE_META[name] = {"group": group, "title": title, "desc": desc}
 
+GROUP_IDS = {group: f"group-{index}" for index, (group, _) in enumerate(NAV_GROUPS)}
+
 EXTRA_FILES = ["LICENSE"]
 
 
@@ -128,24 +130,27 @@ def convert_markdown(text: str, source_rel: str, out_rel: str, validate: bool = 
 
 
 def toc_html(tokens: list[dict]) -> str:
+    if len(tokens) == 1 and tokens[0].get("level") == 1:
+        tokens = tokens[0].get("children", [])
+
     def render(items: list[dict]) -> str:
         if not items:
             return ""
         parts = ["<ul>"]
         for item in items:
-            children = render(item.get("children", [])) if item.get("level", 2) < 4 else ""
+            children = render(item.get("children", [])) if item.get("level", 2) == 2 else ""
             parts.append(
                 f'<li><a href="#{html.escape(item["id"])}">{html.escape(item["name"])}</a>{children}</li>'
             )
         parts.append("</ul>")
         return "".join(parts)
 
-    items = [t for t in tokens if t.get("level", 2) in (2, 3)]
+    items = [t for t in tokens if t.get("level") in (2, 3)]
     return render(items) if items else ""
 
 
 def nav_html(active: str, root: str) -> str:
-    parts = ['<nav class="site-nav" aria-label="文档导航">']
+    parts = ['<nav class="site-nav" aria-label="文档导航"><div class="nav-heading">文档导航</div>']
     for group, pages in NAV_GROUPS:
         parts.append('<div class="nav-group">')
         parts.append(f'<div class="nav-group-title">{html.escape(group)}</div>')
@@ -189,16 +194,49 @@ def shell(
     document_title = f"{title} · {SITE_TITLE}" if title != SITE_TITLE else SITE_TITLE
     nav = nav_html(active or "", root)
 
-    article_head = ""
+    is_home = active is None
+    wiki_tabs = ""
+    article_html = body
     if page_title:
-        group_label = f'<span class="crumb-group">{html.escape(page_group or "")}</span>' if page_group else ""
-        article_head = (
-            '<div class="page-head">'
-            f'<a class="breadcrumb" href="{root}index.html">文档</a>'
-            f'<span class="crumb-sep">/</span>{group_label}'
-            f'<span class="crumb-current">{html.escape(page_title)}</span>'
-            "</div>"
+        body = re.sub(r"<h1[^>]*>.*?</h1>\s*", "", body, count=1, flags=re.S)
+        stem = Path(out_rel).stem
+        source_path = f"docs/{stem}.md"
+        wiki_tabs = (
+            '<nav class="wiki-tabs" aria-label="页面操作">'
+            '<div class="wiki-tab-group">'
+            '<span class="wiki-tab is-active" aria-current="page">页面</span>'
+            f'<a class="wiki-tab" href="{REPO_URL}/blob/main/{source_path}" target="_blank" rel="noopener">源文件</a>'
+            f'<a class="wiki-tab" href="{REPO_URL}/commits/main/{source_path}" target="_blank" rel="noopener">历史</a>'
+            '</div>'
+            '<div class="wiki-tab-tools">'
+            f'<a class="wiki-tab-tool" href="{REPO_URL}/edit/main/{source_path}" target="_blank" rel="noopener">在 GitHub 编辑</a>'
+            '</div></nav>'
         )
+        toc_box = (
+            f'<details class="wiki-toc" open><summary>目录</summary><div class="toc-body">{toc}</div></details>'
+            if toc else ""
+        )
+        group_link = GROUP_IDS.get(page_group or "", "docs-index")
+        categories = (
+            '<div class="wiki-categories"><span>分类：</span>'
+            f'<a href="{root}index.html#{group_link}">{html.escape(page_group or "")}</a></div>'
+            if page_group else ""
+        )
+        article_html = (
+            '<article class="prose">'
+            f'<header class="wiki-title"><h1>{html.escape(page_title)}</h1>'
+            '<div class="wiki-site-sub">来自装甲工程师模组开发文档 · 游戏 0.80.0</div></header>'
+            f'{toc_box}{body}{categories}</article>'
+        )
+    elif is_home:
+        wiki_tabs = (
+            '<nav class="wiki-tabs" aria-label="页面操作"><div class="wiki-tab-group">'
+            '<span class="wiki-tab is-active" aria-current="page">首页</span>'
+            f'<a class="wiki-tab" href="{root}docs/GettingStarted.html">快速开始</a>'
+            f'<a class="wiki-tab" href="{RELEASE_URL}" target="_blank" rel="noopener">模组发布页</a>'
+            '</div></nav>'
+        )
+        article_html = f'<div class="wiki-home">{body}</div>'
 
     pager = ""
     if prev_next:
@@ -220,15 +258,6 @@ def shell(
             pager_parts.append('<span class="pager-item empty"></span>')
         pager_parts.append("</nav>")
         pager = "".join(pager_parts)
-
-    toc_block = ""
-    if toc:
-        toc_block = (
-            '<aside class="toc" aria-label="本页目录">'
-            '<div class="toc-title">本页目录</div>'
-            f'<div class="toc-body">{toc}</div>'
-            "</aside>"
-        )
 
     icons = {
         "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -278,16 +307,15 @@ def shell(
     </aside>
     <button class="sidebar-backdrop" type="button" aria-label="关闭文档导航"></button>
     <main class="main" id="content">
-      {article_head}
-      <div class="content-grid{' no-toc' if not toc else ''}">
-        <article class="prose">{body}</article>
-        {toc_block}
+      <div class="wiki-page">
+        {wiki_tabs}
+        {article_html}
+        {pager}
+        <footer class="footer">
+          <span>《装甲工程师》（ArmorCreation）模组开发文档 · 游戏 0.80.0</span>
+          <span><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="{RELEASE_URL}" target="_blank" rel="noopener">模组发布页</a> · CC BY-SA 4.0</span>
+        </footer>
       </div>
-      {pager}
-      <footer class="footer">
-        <span>《装甲工程师》（ArmorCreation）模组开发文档 · 游戏 0.80.0</span>
-        <span><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="{RELEASE_URL}" target="_blank" rel="noopener">模组发布页</a> · CC BY-SA 4.0</span>
-      </footer>
     </main>
   </div>
   <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
@@ -358,37 +386,53 @@ def build() -> None:
     rest_md = "## 示例包" + rest
     rest_html, _ = convert_markdown(rest_md, "README.md", "index.html")
 
-    groups_html = []
-    for group, pages in NAV_GROUPS:
+    index_columns = [[], []]
+    for index, (group, pages) in enumerate(NAV_GROUPS):
         items = "".join(
             f'<li><a href="docs/{name}.html"><span>{html.escape(title)}</span><small>{html.escape(desc)}</small></a></li>'
             for name, title, desc in pages
         )
-        groups_html.append(
-            f'<section class="index-group"><h3>{html.escape(group)}</h3><ul>{items}</ul></section>'
+        section = (
+            f'<section class="index-group" id="group-{index}">'
+            f'<h3><span>{html.escape(group)}</span><small>{len(pages)} 篇</small></h3>'
+            f'<ul>{items}</ul></section>'
         )
+        column = 0 if index in (0, 3) else 1
+        index_columns[column].append(section)
+
+    columns_html = "".join(
+        f'<div class="index-column">{"".join(column)}</div>' for column in index_columns
+    )
 
     home_body = f"""
-<section class="hero">
-  <div class="hero-kicker"><span>ARMORCREATION</span><span>MODDING DOCS</span></div>
-  <h1>装甲工程师模组开发文档</h1>
-  <p class="hero-lead">面向《装甲工程师》（ArmorCreation，简称 AC）模组作者的中文文档，对应游戏 <code>0.80.0</code>。覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试。</p>
-  <div class="hero-actions">
-    <a class="btn primary" href="docs/GettingStarted.html">快速开始</a>
-    <a class="btn" href="docs/Walkthrough.html">完整实战</a>
-    <a class="btn" href="docs/ReferenceFields.html">字段速查</a>
-    <a class="btn" href="docs/Api2.html">API 2 与 Lua</a>
-  </div>
-  <div class="hero-meta">
-    <span><b>0.80.0</b> 当前游戏版本</span>
-    <span><b>API 1 / 2</b> 数据与脚本接口</span>
-    <span><b>17</b> 篇核心文档</span>
-    <span><b>2</b> 套示例包</span>
-  </div>
-</section>
-<section class="home-index">
-  <div class="section-title"><span>INDEX</span><h2>文档索引</h2></div>
-  <div class="index-grid">{''.join(groups_html)}</div>
+<div class="wiki-main-grid">
+  <section class="wiki-welcome">
+    <div class="wiki-welcome-head"><span>ARMORCREATION</span><span>MODDING DOCS</span></div>
+    <h1>装甲工程师模组开发文档</h1>
+    <p class="wiki-lead">面向《装甲工程师》（ArmorCreation，简称 AC）模组作者的中文文档，对应游戏 <code>0.80.0</code>。覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试。</p>
+    <div class="wiki-actions">
+      <a class="btn primary" href="docs/GettingStarted.html">快速开始</a>
+      <a class="btn" href="docs/Walkthrough.html">完整实战</a>
+      <a class="btn" href="docs/ReferenceFields.html">字段速查</a>
+      <a class="btn" href="docs/Api2.html">API 2 与 Lua</a>
+    </div>
+  </section>
+  <aside class="wiki-infobox" aria-label="文档概览">
+    <div class="wiki-infobox-title">文档概览</div>
+    <table class="wiki-infobox-table">
+      <tbody>
+        <tr><th>游戏版本</th><td><code>0.80.0</code></td></tr>
+        <tr><th>接口</th><td>API 1 · API 2 / Lua</td></tr>
+        <tr><th>文档</th><td>{len(PAGES)} 篇，{len(NAV_GROUPS)} 个分组</td></tr>
+        <tr><th>示例包</th><td>2 套</td></tr>
+        <tr><th>许可</th><td>CC BY-SA 4.0</td></tr>
+      </tbody>
+    </table>
+  </aside>
+</div>
+<section class="home-index" id="docs-index">
+  <div class="section-title"><h2>文档索引</h2><span>{len(PAGES)} 篇文档 · {len(NAV_GROUPS)} 个分组</span></div>
+  <div class="index-grid">{columns_html}</div>
 </section>
 <div class="home-content prose">{rest_html}</div>
 """
