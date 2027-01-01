@@ -277,7 +277,7 @@ def shell(
         article_html = (
             '<article class="prose">'
             f'<header class="wiki-title"><h1>{html.escape(page_title)}</h1>'
-            '<div class="wiki-site-sub">来自装甲工程师模组开发文档 · 游戏 0.81.0</div></header>'
+            '<div class="wiki-site-sub">游戏 0.81.0</div></header>'
             f'{toc_box}{body}{related}{categories}{footer_info}</article>'
         )
     elif is_home:
