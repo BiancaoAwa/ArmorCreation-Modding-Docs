@@ -19,7 +19,8 @@ from pygments.formatters import HtmlFormatter
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 SITE_TITLE = "装甲工程师模组开发文档"
-SITE_DESC = "面向《装甲工程师》（ArmorCreation）模组作者的中文文档，对应游戏 0.80.0。"
+SITE_DESC = "面向《装甲工程师》（ArmorCreation）模组作者与 AI Agent 的中文文档，对应游戏 0.80.0。"
+SITE_URL = "https://biancaoawa.github.io/ArmorCreation-Modding-Docs"
 REPO_URL = "https://github.com/BiancaoAwa/ArmorCreation-Modding-Docs"
 RELEASE_URL = "https://github.com/BiancaoAwa/ArmorCreation-Mods"
 
@@ -61,6 +62,7 @@ NAV_GROUPS = [
         "工具与生命周期",
         [
             ("ToolsAndRelease", "打包与发布", "ModKit、.aemod、.aemodpack、包体规则、发布流程与自检。"),
+            ("AgentSupport", "AI Agent 支持与拆包", "机器可读入口、AI 工作流、只读拆包与脚本伪源码解码。"),
             ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、profiles.json、升级恢复、组合、存档保护与联机切换。"),
         ],
     ),
@@ -395,12 +397,71 @@ def last_updated(rel_path: str) -> str | None:
     return value if result.returncode == 0 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) else None
 
 
+def write_agent_exports(markdown_pages: list[tuple[str, dict, str]]) -> None:
+    base = SITE_URL.rstrip("/")
+    summary = [
+        f"# {SITE_TITLE}",
+        "",
+        f"> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.80.0。",
+        "",
+        f"- 站点：{base}/",
+        f"- 全量正文：{base}/llms-full.txt",
+        f"- 搜索索引：{base}/search-index.json",
+        f"- 文档仓库：{REPO_URL}",
+        f"- Agent 维护说明：{REPO_URL}/blob/main/AGENTS.md",
+        "",
+        "## 文档",
+        "",
+    ]
+    current_group = None
+    for name, meta, _text in markdown_pages:
+        if meta["group"] != current_group:
+            current_group = meta["group"]
+            summary.extend(["", f"### {current_group}", ""])
+        summary.append(f"- [{meta['title']}]({base}/docs/{name}.html): {meta['desc']}")
+    summary.extend(
+        [
+            "",
+            "## 机器可读文件",
+            "",
+            f"- [llms.txt]({base}/llms.txt): 本摘要入口",
+            f"- [llms-full.txt]({base}/llms-full.txt): 全部文档 Markdown 原文",
+            f"- [search-index.json]({base}/search-index.json): 按页搜索索引",
+            "",
+        ]
+    )
+    write_text(OUT / "llms.txt", "\n".join(summary))
+
+    full = [
+        f"# {SITE_TITLE}（完整正文）",
+        "",
+        "> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.80.0。",
+        f"> 在线站点：{base}/　搜索索引：{base}/search-index.json",
+        "",
+        "本文件由 `Tools/BuildSite.py` 自动生成，按导航顺序包含全部文档的 Markdown 原文。",
+        "",
+    ]
+    for name, meta, text in markdown_pages:
+        full.extend(
+            [
+                "---",
+                "",
+                f"<!-- docs/{name}.md | {meta['group']} | {meta['title']} -->",
+                "",
+                text.strip(),
+                "",
+            ]
+        )
+    write_text(OUT / "llms-full.txt", "\n".join(full))
+
+
 def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
 
     search_index = []
+    markdown_pages = []
 
     for name in PAGES:
         meta = PAGE_META[name]
@@ -408,7 +469,9 @@ def build() -> None:
         if not source.exists():
             raise FileNotFoundError(source)
         out_rel = f"docs/{name}.html"
-        body, md = convert_markdown(read_text(source), f"docs/{name}.md", out_rel)
+        markdown_text = read_text(source)
+        markdown_pages.append((name, meta, markdown_text))
+        body, md = convert_markdown(markdown_text, f"docs/{name}.md", out_rel)
         toc = toc_html(md.toc_tokens)
         idx = PAGES.index(name)
         prev_item = (PAGES[idx - 1], PAGE_META[PAGES[idx - 1]]["title"]) if idx > 0 else None
@@ -483,6 +546,7 @@ def build() -> None:
       <a class="btn primary" href="docs/GettingStarted.html">快速开始</a>
       <a class="btn" href="docs/Walkthrough.html">完整实战</a>
       <a class="btn" href="docs/Directory.html">文档目录</a>
+      <a class="btn" href="docs/AgentSupport.html">AI Agent 支持</a>
       <a class="btn" href="docs/ReferenceFields.html">字段速查</a>
       <a class="btn" href="docs/Api2.html">API 2 与 Lua</a>
     </div>
@@ -526,6 +590,7 @@ def build() -> None:
         shutil.copy2(ROOT / extra, OUT / extra)
 
     write_text(OUT / "search-index.json", json.dumps(search_index, ensure_ascii=False, separators=(",", ":")))
+    write_agent_exports(markdown_pages)
     write_text(OUT / ".nojekyll", "")
     print(f"Built {len(PAGES) + 1} pages into {OUT}")
 
