@@ -9,6 +9,7 @@ import json
 import posixpath
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 import markdown
@@ -190,6 +191,7 @@ def shell(
     page_title: str | None = None,
     page_group: str | None = None,
     prev_next: tuple[tuple[str, str], tuple[str, str]] | None = None,
+    updated: str | None = None,
 ) -> str:
     root = "../" if "/" in out_rel else ""
     asset_hash = hashlib.sha256()
@@ -236,11 +238,15 @@ def shell(
                     f'<a href="{name}.html">{html.escape(title)}</a>' for name, title in others
                 )
                 related = f'<div class="wiki-related"><span>相关条目：</span>{related_links}</div>'
+        footer_info = (
+            f'<div class="wiki-footer-info">最后修订：<time datetime="{html.escape(updated)}">{html.escape(updated)}</time></div>'
+            if updated else ""
+        )
         article_html = (
             '<article class="prose">'
             f'<header class="wiki-title"><h1>{html.escape(page_title)}</h1>'
             '<div class="wiki-site-sub">来自装甲工程师模组开发文档 · 游戏 0.80.0</div></header>'
-            f'{toc_box}{body}{related}{categories}</article>'
+            f'{toc_box}{body}{related}{categories}{footer_info}</article>'
         )
     elif is_home:
         wiki_tabs = (
@@ -361,6 +367,21 @@ def strip_html(fragment: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
+def last_updated(rel_path: str) -> str | None:
+    try:
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", rel_path],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    value = result.stdout.strip()
+    return value if result.returncode == 0 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) else None
+
+
 def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -389,6 +410,7 @@ def build() -> None:
             page_title=meta["title"],
             page_group=meta["group"],
             prev_next=(prev_item, next_item),
+            updated=last_updated(f"docs/{name}.md"),
         )
         write_text(OUT / out_rel, page)
         plain = strip_html(body)

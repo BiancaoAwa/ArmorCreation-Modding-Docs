@@ -38,7 +38,7 @@
 ]
 ```
 
-同一文件里后面的条目可以使用前面已加载的条目；跨文件按路径排序，必要时用 `load_after` 或 `dependencies` 明确关系。
+同一文件里后面的条目可以使用前面已加载的条目；跨文件按路径排序，必要时用 `load_after` 或 `dependencies` 明确关系。例如 `content/Armor.json` 会先于 `content/Composites.json` 加载，后者可以引用前者；但不要依赖字母顺序，跨文件引用建议把被引用条目放在更早加载的文件，或直接放在同一文件。
 
 ## 条目结构
 
@@ -58,6 +58,17 @@
 | `patch` | 在已有对象上合并 `data`，只改列出的字段 | `core:`、自己或 `dependencies` 包 | 修改 `core:rolled` 的 `durability` |
 | `replace` | 丢弃原对象，用 `data` 新建对象替代 | 自己、`core:` 或 `dependencies` 包 | 完整重写一个原版发动机 |
 | `remove` | 标记 `{"removed": true}`，不校验字段 | 自己、`core:` 或 `dependencies` 包 | 移除某个条目 |
+
+### 操作选择指南
+
+| 需求 | 推荐 op | 注意 |
+| --- | --- | --- |
+| 新增材料、复合装甲、附加板、设备或地图 | `add` | 条目 id 必须属于本包命名空间 |
+| 只改原版或自有条目的少量字段 | `patch` | 只覆盖列出的顶层字段，未写字段保留 |
+| 完整重写原版条目，且新字段与原结构差异较大 | `replace` | `data` 必须提供完整有效字段 |
+| 下线自己的旧条目 | `remove` | 先确认没有其他条目、存档或依赖包引用 |
+| 修改其他模组条目 | `patch` / `replace` | 目标包必须在 `dependencies` 中声明 |
+| 改变原版单个材料的数值又不想留下新 id | `patch` | 会影响所有以该原版材料为 `base` 的派生条目 |
 
 ### add
 
@@ -125,6 +136,21 @@
 - 条目被标记为 `removed`。
 - 之后引用它的条目会报缺件：机枪的 `ammo`、复合装甲的 `layers[].material`、以它为 `base` 的条目等。
 - 删除自己的条目之前，先确认没有其他条目引用它。
+
+### 修改或移除前的引用检查
+
+| 被改条目类型 | 可能受影响的位置 |
+| --- | --- |
+| `armor` | `composite.layers[].material`、其他护甲的 `base`、存档中的材料引用 |
+| `composite` / `plate` | 载具设计、旧存档、其他模组的配方或说明 |
+| `machine_gun` | 载具武器槽、`ammo` 字段引用、以它为 `base` 的机枪 |
+| `ammo` | 机枪的 `ammo` 字段、以它为 `interface` 的弹药匹配 |
+| `engine` / `suspension` / `part` | 载具设计与以它们为 `base` 的派生条目 |
+| `map` | 地图选择列表、依赖该地图 id 的存档或组合 |
+| `device` / `launcher` / `missile` | 载具挂点、`components`、`allow` / `deny` / `interface` 匹配 |
+| `component` / `service` / `event` | 同包或依赖包的 `uses_services`、`uses_events`、`requires` |
+
+优先使用 `patch` 做兼容修改；确实要 `remove` 时，至少保留旧 `id` 一个版本并在 CHANGELOG 中写明替代项。
 
 ## 跨包权限
 

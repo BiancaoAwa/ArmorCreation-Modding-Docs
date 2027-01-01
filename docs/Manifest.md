@@ -209,6 +209,40 @@
 - 只有 LOCAL 类内容（`template`、`voice`、`audio`、`music`、`crew_look`、`crew_head`、`theme`、`livery`、`decal`、`fx`）才能引用 `sync: false` 的配置；其他内容引用非同步配置会报“同步内容不可引用本地配置”。
 - 条目 `data` 顶层可用 `{"setting": "配置键"}` 读取配置值；同样受 LOCAL 规则限制。
 
+### 官方内置包
+
+| 包 | 作用 | 与清单的关系 |
+| --- | --- | --- |
+| `official.base_lib` | 官方原版库与 `template` 模板来源 | 引用官方模板时，在 `dependencies` 中声明 `"official.base_lib": ">=1.0.0"` |
+| `official.config_ui` | 配置项界面 | 使用 `settings` 时必须保持启用；官方内置默认已勾选 |
+| `official.compat_pack` | 官方内置兼容包 | 由游戏自带，不占 `installed`；第三方不得使用 `official.` 前缀 |
+
+三个官方包都位于游戏 `res://mods/official/`，不属于第三方安装目录。
+
+### 配置项常见错误
+
+| 错误 | 原因 | 修正 |
+| --- | --- | --- |
+| `配置项需要 official.config_ui` | 写了 `settings`，但未启用配置界面包 | 启用 `official.config_ui` 后重启 |
+| `字段无效` / 配置键报错 | 配置键不是 `^[a-z][a-z0-9_]*$`，如含大写、连字符或点 | 改为小写字母、数字、下划线，首字符为字母 |
+| 配置项类型非法 | `type` 不在 `bool/text/choice/number` 中 | 使用四种内置类型之一 |
+| `default` 校验失败 | `text` 超 128 字符、`choice` 不在 `options` 中、`number` 不在 `min~max` 内 | 让默认值满足对应约束 |
+| `step` 非法 | `number` 的 `step ≤0` 或不是有限数 | 改为有限正数，默认 `1` |
+| `同步内容不可引用本地配置` | `sync: false` 的配置被非 LOCAL 条目引用 | 改为 `sync: true`，或只在 LOCAL 条目中使用 |
+
+### 清单校验顺序
+
+排查 `mod.json` 时按以下顺序看，前一步失败时不会进入后续加载：
+
+1. JSON 是否 UTF-8 无 BOM 且可解析。
+2. `id` 是否合法、目录名是否与 `id` 一致、是否误用 `official.` 前缀。
+3. `version` 与 `game_version` 规则是否合法，当前游戏版本是否满足。
+4. `api_version` 与 `schema_version` 是否一致且为 `1` 或 `2`。
+5. `dependencies`、`optional_dependencies`、`incompatible` 是否满足。
+6. `load_before`、`load_after` 是否与依赖形成环。
+7. `settings` 是否合法、`official.config_ui` 是否启用。
+8. API 2 的 `capabilities`、`script` 是否成对，`uses_services` / `uses_events` 是否可解析。
+
 ## API 2 额外字段
 
 ```json

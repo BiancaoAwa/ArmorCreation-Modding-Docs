@@ -15,3 +15,6 @@
 - 再细化字段与 API 2 文档：[条目类型与字段速查](docs/ReferenceFields.md) 按 `fields.json` 标注全部字段类型并补充关键校验与错误定位；[API 2 与 Lua](docs/Api2.md) 新增设备开发流程、设备脚本模板与持久化计数示例；[常见做法](docs/Recipes.md) 补充 7 个官方模板字段表、`settings` 可调材料、`remove` 下线与 `device.parameters` 示例。
 - 扩充[地图与布局](docs/MapAuthoring.md)的本地布局自检脚本、[兼容性与版本边界](docs/Compatibility.md)的 `0.76.0 → 0.80.0` 迁移表与版本支持清单、[调试与常见错误](docs/Debugging.md)的补充错误索引、[术语表](docs/Glossary.md)的分类条目，并扩充[常见问题](docs/Faq.md)与[加载、安装与生命周期](docs/LoadOrderAndLifecycle.md)。
 - 文档站新增每页“相关条目”导航框，串联同分组文档。
+- 继续扩充规范文档：[mod.json 清单](docs/Manifest.md) 新增官方内置包、配置项错误表与清单校验顺序；[内容条目](docs/Content.md) 新增操作选择指南、跨文件顺序说明与修改/移除引用检查；[视觉、音频与本地内容](docs/VisualsAudioLocale.md) 新增字段速查并明确 `decal`/`fx` 与 `preview` 边界。
+- 新增[打包与发布](docs/ToolsAndRelease.md)版本位选择参考、README/CHANGELOG 模板与发布后更新流程；[护甲、复合装甲与附加板](docs/ArmorCompositePlate.md)新增调参记录表与平衡检查。
+- 文档页新增“最后修订”日期，构建工作流改为完整拉取 Git 历史以计算每篇文档的修订日期。

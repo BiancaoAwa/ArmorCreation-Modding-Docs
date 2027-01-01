@@ -8,6 +8,23 @@
 
 非 LOCAL 内容（例如 `armor`、`composite`、`device`）引用 `sync: false` 的配置会报“同步内容不可引用本地配置”。
 
+## 字段速查
+
+| type | 字段（类型） | 关键约束 |
+| --- | --- | --- |
+| `theme` | `name`(str), `accent`(color) | `accent` 必须是合法 HTML 颜色，常用 `#RRGGBB` |
+| `audio` | `name`(str), `sound`(str) | `sound` 为包内音频文件，扩展名 `ogg/wav/mp3` |
+| `music` | `name`(str), `place`(str), `sound`(str) | `place` 只能是 `menu` 或 `field` |
+| `voice` | `name`(str), `sound`(str), `event`(str) | `event` 必须是当前版本有效的语音事件名 |
+| `crew_look` | `binding_version`(num), `name`(str), `model`(str), `avatar`(str), `portrait`(str) | `binding_version` 只支持 `1` 或 `2` |
+| `crew_head` | `name`(str), `role`(str), `model`(str), `replace_headgear`(bool) | `model` 必需；`role` 取原版岗位 |
+| `livery` | `name`(str), `base`(str), `texture`(str) | `base` 必须是原版 `core:` 涂装 id |
+| `template` | 仅官方库声明 | 第三方只通过条目的 `template` 字段引用，不在内容里自建模板 |
+
+`decal`、`fx` 只出现在 LOCAL 配置允许列表中；`0.80.0` 的 `fields.json` 没有列出这两个条目类型。除非后续游戏版本明确提供对应 `type` 与字段，否则不要在 `content/` 中自建 `decal`/`fx` 条目。
+
+`preview` 是 `mod.json` 的清单字段，不是 LOCAL 条目，也不能用于 `{"setting": ...}` 替换；它指向包内图片，文件必须存在。
+
 ## 资源通用规则
 
 | 类型 | 允许扩展名 | 说明 |

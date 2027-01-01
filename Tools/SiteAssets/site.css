@@ -438,6 +438,12 @@ button { font: inherit; color: inherit; }
 }
 .wiki-related span { color: var(--ink); font-weight: 700; }
 .wiki-related a { color: var(--link); }
+.wiki-footer-info {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
 
 /* Pager & footer */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0 0; }
