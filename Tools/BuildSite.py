@@ -203,13 +203,13 @@ def shell(
         source_path = f"docs/{stem}.md"
         wiki_tabs = (
             '<nav class="wiki-tabs" aria-label="页面操作">'
-            '<div class="wiki-tab-group">'
+            '<div class="wiki-tab-group wiki-tab-left">'
             '<span class="wiki-tab is-active" aria-current="page">页面</span>'
-            f'<a class="wiki-tab" href="{REPO_URL}/blob/main/{source_path}" target="_blank" rel="noopener">源文件</a>'
-            f'<a class="wiki-tab" href="{REPO_URL}/commits/main/{source_path}" target="_blank" rel="noopener">历史</a>'
             '</div>'
-            '<div class="wiki-tab-tools">'
-            f'<a class="wiki-tab-tool" href="{REPO_URL}/edit/main/{source_path}" target="_blank" rel="noopener">在 GitHub 编辑</a>'
+            '<div class="wiki-tab-group wiki-tab-right">'
+            f'<a class="wiki-tab" href="{REPO_URL}/blob/main/{source_path}" target="_blank" rel="noopener">查看源代码</a>'
+            f'<a class="wiki-tab" href="{REPO_URL}/commits/main/{source_path}" target="_blank" rel="noopener">查看历史</a>'
+            f'<a class="wiki-tab" href="{REPO_URL}/edit/main/{source_path}" target="_blank" rel="noopener">编辑</a>'
             '</div></nav>'
         )
         toc_box = (
@@ -230,8 +230,11 @@ def shell(
         )
     elif is_home:
         wiki_tabs = (
-            '<nav class="wiki-tabs" aria-label="页面操作"><div class="wiki-tab-group">'
+            '<nav class="wiki-tabs" aria-label="页面操作">'
+            '<div class="wiki-tab-group wiki-tab-left">'
             '<span class="wiki-tab is-active" aria-current="page">首页</span>'
+            '</div>'
+            '<div class="wiki-tab-group wiki-tab-right">'
             f'<a class="wiki-tab" href="{root}docs/GettingStarted.html">快速开始</a>'
             f'<a class="wiki-tab" href="{RELEASE_URL}" target="_blank" rel="noopener">模组发布页</a>'
             '</div></nav>'
@@ -291,7 +294,7 @@ def shell(
       <div class="topbar-actions">
         <span class="version-pill">0.80.0</span>
         <button class="search-trigger" type="button" aria-label="搜索文档">
-          {icons["search"]}<span class="search-label">搜索文档</span><kbd>/</kbd>
+          {icons["search"]}<span class="search-label">搜索文档</span><span class="search-go">搜索</span>
         </button>
         <button class="icon-btn theme-toggle" type="button" aria-label="切换深色/浅色主题">
           <span class="icon-sun">{icons["sun"]}</span><span class="icon-moon">{icons["moon"]}</span>
