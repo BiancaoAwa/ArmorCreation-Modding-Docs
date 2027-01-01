@@ -33,6 +33,7 @@
 | 工具与生命周期 | [打包格式与包体规则](docs/PackagingRules.md) | ModKit 接口、`.aemod`/`.aemodpack` 结构、包体限制、导入行为与版本字段规则 |
 | 工具与生命周期 | [发布流程与模板](docs/ReleaseWorkflow.md) | 目录组织、版本位选择、发布说明模板、更新流程、仓库结构与自检建议 |
 | 工具与生命周期 | [加载、安装与生命周期](docs/LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、安装升级、事务恢复、组合、存档保护与联机切换 |
+| 工具与生命周期 | [车辆蓝图与设计码](docs/BlueprintSharing.md) | `.aev`、设计码、蓝图 PNG 的格式、体积限制与模组依赖导入规则 |
 | AI Agent 与拆包 | [AI Agent 支持总览](docs/AgentSupport.md) | 页面分工与类型标注、按任务的阅读路径 |
 | AI Agent 与拆包 | [AI Agent 约束与边界](docs/AgentRules.md) | 模组内容边界、权限约束、研究边界、版本与证据规则 |
 | AI Agent 与拆包 | [机器可读入口参考](docs/AgentExports.md) | `llms.txt`、`llms-full.txt`、`search-index.json` 与 `AGENTS.md` 的结构和限制 |

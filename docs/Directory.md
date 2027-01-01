@@ -41,9 +41,10 @@
 ### 路径 E：发布与长期维护
 
 1. [加载、安装与生命周期](LoadOrderAndLifecycle.md)：启动、组合、事务恢复、存档保护与联机切换。
-2. [打包格式与包体规则](PackagingRules.md)：ModKit、`.aemod`、`.aemodpack` 结构与包体强制规则。
-3. [发布流程与模板](ReleaseWorkflow.md)：版本位选择、发布说明模板与发布前检查清单建议。
-4. [调试与常见错误](Debugging.md)、[常见问题](Faq.md) 与[术语表](Glossary.md)。
+2. [车辆蓝图与设计码](BlueprintSharing.md)：`.aev`、设计码、蓝图 PNG 的导入导出与模组依赖规则。
+3. [打包格式与包体规则](PackagingRules.md)：ModKit、`.aemod`、`.aemodpack` 结构与包体强制规则。
+4. [发布流程与模板](ReleaseWorkflow.md)：版本位选择、发布说明模板与发布前检查清单建议。
+5. [调试与常见错误](Debugging.md)、[常见问题](Faq.md) 与[术语表](Glossary.md)。
 
 ### 路径 F：AI Agent 协作与本地研究
 
@@ -98,6 +99,7 @@
 | [打包格式与包体规则](PackagingRules.md) | ModKit 接口、`.aemod`、`.aemodpack`、包体限制、导入行为与版本字段规则 |
 | [发布流程与模板](ReleaseWorkflow.md) | 目录组织、版本位选择、发布说明模板、更新流程、仓库结构与自检建议 |
 | [加载、安装与生命周期](LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、升级恢复、组合、存档保护与联机切换 |
+| [车辆蓝图与设计码](BlueprintSharing.md) | 分享 `.aev`、设计码、蓝图 PNG；体积限制、来源署名与模组依赖导入规则 |
 
 ### AI Agent 与拆包
 
@@ -132,6 +134,7 @@
 | 替换原版贴图或音效 | [Manifest](Manifest.md) 的 `assets_redirects` | [AssetsAndResources](AssetsAndResources.md)、[VisualsAudioLocale](VisualsAudioLocale.md) |
 | 制作地图 | [地图与布局](MapAuthoring.md) | [AssetsAndResources](AssetsAndResources.md) |
 | 添加自定义语音、涂装、乘员外观 | [视觉、音频与本地内容](VisualsAudioLocale.md) | [AssetsAndResources](AssetsAndResources.md) |
+| 分享带模组的车辆或跨平台转移蓝图 | [车辆蓝图与设计码](BlueprintSharing.md) | [兼容性与版本边界](Compatibility.md)、[加载、安装与生命周期](LoadOrderAndLifecycle.md) |
 | 编写设备、组件、事件或 Lua | [API 2 与 Lua](Api2.md) | [API 2 实战配方](Api2Recipes.md)、[Compatibility](Compatibility.md) |
 | 打包、升级与发布 | [打包格式与包体规则](PackagingRules.md) | [发布流程与模板](ReleaseWorkflow.md)、[加载、安装与生命周期](LoadOrderAndLifecycle.md) |
 | 用 AI Agent 辅助写模组与验证 | [AI Agent 约束与边界](AgentRules.md) | [AI Agent 工作流](AgentWorkflow.md)、[ReferenceFields](ReferenceFields.md) |

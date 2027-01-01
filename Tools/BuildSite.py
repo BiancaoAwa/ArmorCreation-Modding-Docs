@@ -65,6 +65,7 @@ NAV_GROUPS = [
             ("PackagingRules", "打包格式与包体规则", "ModKit 接口、.aemod / .aemodpack 结构、包体限制、导入规则与版本字段规则。"),
             ("ReleaseWorkflow", "发布流程与模板", "目录组织、版本位选择、发布说明模板、更新流程、仓库结构与发布前自检建议。"),
             ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、profiles.json、升级恢复、组合、存档保护与联机切换。"),
+            ("BlueprintSharing", "车辆蓝图与设计码", ".aev、设计码、PNG 蓝图的格式、体积限制与模组依赖导入规则。"),
         ],
     ),
     (
