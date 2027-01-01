@@ -17,7 +17,7 @@
 2. [完整实战](Walkthrough.md)：从零做一个带配置项的装甲包。
 3. [mod.json 清单](Manifest.md) 与[内容条目](Content.md)：理解清单字段、条目操作与命名空间。
 4. [护甲、复合装甲与附加板](ArmorCompositePlate.md)：掌握最常用的三类数据条目。
-5. [打包与发布](ToolsAndRelease.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
+5. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
 
 ### 路径 B：数据包进阶与跨模组协作
 
@@ -41,16 +41,19 @@
 ### 路径 E：发布与长期维护
 
 1. [加载、安装与生命周期](LoadOrderAndLifecycle.md)：启动、组合、事务恢复、存档保护与联机切换。
-2. [打包与发布](ToolsAndRelease.md)：ModKit、`.aemod`、`.aemodpack`、版本规则与发布检查清单。
-3. [调试与常见错误](Debugging.md)、[常见问题](Faq.md) 与[术语表](Glossary.md)。
+2. [打包格式与包体规则](PackagingRules.md)：ModKit、`.aemod`、`.aemodpack` 结构与包体强制规则。
+3. [发布流程与模板](ReleaseWorkflow.md)：版本位选择、发布说明模板与发布前检查清单建议。
+4. [调试与常见错误](Debugging.md)、[常见问题](Faq.md) 与[术语表](Glossary.md)。
 
 ### 路径 F：AI Agent 协作与本地研究
 
-1. [AI Agent 支持](AgentSupport.md)：四页分工总览，以及“AI 与拆包如何挂钩”的简明因果。
-2. [AI Agent 工作流](AgentWorkflow.md)：模组开发闭环、硬约束、任务模板与常见失败模式。
-3. [机器可读入口](AgentExports.md)：`/llms.txt`、`/llms-full.txt`、`/search-index.json` 与 `AGENTS.md` 的读取方式。
-4. [AI Agent 拆包与查证](AgentUnpack.md)：只读拆包、证据源对照、伪源码读法与研究边界。
-5. [条目类型与字段速查](ReferenceFields.md)与[原版 core id 速查](CoreIds.md)：用提取出的游戏数据交叉核对字段与 id。
+1. [AI Agent 支持总览](AgentSupport.md)：页面类型标注与阅读路径。
+2. [AI Agent 约束与边界](AgentRules.md)：动手前必须遵守的规则与边界。
+3. [AI Agent 工作流](AgentWorkflow.md)：模组开发闭环、任务模板与常见失败模式。
+4. [机器可读入口参考](AgentExports.md)：`/llms.txt`、`/llms-full.txt`、`/search-index.json` 与 `AGENTS.md` 的结构。
+5. [游戏包与脚本格式](GamePackageFormat.md)：PCK、GDC/GDSC、令牌缓冲与拆包产物结构。
+6. [AI 与拆包查证](AgentUnpack.md)：为什么 AI 需要拆包、证据源对照与查证方法。
+7. [手动拆包教程](UnpackManual.md)：亲手拆包、解码脚本、检索与清理步骤。
 
 ## 分组目录
 
@@ -91,12 +94,22 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [打包与发布](ToolsAndRelease.md) | ModKit、`.aemod`、`.aemodpack`、包体规则、发布流程与自检 |
-| [AI Agent 支持](AgentSupport.md) | AI Agent 协作总览、页面分工、与拆包的关系 |
-| [AI Agent 工作流](AgentWorkflow.md) | 模组开发闭环、硬约束、任务模板与常见失败模式 |
-| [机器可读入口](AgentExports.md) | `llms.txt`、`llms-full.txt`、`search-index.json` 与 `AGENTS.md` |
-| [AI Agent 拆包与查证](AgentUnpack.md) | 为什么 AI 需要拆包、证据源对照、只读拆包与伪源码解码 |
+| [打包与发布总览](ToolsAndRelease.md) | 打包发布主题入口，区分客观规则页与流程建议页 |
+| [打包格式与包体规则](PackagingRules.md) | ModKit 接口、`.aemod`、`.aemodpack`、包体限制、导入行为与版本字段规则 |
+| [发布流程与模板](ReleaseWorkflow.md) | 目录组织、版本位选择、发布说明模板、更新流程、仓库结构与自检建议 |
 | [加载、安装与生命周期](LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、升级恢复、组合、存档保护与联机切换 |
+
+### AI Agent 与拆包
+
+| 文档 | 类型 | 内容 |
+| --- | --- | --- |
+| [AI Agent 支持总览](AgentSupport.md) | 导航 | 页面分工、类型标注与按任务的阅读路径 |
+| [AI Agent 约束与边界](AgentRules.md) | 规则 | 模组内容边界、权限约束、本地研究边界、版本与证据规则 |
+| [机器可读入口参考](AgentExports.md) | 参考 | `llms.txt`、`llms-full.txt`、`search-index.json` 与 `AGENTS.md` 的结构和限制 |
+| [游戏包与脚本格式](GamePackageFormat.md) | 规则 | PCK 内嵌布局、GDC/GDSC、令牌缓冲与拆包产物布局 |
+| [AI 与拆包查证](AgentUnpack.md) | 说明 | 为什么 AI 需要拆包、证据源对照、查证方法与上下文控制 |
+| [手动拆包教程](UnpackManual.md) | 教程 | 准备、提取、脚本解码、检索、全资源导出与手工核对 |
+| [AI Agent 工作流](AgentWorkflow.md) | 教程 | 模组开发闭环、任务模板与常见失败模式 |
 
 ### 参考与排错
 
@@ -120,10 +133,11 @@
 | 制作地图 | [地图与布局](MapAuthoring.md) | [AssetsAndResources](AssetsAndResources.md) |
 | 添加自定义语音、涂装、乘员外观 | [视觉、音频与本地内容](VisualsAudioLocale.md) | [AssetsAndResources](AssetsAndResources.md) |
 | 编写设备、组件、事件或 Lua | [API 2 与 Lua](Api2.md) | [API 2 实战配方](Api2Recipes.md)、[Compatibility](Compatibility.md) |
-| 打包、升级与发布 | [打包与发布](ToolsAndRelease.md) | [加载、安装与生命周期](LoadOrderAndLifecycle.md) |
-| 用 AI Agent 辅助写模组与验证 | [AI Agent 支持](AgentSupport.md) | [AI Agent 工作流](AgentWorkflow.md)、[ReferenceFields](ReferenceFields.md) |
-| 给 AI Agent 接文档上下文 | [机器可读入口](AgentExports.md) | [AI Agent 支持](AgentSupport.md) |
-| 本地拆包查字段、默认值、报错或资源路径 | [AI Agent 拆包与查证](AgentUnpack.md) | [ReferenceFields](ReferenceFields.md)、[CoreIds](CoreIds.md)、[AssetsAndResources](AssetsAndResources.md) |
+| 打包、升级与发布 | [打包格式与包体规则](PackagingRules.md) | [发布流程与模板](ReleaseWorkflow.md)、[加载、安装与生命周期](LoadOrderAndLifecycle.md) |
+| 用 AI Agent 辅助写模组与验证 | [AI Agent 约束与边界](AgentRules.md) | [AI Agent 工作流](AgentWorkflow.md)、[ReferenceFields](ReferenceFields.md) |
+| 给 AI Agent 接文档上下文 | [机器可读入口参考](AgentExports.md) | [AI Agent 工作流](AgentWorkflow.md) |
+| 人工手动拆包或查拆包格式 | [手动拆包教程](UnpackManual.md) | [游戏包与脚本格式](GamePackageFormat.md) |
+| 让 AI 查本地字段、默认值、报错或资源路径 | [AI 与拆包查证](AgentUnpack.md) | [ReferenceFields](ReferenceFields.md)、[CoreIds](CoreIds.md)、[AssetsAndResources](AssetsAndResources.md) |
 | 排查报错或联机问题 | [调试与常见错误](Debugging.md) | [常见问题](Faq.md)、[兼容性与版本边界](Compatibility.md) |
 | 查某个字段或原版 id | [条目类型与字段速查](ReferenceFields.md) | [原版 core id 速查](CoreIds.md)、[术语表](Glossary.md) |
 
@@ -131,7 +145,7 @@
 
 - **版本基线**：所有校验与运行期规则对应游戏 `0.80.0`；旧版本差异见[兼容性与版本边界](Compatibility.md)。
 - **通用占位**：示例统一使用 `example.*`、`other.*` 作为包 id，`awa.armor` 只作为真实第三方模组示例，文档不绑定任何特定模组。
-- **规则与建议**：游戏校验规则以各规范页与源码口径为准；目录组织、版本号选择、发布流程与更新步骤属于作者建议，可以按项目需要调整。
+- **规则与建议**：游戏校验规则以各规范页与源码口径为准；目录组织、版本号选择、发布流程与更新步骤属于作者建议，可以按项目需要调整。规则页与流程/教程页已尽量分开，典型拆分见[打包格式与包体规则](PackagingRules.md)与[发布流程与模板](ReleaseWorkflow.md)，以及 [AI Agent 约束与边界](AgentRules.md)与[AI Agent 工作流](AgentWorkflow.md)。
 - **文件命名**：文档页、示例内容文件与仓库内文本文件统一使用 PascalCase；游戏固定文件名（`mod.json`、`profiles.json` 等）与固定目录（`content/`、`patches/`、`scripts/`）保持原样。
 - **路径与标识**：模组 `id` 使用 `作者.包名`；新增条目 id 使用 `包id:条目名`；原版条目使用 `core:` 前缀。
-- **AI Agent 入口**：总览见[AI Agent 支持](AgentSupport.md)；机器可读输出为 `/llms.txt`、`/llms-full.txt`、`/search-index.json`；文档仓库维护约定见仓库根目录 `AGENTS.md`。
+- **AI Agent 入口**：总览见 [AI Agent 支持总览](AgentSupport.md)；规则见[约束与边界](AgentRules.md)，教程见[手动拆包教程](UnpackManual.md)与[工作流](AgentWorkflow.md)；机器可读输出为 `/llms.txt`、`/llms-full.txt`、`/search-index.json`；文档仓库维护约定见仓库根目录 `AGENTS.md`。

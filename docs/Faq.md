@@ -142,7 +142,7 @@
 不要。`mod/` 只放运行需要的 `mod.json`、`content/`、`patches/`、`scripts/` 和资源；README、CHANGELOG、`dist/` 留在包外，随发布仓库一起提供。
 
 **怎么打包、怎么发布？**
-用 ModKit：先 `python modkit.py check <mod目录>`，再 `python modkit.py pack <mod目录> --out dist/`，生成 `<id>-<version>.aemod`。发布结构和检查清单见[打包与发布](ToolsAndRelease.md)。
+用 ModKit：先 `python modkit.py check <mod目录>`，再 `python modkit.py pack <mod目录> --out dist/`，生成 `<id>-<version>.aemod`。命令与包体规则见[打包格式与包体规则](PackagingRules.md)，发布结构、模板和检查清单建议见[发布流程与模板](ReleaseWorkflow.md)。
 
 ## 工具与文档
 
@@ -161,13 +161,13 @@ ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；�
 ## AI Agent 与本地拆包
 
 **怎么让 AI Agent 直接读取这套文档？**
-站点构建会生成 `/llms.txt`（分组摘要与链接）、`/llms-full.txt`（全部文档 Markdown 原文）和 `/search-index.json`（按页搜索索引）；文档仓库根目录还有 `AGENTS.md`。结构与读取策略见[机器可读入口](AgentExports.md)，总览见[AI Agent 支持](AgentSupport.md)。
+站点构建会生成 `/llms.txt`（分组摘要与链接）、`/llms-full.txt`（全部文档 Markdown 原文）和 `/search-index.json`（按页搜索索引）；文档仓库根目录还有 `AGENTS.md`。结构与限制见[机器可读入口参考](AgentExports.md)，页面总览见 [AI Agent 支持总览](AgentSupport.md)。
 
 **怎样在本地拆包查字段或原版脚本行为？**
-在本地运行 `python Tools\UnpackGame.py "<游戏安装目录>\ArmorCreation.exe" Research\Extracted` 提取数据与脚本令牌缓冲，再运行 `python Tools\DecodeGameScripts.py Research\Extracted Research\Decoded` 生成伪源码；`--all` 可导出贴图、模型、音频等资源。脚本解压需要 `zstandard`（`requirements-tools.txt`），工具只读原文件、不会修改 exe；细节与 AI 查证流程见 [AI Agent 拆包与查证](AgentUnpack.md)。
+完整手动步骤见[手动拆包教程](UnpackManual.md)：在本地运行 `python Tools\UnpackGame.py "<游戏安装目录>\ArmorCreation.exe" Research\Extracted` 提取数据与脚本令牌缓冲，再运行 `python Tools\DecodeGameScripts.py Research\Extracted Research\Decoded` 生成伪源码；`--all` 可导出贴图、模型、音频等资源。脚本解压需要 `zstandard`（`requirements-tools.txt`），工具只读原文件、不会修改 exe。为什么 AI 需要这些产物见 [AI 与拆包查证](AgentUnpack.md)，格式原理见[游戏包与脚本格式](GamePackageFormat.md)。
 
 **拆包得到的 `.gd.txt` 能直接当模组脚本用吗？**
-不能。`.gd.txt` 是 token 级伪源码，只用于检索字段名、常量与接口逻辑，不保证可编译或语义完整；模组脚本只支持 API 2 的 Lua，原版脚本与资源也不得打包进模组或重新发布。详见 [AI Agent 拆包与查证](AgentUnpack.md)。
+不能。`.gd.txt` 是 token 级伪源码，只用于检索字段名、常量与接口逻辑，不保证可编译或语义完整；模组脚本只支持 API 2 的 Lua，原版脚本与资源也不得打包进模组或重新发布。详见 [AI 与拆包查证](AgentUnpack.md)。
 
 **AI Agent 生成的模组文件能直接发布吗？**
-不能跳过验证。先确认字段和规则对应 `0.80.0`，运行 `python modkit.py check <mod目录>`，再重启游戏查看 **MOD 管理器 → 开发者** 的 `errors`，脚本与设备还要进游戏实测；发布前按[打包与发布](ToolsAndRelease.md)自检，并确认没有把 `Research/` 等研究产物混进 `mod/`。流程与任务模板见 [AI Agent 工作流](AgentWorkflow.md)。
+不能跳过验证。先确认字段和规则对应 `0.80.0`，并遵守 [AI Agent 约束与边界](AgentRules.md)；运行 `python modkit.py check <mod目录>`，再重启游戏查看 **MOD 管理器 → 开发者** 的 `errors`，脚本与设备还要进游戏实测；发布前按[发布流程与模板](ReleaseWorkflow.md)自检，并确认没有把 `Research/` 等研究产物混进 `mod/`。流程与任务模板见 [AI Agent 工作流](AgentWorkflow.md)。

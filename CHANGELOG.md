@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 按“客观规则/参考 vs 原理/教程流程”重排 AI Agent 与拆包内容并独立成导航分组“AI Agent 与拆包”：新增[AI Agent 约束与边界](docs/AgentRules.md)、[游戏包与脚本格式](docs/GamePackageFormat.md)、[手动拆包教程](docs/UnpackManual.md)；重写[AI 与拆包查证](docs/AgentUnpack.md)为因果与查证方法、[AI Agent 工作流](docs/AgentWorkflow.md)为纯流程教程、[机器可读入口参考](docs/AgentExports.md)为结构参考、[AI Agent 支持总览](docs/AgentSupport.md)为导航入口。
+- 拆分原[打包与发布](docs/ToolsAndRelease.md)为[打包格式与包体规则](docs/PackagingRules.md)（客观规则）与[发布流程与模板](docs/ReleaseWorkflow.md)（流程建议），保留总览入口并同步全站引用。
 - 拆分 AI Agent 支持内容为四个页面：总览入口[AI Agent 支持](docs/AgentSupport.md)、[AI Agent 工作流](docs/AgentWorkflow.md)、[机器可读入口](docs/AgentExports.md)与[AI Agent 拆包与查证](docs/AgentUnpack.md)；在总览与拆包页明确说明“模型会猜字段、拆包提供本地事实源、Agent 检索后再生成并经 ModKit/游戏验证”的因果关系，并补充证据源对照表、伪源码读法与失败模式。
 - 新增[AI Agent 支持与拆包](docs/AgentSupport.md)页面：说明机器可读入口、AI Agent 模组工作流与任务模板、本地只读拆包原理与边界，并加入 `AGENTS.md` 仓库维护说明、`llms.txt` 与 `llms-full.txt` 构建输出。
 - 新增 `Tools/UnpackGame.py`（只读解析 `ArmorCreation.exe` 内嵌 PCK，导出数据与脚本令牌缓冲）与 `Tools/DecodeGameScripts.py`（令牌缓冲解码为伪源码）；同步更新导航、首页入口、文档目录、README 与 FAQ。

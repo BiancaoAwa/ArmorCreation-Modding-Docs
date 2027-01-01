@@ -61,12 +61,22 @@ NAV_GROUPS = [
     (
         "工具与生命周期",
         [
-            ("ToolsAndRelease", "打包与发布", "ModKit、.aemod、.aemodpack、包体规则、发布流程与自检。"),
-            ("AgentSupport", "AI Agent 支持", "AI Agent 协作入口：页面分工、与拆包的关系和推荐阅读顺序。"),
-            ("AgentWorkflow", "AI Agent 工作流", "从读文档到生成模组、ModKit 校验与进游戏验证的闭环、硬约束和任务模板。"),
-            ("AgentExports", "机器可读入口", "llms.txt、llms-full.txt、search-index.json 与 AGENTS.md 的结构和读取方式。"),
-            ("AgentUnpack", "AI Agent 拆包与查证", "为什么 AI 需要本地拆包、证据源对照、只读拆包工具、伪源码读法与边界。"),
+            ("ToolsAndRelease", "打包与发布总览", "ModKit 与打包发布主题入口，区分客观规则页与流程建议页。"),
+            ("PackagingRules", "打包格式与包体规则", "ModKit 接口、.aemod / .aemodpack 结构、包体限制、导入规则与版本字段规则。"),
+            ("ReleaseWorkflow", "发布流程与模板", "目录组织、版本位选择、发布说明模板、更新流程、仓库结构与发布前自检建议。"),
             ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、profiles.json、升级恢复、组合、存档保护与联机切换。"),
+        ],
+    ),
+    (
+        "AI Agent 与拆包",
+        [
+            ("AgentSupport", "AI Agent 支持总览", "页面分工与类型标注（规则/参考/教程），给出按任务的阅读路径。"),
+            ("AgentRules", "AI Agent 约束与边界", "模组内容边界、权限约束、本地研究边界、版本与证据规则。"),
+            ("AgentExports", "机器可读入口参考", "llms.txt、llms-full.txt、search-index.json 与 AGENTS.md 的结构和限制。"),
+            ("GamePackageFormat", "游戏包与脚本格式", "PCK、GDC/GDSC、令牌缓冲与拆包产物的客观结构。"),
+            ("AgentUnpack", "AI 与拆包查证", "为什么 AI 需要本地拆包、证据源映射、查证方法与上下文控制。"),
+            ("UnpackManual", "手动拆包教程", "准备、安装依赖、提取、脚本解码、检索、全资源导出与清理的完整步骤。"),
+            ("AgentWorkflow", "AI Agent 工作流", "从读文档、生成模组到 ModKit 与游戏内验证的流程、任务模板和失败模式。"),
         ],
     ),
     (

@@ -28,7 +28,7 @@
 - `plate` 仍限 `width_m ≤7.1`、`height_m ≤3.9`、`thickness_mm ≤150`。
 - `composite.layers` 每层只要求 `thickness_mm >0`，模组条目校验没有总厚上限。
 - `crew_look.binding_version` 只支持 `1` 或 `2`。
-- 文件、包体与导入限制见[打包与发布](ToolsAndRelease.md)。
+- 文件、包体与导入限制见[打包格式与包体规则](PackagingRules.md)。
 
 ## API 与联机矩阵
 

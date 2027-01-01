@@ -94,7 +94,7 @@ Copy-Item -LiteralPath (Join-Path $mods 'configs') -Destination $out -Recurse -E
 
 ## 文件与包体限制
 
-扩展名、路径、文件大小、编码与导入包体限制见[打包与发布](ToolsAndRelease.md)。`-- --mod-report` 输出的 `diagnostics.json` 是可覆盖的诊断文件，不是模组包内容。
+扩展名、路径、文件大小、编码与导入包体限制见[打包格式与包体规则](PackagingRules.md)。`-- --mod-report` 输出的 `diagnostics.json` 是可覆盖的诊断文件，不是模组包内容。
 
 ## 按症状排查
 

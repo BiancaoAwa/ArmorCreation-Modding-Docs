@@ -6,13 +6,13 @@
 
 文档站采用维基百科 Vector 风格与响应式布局，主题色为 `#858177`；正文中的字段、示例与排错口径对应游戏 `0.80.0`。
 
-覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试；字段与校验以当前游戏版本为准。文档站同时面向 AI Agent 提供 `/llms.txt`、`/llms-full.txt`、`/search-index.json` 机器可读入口，拆分为[AI Agent 支持](docs/AgentSupport.md)、[工作流](docs/AgentWorkflow.md)、[机器可读入口](docs/AgentExports.md)与[拆包与查证](docs/AgentUnpack.md)四页。
+覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试；字段与校验以当前游戏版本为准。文档站同时面向 AI Agent 提供 `/llms.txt`、`/llms-full.txt`、`/search-index.json` 机器可读入口；AI Agent 与拆包主题独立成组，并按“客观规则/参考”和“流程/教程”分页，入口见[AI Agent 支持总览](docs/AgentSupport.md)。
 
 文档不绑定任何特定模组：示例统一使用 `example.*`、`other.*` 等通用占位包 id，`awa.armor` 只作为真实第三方模组的示例出现。目录组织、版本管理、发布与检查步骤均为作者流程建议，游戏实际校验规则以各规范页为准。
 
 ## 文档导航
 
-文档按“入门与导览 → 清单与内容规范 → 内容专题 → API 2 与脚本 → 工具与生命周期 → 参考与排错”组织。
+文档按“入门与导览 → 清单与内容规范 → 内容专题 → API 2 与脚本 → 工具与生命周期 → AI Agent 与拆包 → 参考与排错”组织。
 
 | 分组 | 文档 | 内容 |
 | --- | --- | --- |
@@ -29,12 +29,17 @@
 | 内容专题 | [资源与模型规范](docs/AssetsAndResources.md) | 路径安全、图片/音频/模型限制、`assets_redirects` 与联机同步边界 |
 | API 2 与脚本 | [API 2 与 Lua](docs/Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时与脚本模板 |
 | API 2 与脚本 | [API 2 实战配方](docs/Api2Recipes.md) | 独立导弹与发射架、旋转测距仪、事件广播三套完整示例 |
-| 工具与生命周期 | [打包与发布](docs/ToolsAndRelease.md) | ModKit、`.aemod`、`.aemodpack`、版本规则、发布流程建议与自检建议 |
-| 工具与生命周期 | [AI Agent 支持](docs/AgentSupport.md) | AI Agent 支持总览、三个主题页分工与“AI 与拆包如何挂钩” |
-| 工具与生命周期 | [AI Agent 工作流](docs/AgentWorkflow.md) | 模组开发闭环、硬约束、任务模板与常见失败模式 |
-| 工具与生命周期 | [机器可读入口](docs/AgentExports.md) | `llms.txt`、`llms-full.txt`、`search-index.json` 的结构与读取策略 |
-| 工具与生命周期 | [AI Agent 拆包与查证](docs/AgentUnpack.md) | AI 为什么需要拆包、证据源对照、只读拆包与脚本伪源码解码 |
+| 工具与生命周期 | [打包与发布总览](docs/ToolsAndRelease.md) | ModKit 与打包发布主题入口，区分规则页与流程建议页 |
+| 工具与生命周期 | [打包格式与包体规则](docs/PackagingRules.md) | ModKit 接口、`.aemod`/`.aemodpack` 结构、包体限制、导入行为与版本字段规则 |
+| 工具与生命周期 | [发布流程与模板](docs/ReleaseWorkflow.md) | 目录组织、版本位选择、发布说明模板、更新流程、仓库结构与自检建议 |
 | 工具与生命周期 | [加载、安装与生命周期](docs/LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、安装升级、事务恢复、组合、存档保护与联机切换 |
+| AI Agent 与拆包 | [AI Agent 支持总览](docs/AgentSupport.md) | 页面分工与类型标注、按任务的阅读路径 |
+| AI Agent 与拆包 | [AI Agent 约束与边界](docs/AgentRules.md) | 模组内容边界、权限约束、研究边界、版本与证据规则 |
+| AI Agent 与拆包 | [机器可读入口参考](docs/AgentExports.md) | `llms.txt`、`llms-full.txt`、`search-index.json` 与 `AGENTS.md` 的结构和限制 |
+| AI Agent 与拆包 | [游戏包与脚本格式](docs/GamePackageFormat.md) | PCK 内嵌布局、GDC/GDSC、令牌缓冲与拆包产物布局 |
+| AI Agent 与拆包 | [AI 与拆包查证](docs/AgentUnpack.md) | AI 为什么需要拆包、证据源对照、查证方法与上下文控制 |
+| AI Agent 与拆包 | [手动拆包教程](docs/UnpackManual.md) | 准备、提取、脚本解码、检索、全资源导出与手工核对步骤 |
+| AI Agent 与拆包 | [AI Agent 工作流](docs/AgentWorkflow.md) | 模组开发闭环、任务模板与常见失败模式 |
 | 参考与排错 | [原版 core id 速查](docs/CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id |
 | 参考与排错 | [调试与常见错误](docs/Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
 | 参考与排错 | [兼容性与版本边界](docs/Compatibility.md) | `0.80.0` 支持范围、联机矩阵、存档依赖、旧版本适配 |
