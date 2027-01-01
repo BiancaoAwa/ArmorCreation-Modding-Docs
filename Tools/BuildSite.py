@@ -25,40 +25,52 @@ RELEASE_URL = "https://github.com/BiancaoAwa/ArmorCreation-Mods"
 
 NAV_GROUPS = [
     (
-        "开始",
+        "入门与导览",
         [
+            ("Directory", "文档目录", "全站分组索引、推荐学习路径、按任务找文档与文档约定。"),
             ("GettingStarted", "快速开始", "API 1 / API 2 区别、安装目录与最小护甲模组。"),
             ("Walkthrough", "完整实战", "从零制作带配置项的装甲包：材料、复合层、附加板、发布与升级。"),
         ],
     ),
     (
-        "规范与数据",
+        "清单与内容规范",
         [
             ("Manifest", "mod.json 清单", "必填与可选字段、版本规则、依赖、加载顺序、配置项。"),
-            ("Content", "内容条目", "content / patches 扫描、add/patch/replace/remove、命名空间与资源校验。"),
-            ("ReferenceFields", "条目类型与字段速查", "全部 type、字段类型、通用规则与关键校验。"),
-            ("CoreIds", "原版 core id 速查", "护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id。"),
-            ("ArmorCompositePlate", "护甲、复合装甲与附加板", "armor、composite、plate 的字段、数值口径与示例。"),
-            ("Recipes", "常见做法", "新增材料、引用外部材料、厚复合结构、附加板与跨模组补丁。"),
-            ("MapAuthoring", "地图与布局", "map 条目、布局 JSON、资源要求、坐标规则与排错。"),
-            ("VisualsAudioLocale", "视觉、音频与本地内容", "theme、audio、music、voice、crew_look、livery 与 LOCAL 配置。"),
+            ("Content", "内容条目", "content / patches 扫描、add/patch/replace/remove、命名空间、继承与运行规则。"),
+            ("ReferenceFields", "条目类型与字段速查", "全部 type、字段类型、通用规则、关键校验与错误定位。"),
         ],
     ),
     (
-        "API 2 与 Lua",
+        "内容专题",
         [
-            ("Api2", "API 2 与 Lua", "能力声明、条目契约、内置组件、Lua 运行时与预算。"),
+            ("ArmorCompositePlate", "护甲、复合装甲与附加板", "armor、composite、plate 的字段、数值口径与示例。"),
+            ("Recipes", "常见做法", "新增材料、引用外部材料、厚复合结构、附加板、跨模组补丁与配置。"),
+            ("MapAuthoring", "地图与布局", "map 条目、布局 JSON、资源要求、坐标规则与排错。"),
+            ("VisualsAudioLocale", "视觉、音频与本地内容", "theme、audio、music、voice、crew_look、crew_head、livery 与 LOCAL。"),
+            ("AssetsAndResources", "资源与模型规范", "路径安全、图片、音频、glTF/GLB 限制、assets_redirects 与同步。"),
+        ],
+    ),
+    (
+        "API 2 与脚本",
+        [
+            ("Api2", "API 2 与 Lua", "能力声明、条目契约、内置组件、Lua 运行时、返回键与预算。"),
             ("Api2Recipes", "API 2 实战配方", "独立导弹与发射架、旋转测距仪、事件广播三套完整示例。"),
         ],
     ),
     (
-        "工具与维护",
+        "工具与生命周期",
         [
-            ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、profiles.json、安装升级、组合、存档保护与联机切换。"),
-            ("ToolsAndRelease", "打包与发布", "ModKit、.aemod、.aemodpack、包体规则与发布建议。"),
+            ("ToolsAndRelease", "打包与发布", "ModKit、.aemod、.aemodpack、包体规则、发布流程与自检。"),
+            ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、profiles.json、升级恢复、组合、存档保护与联机切换。"),
+        ],
+    ),
+    (
+        "参考与排错",
+        [
+            ("CoreIds", "原版 core id 速查", "护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id。"),
             ("Debugging", "调试与常见错误", "诊断入口、profiles.json 引用、报错对照与症状排查。"),
             ("Compatibility", "兼容性与版本边界", "0.80.0 支持范围、联机矩阵、存档依赖与旧版本适配。"),
-            ("Faq", "常见问题", "加载失败、复合装甲厚度、覆盖原版、配置项、脚本与联机。"),
+            ("Faq", "常见问题", "按安装、条目、资源、API 2、联机发布与文档工具分类的问答。"),
             ("Glossary", "术语表", "AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语。"),
         ],
     ),
@@ -429,7 +441,7 @@ def build() -> None:
     rest_md = "## 示例包" + rest
     rest_html, _ = convert_markdown(rest_md, "README.md", "index.html")
 
-    index_columns = [[], []]
+    group_sections = []
     for index, (group, pages) in enumerate(NAV_GROUPS):
         items = "".join(
             f'<li><a href="docs/{name}.html"><span>{html.escape(title)}</span><small>{html.escape(desc)}</small></a></li>'
@@ -440,8 +452,22 @@ def build() -> None:
             f'<h3><span>{html.escape(group)}</span><small>{len(pages)} 篇</small></h3>'
             f'<ul>{items}</ul></section>'
         )
-        column = 0 if index in (0, 3) else 1
-        index_columns[column].append(section)
+        group_sections.append((len(pages), section))
+    total_pages = sum(size for size, _ in group_sections)
+    split_at = 0
+    running = 0
+    best_diff = total_pages + 1
+    for split in range(len(group_sections) + 1):
+        diff = abs(total_pages - 2 * running)
+        if diff < best_diff:
+            best_diff = diff
+            split_at = split
+        if split < len(group_sections):
+            running += group_sections[split][0]
+    index_columns = [
+        [section for _, section in group_sections[:split_at]],
+        [section for _, section in group_sections[split_at:]],
+    ]
 
     columns_html = "".join(
         f'<div class="index-column">{"".join(column)}</div>' for column in index_columns
@@ -456,6 +482,7 @@ def build() -> None:
     <div class="wiki-actions">
       <a class="btn primary" href="docs/GettingStarted.html">快速开始</a>
       <a class="btn" href="docs/Walkthrough.html">完整实战</a>
+      <a class="btn" href="docs/Directory.html">文档目录</a>
       <a class="btn" href="docs/ReferenceFields.html">字段速查</a>
       <a class="btn" href="docs/Api2.html">API 2 与 Lua</a>
     </div>

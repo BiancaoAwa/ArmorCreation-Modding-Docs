@@ -1,0 +1,121 @@
+# 文档目录
+
+本页是《装甲工程师》（ArmorCreation，简称 AC）模组开发文档的总目录，对应游戏 `0.80.0`。文档按“入门 → 规范 → 内容专题 → API 2 → 工具与生命周期 → 参考与排错”组织；页面左侧导航、首页索引与本页保持一致。
+
+## 怎么使用本目录
+
+- **第一次写模组**：从[快速开始](GettingStarted.md)进入，跟着[完整实战](Walkthrough.md)做一遍，再按需要查阅规范页。
+- **已经有明确目标**：直接看下方“按任务找文档”，再进入对应页面。
+- **查字段或报错**：用[条目类型与字段速查](ReferenceFields.md)、[原版 core id 速查](CoreIds.md)与[调试与常见错误](Debugging.md)。
+- 每个页面顶部都有“本页目录”，可以跳转到该页的二、三级标题；页面底部提供上一篇、下一篇与同组条目。
+
+## 推荐学习路径
+
+### 路径 A：第一次制作数据包
+
+1. [快速开始](GettingStarted.md)：确认 API 1 / API 2 区别、安装位置，跑通最小护甲模组。
+2. [完整实战](Walkthrough.md)：从零做一个带配置项的装甲包。
+3. [mod.json 清单](Manifest.md) 与[内容条目](Content.md)：理解清单字段、条目操作与命名空间。
+4. [护甲、复合装甲与附加板](ArmorCompositePlate.md)：掌握最常用的三类数据条目。
+5. [打包与发布](ToolsAndRelease.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
+
+### 路径 B：数据包进阶与跨模组协作
+
+1. [内容条目](Content.md)：继承、模板、配置值替换与 `add/patch/replace/remove` 权限。
+2. [常见做法](Recipes.md)：新增材料、跨包引用、跨包补丁、受配置驱动的数值。
+3. [条目类型与字段速查](ReferenceFields.md) 与[原版 core id 速查](CoreIds.md)：逐字段核对。
+4. [兼容性与版本边界](Compatibility.md)：版本规则、存档依赖与联机矩阵。
+
+### 路径 C：地图、外观与本地内容
+
+1. [地图与布局](MapAuthoring.md)：`map` 条目、布局 JSON、资源与本地自检。
+2. [视觉、音频与本地内容](VisualsAudioLocale.md)：`theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery`。
+3. [资源与模型规范](AssetsAndResources.md)：路径安全、图片/音频、glTF/GLB 限制、重定向与同步。
+
+### 路径 D：API 2、设备与 Lua
+
+1. [API 2 与 Lua](Api2.md)：权限、条目契约、内置组件、Lua 运行时、返回键与预算。
+2. [API 2 实战配方](Api2Recipes.md)：独立导弹与发射架、旋转测距仪、事件广播。
+3. [资源与模型规范](AssetsAndResources.md) 与[兼容性与版本边界](Compatibility.md)：模型检查与联机限制。
+
+### 路径 E：发布与长期维护
+
+1. [加载、安装与生命周期](LoadOrderAndLifecycle.md)：启动、组合、事务恢复、存档保护与联机切换。
+2. [打包与发布](ToolsAndRelease.md)：ModKit、`.aemod`、`.aemodpack`、版本规则与发布检查清单。
+3. [调试与常见错误](Debugging.md)、[常见问题](Faq.md) 与[术语表](Glossary.md)。
+
+## 分组目录
+
+### 入门与导览
+
+| 文档 | 内容 |
+| --- | --- |
+| [文档目录](Directory.md) | 全站分组索引、学习路径与按任务找文档 |
+| [快速开始](GettingStarted.md) | API 1 / API 2 区别、安装目录、最小护甲模组、加载顺序 |
+| [完整实战](Walkthrough.md) | 从零做一个带配置项的装甲包：材料、复合层、附加板、文档、升级 |
+
+### 清单与内容规范
+
+| 文档 | 内容 |
+| --- | --- |
+| [mod.json 清单](Manifest.md) | 必填与可选字段、版本规则、依赖、加载顺序、配置项、API 2 权限 |
+| [内容条目](Content.md) | `content/` 与 `patches/`、操作语义、命名空间、继承、实际作用与缺省回退 |
+| [条目类型与字段速查](ReferenceFields.md) | 全部 `type`、字段类型、通用规则、关键校验与错误定位 |
+
+### 内容专题
+
+| 文档 | 内容 |
+| --- | --- |
+| [护甲、复合装甲与附加板](ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
+| [常见做法](Recipes.md) | 新增材料、引用外部材料、厚复合结构、附加板、跨包补丁、模板与可调配置 |
+| [地图与布局](MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则与排错 |
+| [视觉、音频与本地内容](VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 规则 |
+| [资源与模型规范](AssetsAndResources.md) | 资源路径规则、图片/音频/模型限制、`assets_redirects` 与同步边界 |
+
+### API 2 与脚本
+
+| 文档 | 内容 |
+| --- | --- |
+| [API 2 与 Lua](Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时、返回键与预算 |
+| [API 2 实战配方](Api2Recipes.md) | 独立导弹与发射架、旋转测距仪、事件广播三套完整示例 |
+
+### 工具与生命周期
+
+| 文档 | 内容 |
+| --- | --- |
+| [打包与发布](ToolsAndRelease.md) | ModKit、`.aemod`、`.aemodpack`、包体规则、发布流程与自检 |
+| [加载、安装与生命周期](LoadOrderAndLifecycle.md) | 启动加载、`profiles.json`、升级恢复、组合、存档保护与联机切换 |
+
+### 参考与排错
+
+| 文档 | 内容 |
+| --- | --- |
+| [原版 core id 速查](CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id |
+| [调试与常见错误](Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
+| [兼容性与版本边界](Compatibility.md) | `0.80.0` 支持范围、联机矩阵、存档依赖、迁移速查 |
+| [常见问题](Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |
+| [术语表](Glossary.md) | AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语 |
+
+## 按任务找文档
+
+| 我想…… | 先读 | 再查 |
+| --- | --- | --- |
+| 做一个最小模组 | [快速开始](GettingStarted.md) | [Manifest](Manifest.md)、[Content](Content.md) |
+| 新增装甲材料或复合装甲 | [护甲、复合装甲与附加板](ArmorCompositePlate.md) | [Recipes](Recipes.md)、[CoreIds](CoreIds.md) |
+| 让数值随配置项变化 | [Manifest](Manifest.md) 的 `settings` | [Content](Content.md) 的配置值替换、[Recipes](Recipes.md) |
+| 跨模组引用或修改条目 | [Content](Content.md) 的跨包权限 | [Recipes](Recipes.md)、[LoadOrderAndLifecycle](LoadOrderAndLifecycle.md) |
+| 替换原版贴图或音效 | [Manifest](Manifest.md) 的 `assets_redirects` | [AssetsAndResources](AssetsAndResources.md)、[VisualsAudioLocale](VisualsAudioLocale.md) |
+| 制作地图 | [地图与布局](MapAuthoring.md) | [AssetsAndResources](AssetsAndResources.md) |
+| 添加自定义语音、涂装、乘员外观 | [视觉、音频与本地内容](VisualsAudioLocale.md) | [AssetsAndResources](AssetsAndResources.md) |
+| 编写设备、组件、事件或 Lua | [API 2 与 Lua](Api2.md) | [API 2 实战配方](Api2Recipes.md)、[Compatibility](Compatibility.md) |
+| 打包、升级与发布 | [打包与发布](ToolsAndRelease.md) | [加载、安装与生命周期](LoadOrderAndLifecycle.md) |
+| 排查报错或联机问题 | [调试与常见错误](Debugging.md) | [常见问题](Faq.md)、[兼容性与版本边界](Compatibility.md) |
+| 查某个字段或原版 id | [条目类型与字段速查](ReferenceFields.md) | [原版 core id 速查](CoreIds.md)、[术语表](Glossary.md) |
+
+## 文档约定
+
+- **版本基线**：所有校验与运行期规则对应游戏 `0.80.0`；旧版本差异见[兼容性与版本边界](Compatibility.md)。
+- **通用占位**：示例统一使用 `example.*`、`other.*` 作为包 id，`awa.armor` 只作为真实第三方模组示例，文档不绑定任何特定模组。
+- **规则与建议**：游戏校验规则以各规范页与源码口径为准；目录组织、版本号选择、发布流程与更新步骤属于作者建议，可以按项目需要调整。
+- **文件命名**：文档页、示例内容文件与仓库内文本文件统一使用 PascalCase；游戏固定文件名（`mod.json`、`profiles.json` 等）与固定目录（`content/`、`patches/`、`scripts/`）保持原样。
+- **路径与标识**：模组 `id` 使用 `作者.包名`；新增条目 id 使用 `包id:条目名`；原版条目使用 `core:` 前缀。

@@ -1,5 +1,9 @@
 # 常见问题
 
+本页按主题汇总常见问答。需要逐字段规则时请转到[条目类型与字段速查](ReferenceFields.md)；需要按报错排查时请看[调试与常见错误](Debugging.md)。
+
+## 安装、启用与加载
+
 **模组启用了但进游戏没有效果？**
 先确认已完全退出并重启；再看 **MOD 管理器 → 开发者** 的 `errors`。常见原因是 `id` 与目录名不一致、`game_version` 不满足、依赖缺失或版本不满足、条目 id 越权、资源缺失或字段无效。
 
@@ -7,16 +11,30 @@
 不需要。纯数据用 API 1（`api_version` 与 `schema_version` 都填 `1`）即可；只有需要设备、发射架、独立弹种、组件、服务、事件或 Lua 时才用 API 2。
 
 **`id` 应该怎么写？目录名要一致吗？**
-写成 `作者.包名`，例如 `example.pack` 或 `other.armor`；只用小写字母、数字、下划线，至少包含一个点。安装目录名必须与 `id` 完全一致，第三方不能以 `official.` 开头。
+写成 `作者.包名`，例如 `example.pack` 或 `other.armor`；只用小写字母、数字、下划线，至少包含一个点。第三方不能以 `official.` 开头，安装目录名必须与 `id` 完全一致。
 
-**为什么复合装甲能超过 150 mm，附加板不行？**
-150 mm 是 `plate`（附加装甲板）的车间尺寸上限；`composite` 的 `layers` 只要求每层 `thickness_mm >0`，模组条目校验没有总厚上限。
+**改完 `mod.json` 或配置为什么不生效？**
+改包、换包、切换启用组合、修改配置后都需要重启游戏。配置当前值在 `mods/configs/<id>.json`。
+
+**加载顺序成环怎么办？**
+检查 `dependencies`、`load_before`、`load_after`，确保没有 A 等 B、B 等 A 的环。相互独立的包不要硬写顺序约束。
+
+**导入 `.aemodpack` 后为什么没有自动启用？**
+导入整合包只会在 `profiles.json.profiles` 追加一个名为“导入组合 YYYY-MM-DD HH:MM:SS”的命名组合，不会自动切换当前勾选；需要到 MOD 管理器“组合”页手动切换并重启。
+
+## 条目、继承与配置
 
 **怎么新增一种装甲材料，而不是改掉原版？**
-用 `op: "add"`，id 写成 `你的包id:材料名`，`base` 选一个原版护甲模板（如 `core:rolled`、`core:ceramic`），再在 `data` 里覆盖 `name`、`density_kg_m3`、`protection`、`durability`、`color`。不要 `patch` `core:` 条目，除非你确实想影响所有派生材料。
+用 `op: "add"`，id 写成 `你的包id:材料名`，`base` 选一个原版护甲模板（如 `core:rolled`、`core:ceramic`），再在 `data` 里覆盖 `name`、`density_kg_m3`、`protection`、`durability`、`color`。不要 `patch` `core:` 条目，除非你确实想改变原版条目本身。
 
 **为什么 `base` 写了模组材料报错？**
 `base` 只接受 `core:` 原版 id。模组材料只能作为复合装甲的 `layers[].material` 等引用，不能作为 `base`。
+
+**`composite` 和 `plate` 怎么选？**
+多种材料按层叠加、含陶瓷/间隙/背板，用 `composite`；车间里披挂的整块附加板且厚度不超过 150 mm，用 `plate`。单种新材料用 `armor`；只想复用已有材料做一层，直接写进 `composite.layers`，不要复制成新的 `armor`。
+
+**为什么复合装甲能超过 150 mm，附加板不行？**
+150 mm 是 `plate`（附加装甲板）的车间尺寸上限；`composite` 的 `layers` 只要求每层 `thickness_mm >0`，模组条目校验没有总厚上限。
 
 **复合装甲引用别的模组材料，为什么报“缺少材料”或“未声明依赖”？**
 报“缺少材料”时，先确认目标材料 id 没拼错（原版写 `core:`，模组写完整 `<包id>:<条目名>`）且目标模组已启用并在本包之前加载；建议在 `dependencies` 写入目标包及版本以保证顺序。报“未声明依赖”通常是因为 `patch`/`replace`/`remove` 了其他包的条目，或 `uses_services`/`uses_events` 引用了其他包，这些情况必须写入 `dependencies`；`optional_dependencies` 只表示可选，不提供修改或服务引用授权，也可能未安装。
@@ -24,68 +42,54 @@
 **为什么引用别的模组报“未声明依赖”？**
 跨包修改条目（`patch`/`replace`/`remove`）或 `uses_services`/`uses_events` 引用必须在 `dependencies` 写入目标包及版本；`optional_dependencies` 只表示可选，不提供修改权限。要改可选依赖的条目时，把它挪到 `dependencies`。
 
-**`composite` 和 `plate` 怎么选？**
-多种材料按层叠加、含陶瓷/间隙/背板，用 `composite`；车间里披挂的整块附加板且厚度不超过 150 mm，用 `plate`。单种新材料用 `armor`；只想复用已有材料做一层，直接写进 `composite.layers`，不要复制成新的 `armor`。
-
-**为什么 `sync: false` 的配置报“同步内容不可引用本地配置”？**
-只有 LOCAL 类内容（`template`、`voice`、`audio`、`music`、`crew_look`、`crew_head`、`theme`、`livery`、`decal`、`fx`）可以引用 `sync: false` 的本地配置。`armor`、`composite`、`device` 等非 LOCAL 条目请使用 `sync: true`（默认）或直接写值。
-
-**`assets_redirects` 能替换什么？**
-用于把 `res://assets/...` 原版资源路径重定向到包内文件，例如声音或贴图。key 必须是原版资源路径，value 必须是包内相对路径，扩展名必须相同且文件存在；不能用它绕过字段校验。
-
 **`patch`、`replace` 和 `remove` 怎么选？**
 只改少数字段用 `patch`；要整体重写对象用 `replace`（必须提供完整有效字段）；要删除条目用 `remove`，并确认没有其他条目引用它。新增自己的条目用 `add`。
 
 **为什么 `patch` 了一个原版条目，别的材料也变了？**
-所有以 `core:` 条目为 `base` 的派生材料都会继承它的字段。只改原版会有全局影响；想新增材料请用 `add` + `base`。
+`patch` 修改的是原版条目本身；之后加载的、以该 `core:` 条目为 `base` 的派生条目会读到修改后的数值，加载顺序不同影响范围也不同。只改原版会有全局影响；想新增材料请用 `add` + `base`。
 
 **`game_version` 怎么填？**
 规则支持 `>= > <= < = ^` 和空格 AND；建议只写最低兼容下界，例如 `">=0.71.0"`，不写上界，避免未来版本被无关拦截（游戏本身不禁止上界）。
 
+**为什么 `sync: false` 的配置报“同步内容不可引用本地配置”？**
+只有 LOCAL 类内容（`template`、`voice`、`audio`、`music`、`crew_look`、`crew_head`、`theme`、`livery`、`decal`、`fx`）可以引用 `sync: false` 的本地配置。`armor`、`composite`、`device` 等非 LOCAL 条目请使用 `sync: true`（默认）或直接写值。
+
 **配置项 `settings` 不显示或报错？**
 确认已启用 `official.config_ui`；配置键名符合 `^[a-z][a-z0-9_]*$`；`default` 在 `min~max` 内、`choice` 的默认值在 `options` 中；修改配置后需要重启。只有 LOCAL 类内容能引用 `sync: false` 的配置。
 
-**能改游戏原生 UI 或打包 `.gd`、`.tscn` 吗？**
-不能。模组只支持数据条目、资源和 API 2 的 `scripts/*.lua`；原生 UI 不可替换，`.gd`、`.tscn` 和其他脚本不在允许范围内。
+**`device.parameters` 和 `settings` 是同一套结构吗？**
+是的。`device.parameters` 最多 24 个字段定义，每项采用 `settings` 同款 `{type, default, label, ...}` 结构，默认值必须通过同类型校验；键必须匹配 `^[a-z][a-z0-9_]{0,31}$`。
 
-**带 Lua 的模组能联机吗？**
-不能。带 Lua 脚本或活动设备组件的包只能离线；无脚本、无活动设备组件的 API 2 数据包和 API 1 数据包可联机。`-- --safe-mods` 会跳过第三方脚本，脚本包会加载失败并记录原因。
+## 资源、模型与外观
 
-**为什么脚本包在安全启动后加载失败？**
-这是预期行为：安全启动跳过第三方脚本，脚本包因缺少脚本支持而加载失败，原因写入 errors（“安全启动已跳过脚本，原组合不变”）。正常启动并启用后才会执行。
-
-**Lua 脚本的 `register` 为什么报错？**
-`register(ctx)` 必须定义且只能返回空表；设备函数固定叫 `device(ctx)`；自定义组件的函数名与 `component.handler` 一致；`service` 的函数名与 `service.handler` 一致。
-
-**改完 `mod.json` 或配置为什么不生效？**
-改包、换包、切换启用组合、修改配置后都需要重启游戏。配置当前值在 `mods/configs/<id>.json`。
-
-**为什么文档和示例里的文件用 PascalCase？**
-游戏只校验路径安全与扩展名，不强制文件名风格；本仓库统一使用 PascalCase 作为文本与文件规范，游戏固定文件名（`mod.json`、`profiles.json`、`search-index.json` 等）和固定目录名（`content/`、`patches/`、`scripts/`）保持原样。
-
-**升级模组后旧存档会坏吗？**
-只新增条目通常安全；调整现有数值或新增字段通常仍可读取，但表现可能变化；删除、重命名条目或改变 `type`/`base` 可能导致旧引用缺件。升级时保留旧条目 id，把破坏性改动记录到 CHANGELOG。
-
-**README 和 CHANGELOG 要放进 `mod/` 吗？**
-不要。`mod/` 只放运行需要的 `mod.json`、`content/`、`patches/`、`scripts/` 和资源；README、CHANGELOG、`dist/` 留在包外，随发布仓库一起提供。
+**`assets_redirects` 能替换什么？**
+用于把 `res://assets/...` 原版资源路径重定向到包内文件，例如声音、贴图或模型。key 必须以 `res://assets/` 开头，value 必须是包内相对路径，扩展名必须相同且文件存在；不能用它绕过字段校验。完整规则见[资源与模型规范](AssetsAndResources.md#assets_redirects)。
 
 **`preview` 图片为什么报资源缺失？**
 `preview` 是包内相对路径，文件必须存在、扩展名为 `png/jpg/webp` 且通过安全路径检查；不要写绝对路径或 `..`。
 
 **自定义模型为什么加载失败？**
-模型必须是包内 `glb/gltf`，实际存在；API 2 加载时会检查为 PackedScene、含 1~256 个非空 `MeshInstance3D`；glTF 外部 `uri` 要内嵌 `data:`，`extensionsUsed` 只能包含允许的扩展。
+模型必须是包内 `glb/gltf`，实际存在；API 2 加载时会检查为 PackedScene、含 1~256 个非空 `MeshInstance3D`；glTF 外部 `uri` 要内嵌 `data:`，`extensionsUsed` 只能包含允许的扩展。详见[资源与模型规范](AssetsAndResources.md)。
 
-**怎么查看当前版本的全部 `core:` id？**
-游戏 **MOD 管理器 → 开发者** 面板会显示完整 `core:` 列表；常用项见[原版 core id 速查](CoreIds.md)。
+**为什么 `part` 的 `model` 写了却没有换外观？**
+`0.80.0` 会校验 `part.model` 的格式与资源存在，但安装与渲染不使用它；装饰件外观实际由 `base` 对应的原版模型决定，省略或无效 `base` 时回退 `crate`。要换外观请改用其他支持模型的 `device` 等条目，或等游戏版本更新。
 
-**加载顺序成环怎么办？**
-检查 `dependencies`、`load_before`、`load_after`，确保没有 A 等 B、B 等 A 的环。相互独立的包不要硬写顺序约束。
+**`voice` 能整包替换一套车组语音吗？**
+不能。一个 `voice` 条目只有一段 `sound` 和一个 `event`（缺省 `battle_ready`）；新增语言以原版中文车组语音包为底，只替换匹配的那个事件，其余事件继续用中文语音；`ja` 日语声库不经过该替换路径。完整规则与 92 个事件见[视觉、音频与本地内容](VisualsAudioLocale.md#voice)。
 
-**怎么打包、怎么发布？**
-用 ModKit：先 `python modkit.py check <mod目录>`，再 `python modkit.py pack <mod目录> --out dist/`，生成 `<id>-<version>.aemod`。发布结构和检查清单见[打包与发布](ToolsAndRelease.md)。
+**为什么 `theme.accent` 只改了一部分界面颜色？**
+`0.80.0` 中 `accent` 只写入部分控件的悬停/按下文字颜色；焦点框、`PrimaryAction` 按钮背景、进度条等仍使用内置 `ACCENT` 常量，不受 `theme` 条目控制。
 
-**旧存档里出现缺件或受保护草稿怎么办？**
-存档记录了模组依赖链。重新启用原来的模组即可恢复；确实不需要时用“移除缺件并另存”。发布后尽量不要改已有条目的 `id`。
+## API 2、脚本与设备
+
+**能改游戏原生 UI 或打包 `.gd`、`.tscn` 吗？**
+不能。模组只支持数据条目、资源和 API 2 的 `scripts/*.lua`；原生 UI 不可替换，`.gd`、`.tscn` 和其他脚本不在允许范围内。
+
+**Lua 脚本的 `register` 为什么报错？**
+`register(ctx)` 必须定义且只能返回空表；设备函数固定叫 `device(ctx)`；自定义组件的函数名与 `component.handler` 一致；`service` 的函数名与 `service.handler` 一致。
+
+**为什么声明 `component` 或 `service` 却没定义脚本会报错？**
+声明 `component` 或 `service` 的包必须有 `script`，`component.requires` 中的权限还必须在当前包 `capabilities` 中；`handler` 对应的函数需要定义在脚本里。`event` 不需要 `handler`，也不强制声明 `script`。
 
 **设备不写 `mounts` 会怎样？**
 `device.mounts` 省略时默认允许 `hull`、`turret`、`airframe` 三个挂点。显式填写时必须非空且只能取这三者；`vehicles` 含 `tank` 时 `mounts` 必须包含 `hull` 或 `turret`，含 `helicopter` 时必须包含 `airframe`。
@@ -120,17 +124,36 @@
 **`output`、`outputs`、`emit` 有什么区别？**
 `output` 是设备脚本写出的标量表；`ctx.outputs` 是本包或依赖包在线设备的 `{设备id: {type, values}}`，最多 8 个；`emit` 用于广播同包事件，事件 id 必须在 `uses_events` 声明，`payload` 必须满足事件 `fields`。
 
-**为什么声明 `component` 或 `service` 却没定义脚本会报错？**
-声明 `component` 或 `service` 的包必须有 `script`，`component.requires` 中的权限还必须在当前包 `capabilities` 中；`handler` 对应的函数需要定义在脚本里。`event` 不需要 `handler`，也不强制声明 `script`。
+## 联机、存档与发布
 
-**`device.parameters` 和 `settings` 是同一套结构吗？**
-是的。`device.parameters` 最多 24 个字段定义，每项采用 `settings` 同款 `{type, default, label, ...}` 结构，默认值必须通过同类型校验；键必须匹配 `^[a-z][a-z0-9_]{0,31}$`。
+**带 Lua 的模组能联机吗？**
+不能。带 Lua 脚本或活动设备组件的包只能离线；无脚本、无活动设备组件的 API 2 数据包和 API 1 数据包可联机。`-- --safe-mods` 会跳过第三方脚本，脚本包会加载失败并记录原因。
+
+**为什么脚本包在安全启动后加载失败？**
+这是预期行为：安全启动跳过第三方脚本，脚本包因缺少脚本支持而加载失败，原因写入 errors（“安全启动已跳过脚本，原组合不变”）。正常启动并启用后才会执行。
+
+**升级模组后旧存档会坏吗？**
+只新增条目通常安全；调整现有数值或新增字段通常仍可读取，但表现可能变化；删除、重命名条目或改变 `type`/`base` 可能导致旧引用缺件。升级时保留旧条目 id，把破坏性改动记录到 CHANGELOG。
+
+**旧存档里出现缺件或受保护草稿怎么办？**
+存档记录了模组依赖链。重新启用原来的模组即可恢复；确实不需要时用“移除缺件并另存”。发布后尽量不要改已有条目的 `id`。
+
+**README 和 CHANGELOG 要放进 `mod/` 吗？**
+不要。`mod/` 只放运行需要的 `mod.json`、`content/`、`patches/`、`scripts/` 和资源；README、CHANGELOG、`dist/` 留在包外，随发布仓库一起提供。
+
+**怎么打包、怎么发布？**
+用 ModKit：先 `python modkit.py check <mod目录>`，再 `python modkit.py pack <mod目录> --out dist/`，生成 `<id>-<version>.aemod`。发布结构和检查清单见[打包与发布](ToolsAndRelease.md)。
+
+## 工具与文档
 
 **为什么 `modkit.py check` 通过了，游戏里仍报字段错误？**
 ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；使用前把其 `GAME_VERSION` 常量改成本机 `0.80.0`，并以游戏内开发者面板的 `errors` 与当前版本文档为准。静态检查也无法发现 Lua 运行期错误。
 
-**导入 `.aemodpack` 后为什么没有自动启用？**
-导入整合包只会在 `profiles.json.profiles` 追加一个名为“导入组合 YYYY-MM-DD HH:MM:SS”的命名组合，不会自动切换当前勾选；需要到 MOD 管理器“组合”页手动切换并重启。
+**怎么查看当前版本的全部 `core:` id？**
+游戏 **MOD 管理器 → 开发者** 面板会显示完整 `core:` 列表；常用项见[原版 core id 速查](CoreIds.md)。
+
+**为什么文档和示例里的文件用 PascalCase？**
+游戏只校验路径安全与扩展名，不强制文件名风格；本仓库统一使用 PascalCase 作为文本与文件规范，游戏固定文件名（`mod.json`、`profiles.json`、`search-index.json` 等）和固定目录名（`content/`、`patches/`、`scripts/`）保持原样。
 
 **文档站上的 `查看源代码`、`查看历史`、`编辑` 链接会改游戏文件吗？**
 不会。这些链接指向 GitHub 文档仓库的 Markdown 页面，方便查看与提交文档修改；与游戏安装目录无关。文档站只是静态展示，不参与模组加载。

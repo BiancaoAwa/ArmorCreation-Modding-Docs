@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 重新整理站点导航为 6 个逻辑分组（入门与导览、清单与内容规范、内容专题、API 2 与脚本、工具与生命周期、参考与排错），首页索引按分组均衡分栏；新增[文档目录](docs/Directory.md)提供学习路径与按任务索引，将[常见问题](docs/Faq.md)按主题分节，并统一各页导语与文档入口说明。
+- 新增[资源与模型规范](docs/AssetsAndResources.md)：汇总资源路径安全、图片/音频/模型白名单、glTF/GLB 内嵌与扩展限制、API 2 模型网格校验、`assets_redirects` 与联机同步边界。
 - 核对 `0.80.0` 语音系统源码，重写[视觉、音频与本地内容](docs/VisualsAudioLocale.md)的 `voice` 段落：明确一个 `voice` 条目只替换一个事件（`event` 缺省 `battle_ready`），新增语言 id 含冒号时以原版中文语音包为基础，仅匹配事件改用 `sound`；补充原版 `core:en` 等 patch/replace 覆盖、`ja` 日语声库不走该替换路径、试听行为、LOCAL 联机边界与 92 个有效语音事件清单，并同步接口归档。
 - 核对其他模组内容类型：在[内容条目](docs/Content.md)补充数据目录类与载具/航空编辑器预设类的实际作用、字段映射、缺省回退和范围；在[视觉、音频与本地内容](docs/VisualsAudioLocale.md)补充 `theme` 实际影响范围、`audio` 新键行为、`music` 播放列表、`livery` 遮罩规则、`crew_look`/`crew_head` 骨架与岗位回退；同步修正 `ammo` 说明、`part.model` 不生效等源码差异。
 
