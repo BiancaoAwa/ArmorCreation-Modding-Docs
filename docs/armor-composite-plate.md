@@ -1,5 +1,13 @@
 # 护甲、复合装甲与附加板
 
+三类条目分别解决“单种材料”“多层结构”“披挂板件”三种需求：
+
+| type | 用途 | 关键字段 | 厚度上限 |
+| --- | --- | --- | --- |
+| `armor` | 单种装甲材料 | `base`、`density_kg_m3`、`protection`、`durability` | 无 |
+| `composite` | 多层复合装甲 | `shell_mm`、`layers[].material`、`layers[].thickness_mm` | 模组校验无总厚上限 |
+| `plate` | 披挂/附加装甲板 | `width_m`、`height_m`、`thickness_mm` | 单板 `thickness_mm ≤150` |
+
 ## 护甲材料 armor
 
 ```json
@@ -27,37 +35,69 @@
 | `protection` | 3 个 ≥0 数字 | 依次为动能（AP/APDS/APFSDS）、破甲（HEAT）、高爆（HE/HESH）系数 |
 | `durability` | ≥0 有限数 | 结构耐久系数，影响抗多发表现 |
 
-原版护甲模板：
+### 原版护甲模板
 
-| base | 原型 |
-| --- | --- |
-| `core:rolled` | 均质轧制装甲钢（RHA） |
-| `core:hard` | 高硬度装甲钢（HHA） |
-| `core:cast` | 铸钢 |
-| `core:ceramic` | 防弹陶瓷 |
-| `core:fiber` | 纤维复合材料 |
-| `core:aluminum` | 铝合金 |
-| `core:elastic` | 弹性/橡胶类材料 |
-| `core:air` | 空气/间隙层 |
+| base | 原型 | 典型用途 |
+| --- | --- | --- |
+| `core:rolled` | 均质轧制装甲钢（RHA） | 车体、背板、通用基准 |
+| `core:hard` | 高硬度装甲钢（HHA） | 面板、披挂、局部加强 |
+| `core:cast` | 铸钢 | 炮塔、炮盾、复杂铸件 |
+| `core:ceramic` | 防弹陶瓷 | 复合装甲面板 |
+| `core:fiber` | 纤维复合材料 | 轻质背板、内衬 |
+| `core:aluminum` | 铝合金 | 轻型车辆 |
+| `core:elastic` | 弹性/橡胶类材料 | 缓冲、层间、密封 |
+| `core:air` | 空气/间隙层 | 复合结构中的间隙 |
+
+### 数值口径
 
 - 原版轧制钢基准为 `1.00 / 1.00 / 1.00`。
-- `base` 影响继承的时代与材料族，新条目应以最接近的原版模板为 `base`，再用 `data` 覆盖。
-- 修改 `core:rolled` 等原版条目会影响所有以它为 `base` 的派生材料；只想新增材料时不要再 `patch` 原版条目。
+- `protection` 是每毫米等效系数：三个值分别对应三类威胁，不要只写一个综合值。
+- `density_kg_m3` 只影响装甲质量；它不参与防护系数计算。
+- `durability` 是结构耐久系数，不是厚度；抗多发差的材料可以降低该值。
+- `base` 决定继承的时代与材料族；新条目应选最接近的原版模板，再覆盖字段。
+- 建议参考现实密度范围填写（非游戏强制值）：装甲钢约 7800~8000、防弹陶瓷约 2500~4900、铝合金约 2700、钛合金约 4500、贫铀/钨合金约 17000~19000 kg/m³。
+
+### 新增还是改原版
+
+推荐：新增一种材料。
+
+```json
+{
+  "type": "armor",
+  "id": "biancao.example:new_steel",
+  "op": "add",
+  "data": { "base": "core:rolled", "name": "新钢", "protection": [1.06, 1.00, 1.02] }
+}
+```
+
+谨慎：修改原版会波及所有以它为 `base` 的派生条目。
+
+```json
+{
+  "type": "armor",
+  "id": "core:rolled",
+  "op": "patch",
+  "data": { "durability": 1.05 }
+}
+```
+
+只想新增材料时，永远用 `add`，不要 `patch` `core:` 条目。
 
 ## 复合装甲 composite
 
 ```json
 {
   "type": "composite",
-  "id": "biancao.example:demo_array",
+  "id": "biancao.example:heavy_array",
   "op": "add",
   "data": {
-    "name": "示例复合装甲",
+    "name": "示例重型复合装甲",
     "shell_mm": 0,
     "layers": [
-      { "material": "core:hard", "thickness_mm": 30 },
-      { "material": "core:ceramic", "thickness_mm": 60 },
-      { "material": "core:rolled", "thickness_mm": 40 }
+      { "material": "core:hard", "thickness_mm": 35 },
+      { "material": "core:ceramic", "thickness_mm": 65 },
+      { "material": "core:air", "thickness_mm": 25 },
+      { "material": "core:rolled", "thickness_mm": 45 }
     ]
   }
 }
@@ -69,10 +109,46 @@
 | `shell_mm` | ≥0 有限数 | 外壳厚度，可填 `0` |
 | `layers` | 至少 1 层 | 每层 `{ "material": 字符串, "thickness_mm": >0 }` |
 
-- `material` 可以写 `core:硬/陶瓷/钢/...`、无前缀的核心 id，或已加载模组的材料 id，例如 `awa.armor:steel_675`。
-- 引用模组材料时，必须在 `dependencies` 里声明对应模组；否则报“缺少材料”。
-- 模组复合装甲的 `catalog.validate` **没有 150 mm 总厚上限**；150 mm 是 `plate` 的上限。
-- 复合层总厚由各层 `thickness_mm` 决定；可按现实结构做面板 + 陶瓷 + 背板 + 间隙层，不必受附加板尺寸限制。
+规则：
+
+- `material` 可写 `core:` 原版材料、无前缀核心 id，或已加载模组的材料 id，例如 `awa.armor:steel_675`。
+- 引用模组材料时，必须在 `dependencies` 中声明对应模组；否则报“缺少材料”。
+- `layers` 不能为空；每层 `thickness_mm` 必须 `>0`。
+- 模组复合装甲的 `catalog.validate` **没有 150 mm 总厚上限**；上例总厚 `35 + 65 + 25 + 45 = 170 mm` 是合法的复合结构。
+- `shell_mm` 只是外壳厚度字段，不是外壳材料；外壳材料/附加层用 `layers` 表达。
+- 层顺序按现实结构从外到内填写：面板、陶瓷、层间/间隙、背板。
+- 复合装甲引用的是材料条目本身，材料条目的防护系数、密度和耐久仍按其定义生效。
+
+### 引用其他模组的材料
+
+`mod.json` 中声明依赖：
+
+```json
+{
+  "dependencies": {
+    "awa.armor": ">=0.2.1"
+  }
+}
+```
+
+`content/composites.json` 中引用材料：
+
+```json
+{
+  "type": "composite",
+  "id": "biancao.example:composite_with_awa",
+  "op": "add",
+  "data": {
+    "name": "外部材料复合层",
+    "shell_mm": 0,
+    "layers": [
+      { "material": "awa.armor:hha", "thickness_mm": 30 },
+      { "material": "awa.armor:alumina_99", "thickness_mm": 60 },
+      { "material": "awa.armor:rha", "thickness_mm": 40 }
+    ]
+  }
+}
+```
 
 ## 附加装甲板 plate
 
@@ -98,11 +174,35 @@
 | `thickness_mm` | 正数，≤150 | 板厚，默认 30 |
 | `model` | 可选资源路径 | 包内 `glb/gltf` 模型；写了文件必须存在 |
 
-超出车间尺寸会报“装甲板超出车间尺寸”。`plate` 是附加装甲板，不是复合装甲层；复合装甲请用 `composite`。
+- 超出范围报“装甲板超出车间尺寸”。
+- `model` 可省略；使用自定义模型时，文件必须在包内且扩展名为 `glb`/`gltf`。
+- `plate` 是附加板件，不是复合装甲层。需要超过 150 mm 的结构时，改用 `composite`。
 
-## 选型建议
+## composite 与 plate 怎么选
 
-- 只改系数：复制一个相近的原版模板作为 `base`，再改 `protection`。
-- 做新型材料：`base` 选同族原型，`density_kg_m3`、`durability` 和 `protection` 分别对应密度、抗多发和三类威胁。
-- 做复合结构：优先复用已加载材料 id 作为 `layers[].material`，不要把整块复合板伪装成一种 `armor` 材料。
-- 做披挂装甲：用 `plate`，厚度上限 150 mm；需要更厚结构时改用 `composite`。
+| 需求 | 用哪个 |
+| --- | --- |
+| 单种新材料 | `armor` |
+| 多种材料按层叠加、含陶瓷/间隙/背板 | `composite` |
+| 车间里披挂的整块附加板，厚度 ≤150 mm | `plate` |
+| 超过 150 mm 的复合结构 | `composite` |
+| 只想复用已有材料做一层 | 写进 `composite.layers`，不要复制成一个新 `armor` |
+
+## 校验与排错
+
+| 错误 | 原因 |
+| --- | --- |
+| `缺少材料` | `layers[].material` 指向的材料未加载或 id 拼错 |
+| `装甲板超出车间尺寸` | `plate` 的宽/高/厚超过上限 |
+| `字段无效` | 写了 `fields.json` 中没有的字段 |
+| `未声明依赖` | 引用了其他模组的材料但没写入 `dependencies` |
+
+## 设计检查清单
+
+- [ ] `armor.base` 是合法的 `core:` 护甲模板
+- [ ] 新护甲 id 属于本包命名空间，未覆盖原版
+- [ ] `protection` 三项都 ≥0，顺序是动能/破甲/高爆
+- [ ] `composite.layers` 非空，每层 `thickness_mm >0`
+- [ ] 引用的模组材料已在 `dependencies` 中声明
+- [ ] `plate` 宽 ≤7.1、高 ≤3.9、厚 ≤150
+- [ ] 自定义 `model` 路径存在且安全

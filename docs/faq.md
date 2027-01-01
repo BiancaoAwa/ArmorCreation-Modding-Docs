@@ -1,10 +1,13 @@
 # 常见问题
 
 **模组启用了但进游戏没有效果？**
-先确认已完全退出并重启；再看 **MOD 管理器 → 开发者** 的 `errors`。常见原因是 `id` 与目录名不一致、`game_version` 不满足、依赖未启用、条目 id 越权或资源缺失。
+先确认已完全退出并重启；再看 **MOD 管理器 → 开发者** 的 `errors`。常见原因是 `id` 与目录名不一致、`game_version` 不满足、依赖未启用、条目 id 越权、资源缺失或字段无效。
 
 **只加材料和复合装甲，需要 API 2 吗？**
 不需要。纯数据用 API 1（`api_version` 与 `schema_version` 都填 `1`）即可；只有需要设备、发射架、独立弹种、组件、服务、事件或 Lua 时才用 API 2。
+
+**`id` 应该怎么写？目录名要一致吗？**
+写成 `作者.包名`，例如 `biancao.example` 或 `awa.armor`；只用小写字母、数字、下划线，至少包含一个点。安装目录名必须与 `id` 完全一致，第三方不能以 `official.` 开头。
 
 **为什么复合装甲能超过 150 mm，附加板不行？**
 150 mm 是 `plate`（附加装甲板）的车间尺寸上限；`composite` 的 `layers` 只要求每层 `thickness_mm >0`，模组条目校验没有总厚上限。
@@ -15,17 +18,35 @@
 **为什么 `base` 写了模组材料报错？**
 `base` 只接受 `core:` 原版 id。模组材料只能作为复合装甲的 `layers[].material` 等引用，不能作为 `base`。
 
+**复合装甲引用别的模组材料，为什么报“缺少材料”或“未声明依赖”？**
+先确认目标材料 `id` 没拼错并且目标模组已启用；跨包引用必须在 `dependencies` 写入目标包及版本，例如 `"awa.armor": ">=0.2.1"`。`optional_dependencies` 只表示可选，不提供修改权限，也可能未安装。
+
 **为什么引用别的模组报“未声明依赖”？**
-跨包引用或修改必须在 `dependencies` 写入目标包及版本，例如 `"awa.armor": ">=0.2.1"`；`optional_dependencies` 只表示可选，不提供修改权限。
+跨包引用或修改必须在 `dependencies` 写入目标包及版本；`optional_dependencies` 只表示可选，不提供修改权限。要改可选依赖的条目时，把它挪到 `dependencies`。
+
+**`patch`、`replace` 和 `remove` 怎么选？**
+只改少数字段用 `patch`；要整体重写对象用 `replace`（必须提供完整有效字段）；要删除条目用 `remove`，并确认没有其他条目引用它。新增自己的条目用 `add`。
+
+**为什么 `patch` 了一个原版条目，别的材料也变了？**
+所有以 `core:` 条目为 `base` 的派生材料都会继承它的字段。只改原版会有全局影响；想新增材料请用 `add` + `base`。
 
 **`game_version` 怎么填？**
 只写最低兼容下界，例如 `">=0.71.0"`。支持 `>= > <= < = ^` 和空格 AND，但不要写上界，避免未来版本被无关拦截。
+
+**配置项 `settings` 不显示或报错？**
+确认已启用 `official.config_ui`；配置键名符合 `^[a-z][a-z0-9_]*$`；`default` 在 `min~max` 内、`choice` 的默认值在 `options` 中；修改配置后需要重启。只有 LOCAL 类内容能引用 `sync: false` 的配置。
 
 **能改游戏原生 UI 或打包 `.gd`、`.tscn` 吗？**
 不能。模组只支持数据条目、资源和 API 2 的 `scripts/*.lua`；原生 UI 不可替换，`.gd`、`.tscn` 和其他脚本不在允许范围内。
 
 **带 Lua 的模组能联机吗？**
-不能。带 Lua 脚本或活动设备组件的包只能离线；无脚本、无活动设备组件的 API 2 数据包和 API 1 数据包可联机。安全启动会跳过第三方脚本。
+不能。带 Lua 脚本或活动设备组件的包只能离线；无脚本、无活动设备组件的 API 2 数据包和 API 1 数据包可联机。`-- --safe-mods` 会跳过第三方脚本，脚本包会加载失败并记录原因。
+
+**为什么脚本包在安全启动后加载失败？**
+这是预期行为：安全启动跳过第三方脚本，脚本包因缺少脚本支持而加载失败，原因写入 errors（“安全启动已跳过脚本，原组合不变”）。正常启动并启用后才会执行。
+
+**Lua 脚本的 `register` 为什么报错？**
+`register(ctx)` 必须定义且只能返回空表；设备函数固定叫 `device(ctx)`；自定义组件的函数名与 `component.handler` 一致；`service` 的函数名与 `service.handler` 一致。
 
 **改完 `mod.json` 或配置为什么不生效？**
 改包、换包、切换启用组合、修改配置后都需要重启游戏。配置当前值在 `mods/configs/<id>.json`。
@@ -33,5 +54,20 @@
 **README 和 CHANGELOG 要放进 `mod/` 吗？**
 不要。`mod/` 只放运行需要的 `mod.json`、`content/`、`patches/`、`scripts/` 和资源；README、CHANGELOG、`dist/` 留在包外，随发布仓库一起提供。
 
-**怎么打包？**
-用 ModKit：先 `python modkit.py check <mod目录>`，再 `python modkit.py pack <mod目录> --out dist/`，生成 `<id>-<version>.aemod`。多个包可用 `.aemodpack` 整合包，格式见[打包与发布](tools-and-release.md)。
+**`preview` 图片为什么报资源缺失？**
+`preview` 是包内相对路径，文件必须存在、扩展名为 `png/jpg/webp` 且通过安全路径检查；不要写绝对路径或 `..`。
+
+**自定义模型为什么加载失败？**
+模型必须是包内 `glb/gltf`，实际存在；API 2 加载时会检查为 PackedScene、含 1~256 个非空 `MeshInstance3D`；glTF 外部 `uri` 要内嵌 `data:`，`extensionsUsed` 只能包含允许的扩展。
+
+**怎么查看当前版本的全部 `core:` id？**
+游戏 **MOD 管理器 → 开发者** 面板会显示完整 `core:` 列表；本仓库的[原版 core id 速查](core-ids.md)只列常用项。
+
+**加载顺序成环怎么办？**
+检查 `dependencies`、`load_before`、`load_after`，确保没有 A 等 B、B 等 A 的环。相互独立的包不要硬写顺序约束。
+
+**怎么打包、怎么发布？**
+用 ModKit：先 `python modkit.py check <mod目录>`，再 `python modkit.py pack <mod目录> --out dist/`，生成 `<id>-<version>.aemod`。发布结构和检查清单见[打包与发布](tools-and-release.md)。
+
+**旧存档里出现缺件或受保护草稿怎么办？**
+存档记录了模组依赖链。重新启用原来的模组即可恢复；确实不需要时用“移除缺件并另存”。发布后尽量不要改已有条目的 `id`。

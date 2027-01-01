@@ -1,0 +1,14 @@
+{
+  "type": "composite",
+  "id": "biancao.example_armor:duplex_array",
+  "op": "add",
+  "data": {
+    "name": "双相钢复合层",
+    "shell_mm": 0,
+    "layers": [
+      { "material": "core:hard", "thickness_mm": 30 },
+      { "material": "core:ceramic", "thickness_mm": 60 },
+      { "material": "biancao.example_armor:duplex_steel", "thickness_mm": 40 }
+    ]
+  }
+}

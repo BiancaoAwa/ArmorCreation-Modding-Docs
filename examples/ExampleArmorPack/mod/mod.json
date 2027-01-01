@@ -1,0 +1,12 @@
+{
+  "id": "biancao.example_armor",
+  "name": "示例装甲包",
+  "authors": ["Biancao Awa"],
+  "version": "0.1.0",
+  "api_version": 1,
+  "schema_version": 1,
+  "category": "示例",
+  "description": "文档示例：自定义装甲材料、复合装甲与附加板。",
+  "tags": ["示例", "armor"],
+  "game_version": ">=0.71.0"
+}

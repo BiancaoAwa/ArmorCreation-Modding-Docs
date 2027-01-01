@@ -1,0 +1,13 @@
+{
+  "type": "armor",
+  "id": "biancao.example_armor:duplex_steel",
+  "op": "add",
+  "data": {
+    "base": "core:rolled",
+    "name": "双相钢示例",
+    "color": "#7f8b86",
+    "density_kg_m3": 7850,
+    "protection": [1.08, 1.02, 1.06],
+    "durability": 1.05
+  }
+}
