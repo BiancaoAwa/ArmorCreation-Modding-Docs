@@ -248,7 +248,7 @@ dismount_check  remount_done  outside_call  battle_relief
 - `crew_head` 必须有 `model`。
 - `role` 必须是原版乘员岗位列表（`driver`、`commander`、`gunner`、`loader`、`radio_operator`）中的有效岗位；缺省或写错会报校验错误。
 - `crew_head`、`crew_look` 等引用资源时，路径与文件必须有效。
-- `crew_look.binding_version` 只支持 `1` 或 `2`；`1` 是旧版官方一代骨架，仍兼容保留，`2` 是新版骨架。
+- `crew_look.binding_version` 取 `1` 时使用官方一代骨架骨名集合，取 `2` 时使用新版骨架。
 - 若使用 `base`，必须是同类型原版 `core:` id。
 
 `crew_look` 运行规则：

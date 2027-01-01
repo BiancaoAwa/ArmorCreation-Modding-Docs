@@ -26,8 +26,8 @@
 
 1. [内容条目](Content.md)：继承、模板、配置值替换与 `add/patch/replace/remove` 权限。
 2. [常见做法](Recipes.md)：新增材料、跨包引用、跨包补丁、受配置驱动的数值。
-3. [条目类型与字段速查](ReferenceFields.md) 与[原版 core id 速查](CoreIds.md)：逐字段核对，并区分当前支持、部分支持与仅官方类型。
-4. [兼容性与版本边界](Compatibility.md)：版本规则、存档依赖、旧版载具结构与联机矩阵。
+3. [条目类型与字段速查](ReferenceFields.md) 与[原版 core id 速查](CoreIds.md)：逐字段核对类型用途、字段限制与官方基础库范围。
+4. [游戏更新日志](GameChangelog.md) 与[兼容性与版本边界](Compatibility.md)：核对版本变化、弃用时间、版本规则、存档依赖与联机矩阵。
 
 ### 路径 C：地图、外观与本地内容
 
@@ -124,6 +124,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [原版 core id 速查](CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围 |
+| [游戏更新日志](GameChangelog.md) | 各版本游戏内容与 API 变化、弃用节点与模组迁移影响 |
 | [调试与常见错误](Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
 | [兼容性与版本边界](Compatibility.md) | `0.81.0` 支持范围、联机矩阵、存档依赖、迁移速查 |
 | [常见问题](Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |
@@ -152,7 +153,7 @@
 | 让 AI 查本地字段、默认值、报错或资源路径 | [AI 与拆包查证](AgentUnpack.md) | [ReferenceFields](ReferenceFields.md)、[CoreIds](CoreIds.md)、[AssetsAndResources](AssetsAndResources.md) |
 | 排查报错或联机问题 | [调试与常见错误](Debugging.md) | [常见问题](Faq.md)、[兼容性与版本边界](Compatibility.md) |
 | 查某个字段或原版 id | [条目类型与字段速查](ReferenceFields.md) | [原版 core id 速查](CoreIds.md)、[术语表](Glossary.md) |
-| 确认某类内容是当前支持、仅官方还是部分支持 | [条目类型与字段速查](ReferenceFields.md) | [内容条目](Content.md)、[兼容性与版本边界](Compatibility.md) |
+| 查某类模组的用途、字段限制或弃用情况 | [条目类型与字段速查](ReferenceFields.md) | [内容条目](Content.md)、[兼容性与版本边界](Compatibility.md)、[游戏更新日志](GameChangelog.md) |
 
 ## 文档约定
 

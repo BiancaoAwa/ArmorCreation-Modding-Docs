@@ -1,6 +1,6 @@
 # 内容条目
 
-本页说明 `content/` 与 `patches/` 中数据条目的文件格式、操作语义、跨包权限、继承、字段校验、运行期作用与配置值替换。字段类型、支持状态与限制见[条目类型与字段速查](ReferenceFields.md)；原版旧版载具部件的兼容状态分列在[动力、传动与机动逻辑](MobilityPowertrain.md)、[武器、装填与火控逻辑](WeaponFireControl.md)、[护甲、复合装甲与附加板](ArmorCompositePlate.md)与[兼容性与版本边界](Compatibility.md)。
+本页说明 `content/` 与 `patches/` 中数据条目的文件格式、操作语义、跨包权限、继承、字段校验、运行期作用与配置值替换。字段类型、用途与限制见[条目类型与字段速查](ReferenceFields.md)；已弃用的原版旧版载具部件的弃用时间与兼容方式分列在[动力、传动与机动逻辑](MobilityPowertrain.md)、[武器、装填与火控逻辑](WeaponFireControl.md)、[护甲、复合装甲与附加板](ArmorCompositePlate.md)与[兼容性与版本边界](Compatibility.md)。
 
 ## 文件位置与加载
 
