@@ -11,7 +11,7 @@
 | 清单与条目 | [mod.json 清单](Manifest.md)、[内容条目](Content.md) | 包结构、命名空间、`add/patch/replace/remove` 与继承 |
 | 字段与数值 | [条目类型与字段速查](ReferenceFields.md)、[常见做法](Recipes.md) | 查字段类型与限制，套用可复制的数据写法 |
 | 扩展脚本 | [API 2 与 Lua](Api2.md)、[API 2 实战配方](Api2Recipes.md) | 设备、组件、事件与完整 Lua 示例 |
-| 机制说明 | [机制界面](Mechanics.md) | 按系统进入机制专题页，查看机制结果与模组可见效果 |
+| 机制说明 | [机制界面](Mechanics.md) | 按 30 个系统、165 个细分机制进入机制专题页，查看机制结果与模组可见效果 |
 | 打包与拆包 | [打包格式与包体规则](PackagingRules.md)、[手动拆包教程](UnpackManual.md) | 校验、打包、发布，以及本地只读查证 |
 | 校验与排错 | [调试与常见错误](Debugging.md)、[AI Agent 工作流](AgentWorkflow.md) | 按报错定位，按闭环流程完成修改与验证 |
 
@@ -26,7 +26,7 @@
 | [游戏包与脚本格式](GamePackageFormat.md) | 规则 | PCK、GDC/GDSC、令牌缓冲与拆包产物的客观结构 |
 | [AI 与拆包查证](AgentUnpack.md) | 说明 | 何时需要本地拆包、证据源映射与上下文控制 |
 | [条目类型与字段速查](ReferenceFields.md) | 参考 | 全部条目类型按系统分类，查字段类型、限制与校验报错 |
-| [机制界面](Mechanics.md) | 导航 | 按系统聚合的机制专题入口，只说明机制结果 |
+| [机制界面](Mechanics.md) | 导航 | 按系统 → 分类 → 细分机制聚合的机制入口，只说明机制结果 |
 
 ## 提示词模板
 
@@ -169,6 +169,6 @@
 ## 与常规开发页面的连接方式
 
 - 提示词模板中的“参考文档”全部指向常规模组开发页面，生成结果直接写入常规模组的 `mod.json`、`content/`、`patches/`、`scripts/` 与包内资源。
-- 机制问题先通过[机制界面](Mechanics.md)定位到系统，再进入对应机制专题页；公开页面不提供脚本条目或函数级说明，字段细节回到[条目类型与字段速查](ReferenceFields.md)。
+- 机制问题先通过[机制界面](Mechanics.md)定位到系统、分类与细分机制，再进入对应机制专题页；公开页面不提供脚本条目或函数级说明，字段细节回到[条目类型与字段速查](ReferenceFields.md)。
 - 拆包与本地核验已归入“模组流程”，用于补充证据，不替代 ModKit 与游戏内验证。
 - 需要接文档上下文时参考[机器可读入口参考](AgentExports.md)；需要约束边界时先读[AI Agent 约束与边界](AgentRules.md)。

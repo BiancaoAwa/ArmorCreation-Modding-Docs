@@ -112,7 +112,7 @@ NAV_GROUPS = [
     (
         "机制",
         [
-            page("Mechanics", "机制界面", "按系统聚合机制专题文档，说明机制结果、数值口径与模组可见效果。"),
+            page("Mechanics", "机制界面", "按系统、分类与细分机制聚合机制专题，只说明机制结果、数值口径与模组可见效果。"),
             branch(
                 "装甲与防护",
                 [
@@ -254,6 +254,23 @@ for _name in PAGES:
     if _name not in CURATED_KEYWORDS:
         raise RuntimeError(f"Missing curated keywords for page: {_name}")
     PAGE_KEYWORDS[_name] = _dedupe_keywords(list(CURATED_KEYWORDS[_name]))
+
+_taxonomy_path = ROOT / "Tools" / "MechanismTaxonomy.json"
+TAXONOMY_SYSTEMS = []
+TAXONOMY_SUBCATEGORY_COUNT = 0
+if _taxonomy_path.exists():
+    _taxonomy = json.loads(_taxonomy_path.read_text(encoding="utf-8"))
+    TAXONOMY_SYSTEMS = _taxonomy.get("systems", [])
+    _mech_keywords = list(PAGE_KEYWORDS.get("Mechanics", []))
+    for _system in TAXONOMY_SYSTEMS:
+        _mech_keywords.append(_system["system"])
+        for _category in _system.get("categories", []):
+            _mech_keywords.append(_category["category"])
+            for _sub in _category.get("subcategories", []):
+                TAXONOMY_SUBCATEGORY_COUNT += 1
+                _mech_keywords.append(_sub)
+    if "Mechanics" in PAGE_KEYWORDS:
+        PAGE_KEYWORDS["Mechanics"] = _dedupe_keywords(_mech_keywords)
 
 GROUP_IDS = {group: f"group-{index}" for index, (group, _) in enumerate(NAV_GROUPS)}
 NAV_GROUP_MAP = {group: nodes for group, nodes in NAV_GROUPS}
@@ -818,7 +835,7 @@ def build() -> None:
         <tr><th>游戏版本</th><td><code>0.81.1</code></td></tr>
         <tr><th>接口</th><td>API 1 · API 2 / Lua</td></tr>
         <tr><th>文档</th><td>{BASE_PAGE_COUNT} 篇专题</td></tr>
-        <tr><th>机制</th><td>按系统聚合 14 篇机制专题</td></tr>
+        <tr><th>机制</th><td>{len(TAXONOMY_SYSTEMS)} 个系统 · {TAXONOMY_SUBCATEGORY_COUNT} 个细分机制 · 14 篇专题</td></tr>
         <tr><th>示例包</th><td>2 套</td></tr>
         <tr><th>许可</th><td>CC BY-SA 4.0</td></tr>
       </tbody>

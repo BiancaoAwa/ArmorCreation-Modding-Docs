@@ -20,7 +20,8 @@
 - 文件名与文本文件使用 PascalCase，不加编号或版本前缀；游戏固定文件名（`mod.json`、`profiles.json`、`search-index.json` 等）和固定目录名（`content/`、`patches/`、`scripts/`）保持原样。
 - 页内链接用相对路径的 `.md` 文件（如 `[字段速查](ReferenceFields.md)`）；构建时会校验链接与跨页锚点，不要写失效链接。
 - 新增页面时同步更新：`Tools/BuildSite.py` 的 `NAV_GROUPS`、`README.md` 导航表、`docs/Directory.md` 分组表与按任务索引、`CHANGELOG.md`；需要时补充 `docs/Faq.md`。
-- 机制专题只按系统聚合，不写函数名、内部调用链、脚本文件路径或逐脚本条目；本地需要核对源码时使用本机反编译产物，公开页面只保留面向模组作者的机制结果。
+- 机制层级为“系统 → 分类 → 细分机制”，细分机制名称与分类结构记录在 `Tools/MechanismTaxonomy.json`；该文件只允许放公开的机制名称，不得写入脚本名、路径、继承关系或函数统计。细分机制说明允许待补充，但只写机制结果。
+- 机制页与细分机制说明不写函数名、内部调用链、脚本文件路径或逐脚本条目；本地需要核对源码时使用本机反编译产物，公开页面只保留面向模组作者的机制结果。
 - 脚本、JSON 与命令行示例必须可直接复制执行或解析；修改示例与字段时同时核对 `examples/` 下两套示例包。
 - 文本与文件规范以 `docs/Directory.md` 的“文档约定”为准；产物保持维基百科 Vector 风格与主题色 `#858177`。
 
@@ -31,6 +32,7 @@ docs/                 Markdown 正文
 examples/             可直接交给 ModKit check 的示例包
 Tools/BuildSite.py    构建站点、搜索索引、llms.txt 与 llms-full.txt
 Tools/SearchKeywords.json    常规与专题页面的关键词索引配置
+Tools/MechanismTaxonomy.json  公开的机制系统/分类/细分机制名称表（不含脚本信息）
 Tools/UnpackGame.py   只读提取 ArmorCreation.pck（0.81.0+）或 ArmorCreation.exe 内嵌 PCK（≤0.80.0）
 Tools/DecodeGameScripts.py  解码 *.gddec.bin 令牌缓冲为伪源码
 Tools/SiteAssets/     站点 CSS、JS、图标

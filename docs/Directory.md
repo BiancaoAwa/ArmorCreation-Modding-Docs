@@ -1,13 +1,13 @@
 # 文档目录
 
-本页是《装甲工程师》（ArmorCreation，简称 AC）模组开发文档的总目录，对应游戏 `0.81.1`。文档按“模组流程（含拆包）→ AI Agent（文档 + 提示词）→ 机制（按系统聚合专题）→ 参考与排错”组织；页面左侧导航、首页索引与本页保持一致。
+本页是《装甲工程师》（ArmorCreation，简称 AC）模组开发文档的总目录，对应游戏 `0.81.1`。文档按“模组流程（含拆包）→ AI Agent（文档 + 提示词）→ 机制（系统 / 分类 / 细分机制）→ 参考与排错”组织；页面左侧导航、首页索引与本页保持一致。
 
 ## 怎么使用本目录
 
 - **第一次写模组**：从[快速开始](GettingStarted.md)进入，跟着[完整实战](Walkthrough.md)做一遍，再按需要查阅规范页。
 - **已经有明确目标**：直接看下方“按任务找文档”，再进入对应页面。
 - **查字段或报错**：用[条目类型与字段速查](ReferenceFields.md)、[原版 core id 速查](CoreIds.md)与[调试与常见错误](Debugging.md)。
-- **查游戏机制**：从[机制界面](Mechanics.md)按系统进入；**让 AI Agent 协助开发**直接从 [AI Agent 界面](AgentSupport.md)复制提示词并跳到常规模组开发页面。
+- **查游戏机制**：从[机制界面](Mechanics.md)按系统、分类、细分机制进入；**让 AI Agent 协助开发**直接从 [AI Agent 界面](AgentSupport.md)复制提示词并跳到常规模组开发页面。
 - 每个页面顶部都有“本页目录”，可以跳转到该页的二、三级标题；页面底部提供上一篇、下一篇与同组条目。
 
 ## 推荐学习路径
@@ -108,18 +108,38 @@
 
 ### 机制
 
-机制专题按**系统**聚合在[机制界面](Mechanics.md)：当前共 10 个系统、14 篇机制专题。页面只说明机制结果、数值口径与模组可见效果，不列出反编译源码、内部函数或逐脚本条目。
+机制按**系统 → 分类 → 细分机制**聚合在[机制界面](Mechanics.md)：当前共 30 个系统、165 个细分机制与 14 篇机制专题。公开页面只说明机制结果、数值口径与模组可见效果，不列出反编译源码、内部函数或逐脚本条目。
 
-- [1. 装甲与防护](Mechanics.md#system-1)：[护甲、复合装甲与附加板](ArmorCompositePlate.md)、[装甲与弹道结算逻辑](ArmorBallistics.md)
-- [2. 武器、火控与供弹](Mechanics.md#system-2)：[武器、装填与火控逻辑](WeaponFireControl.md)
-- [3. 动力、传动与电力](Mechanics.md#system-3)：[动力、传动与机动逻辑](MobilityPowertrain.md)、[电力、蓄电池与辅助动力](ElectricalPowerSystem.md)
-- [4. 散热与热管理](Mechanics.md#system-4)：[散热、液冷回路与热管理](CoolingThermalManagement.md)
-- [5. 乘员与车内系统](Mechanics.md#system-5)：[乘员、车组与战伤救护](CrewStationsCasualtyCare.md)
-- [6. 世界地图与场景](Mechanics.md#system-6)：[地图与布局](MapAuthoring.md)
-- [7. 生涯与企业经营](Mechanics.md#system-7)：[生涯、科技树与经济](CareerResearchEconomy.md)、[生产、合同与市场经营](ProductionContractsMarket.md)、[试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)
-- [8. 营区与人员生活](Mechanics.md#system-8)：[员工、军营与医疗](WorkforceCampMedical.md)
-- [9. 音频与语音](Mechanics.md#system-9)：[视觉、音频与本地内容](VisualsAudioLocale.md)
-- [10. 资源与开发工具](Mechanics.md#system-10)：[资源与模型规范](AssetsAndResources.md)
+- [1. 军械库与枪械工坊](Mechanics.md#system-1)：分类：枪械设计与装配、供弹与枪管工具、展示与试射
+- [2. 装甲与防护](Mechanics.md#system-2)：分类：装甲材料与结构、反应装甲、主动防护系统；专题：[护甲、复合装甲与附加板](ArmorCompositePlate.md)、[装甲与弹道结算逻辑](ArmorBallistics.md)
+- [3. 车体结构、模型与附件](Mechanics.md#system-3)：分类：结构与装配、外部附件与装饰、外观与内部、模型与资源
+- [4. 武器、火控与供弹](Mechanics.md#system-4)：分类：主炮与炮塔、自动炮与机枪、供弹系统、弹药与发射、火控与观瞄；专题：[武器、装填与火控逻辑](WeaponFireControl.md)
+- [5. 动力、传动与电力](Mechanics.md#system-5)：分类：动力总成、传动系统、车载电网、照明与信号；专题：[动力、传动与机动逻辑](MobilityPowertrain.md)、[电力、蓄电池与辅助动力](ElectricalPowerSystem.md)
+- [6. 行走与悬挂](Mechanics.md#system-6)：分类：车架与悬挂、履带与车轮、行驶与接地
+- [7. 散热与热管理](Mechanics.md#system-7)：分类：热网络与求解、热系统硬件、热系统控制；专题：[散热、液冷回路与热管理](CoolingThermalManagement.md)
+- [8. 乘员与车内系统](Mechanics.md#system-8)：分类：车组管理、驾驶舱、车内安全与救护；专题：[乘员、车组与战伤救护](CrewStationsCasualtyCare.md)
+- [9. 载具模拟、损伤与平衡](Mechanics.md#system-9)：分类：综合模拟、损伤系统
+- [10. 载具设计工作台](Mechanics.md#system-10)：分类：编辑框架与部件库、载具结构与防护表单、武器与供弹表单、动力行走与热控表单、乘员内饰与外观表单
+- [11. 工程分析与 Pro 建模](Mechanics.md#system-11)：分类：工程分析、Pro 建模
+- [12. 蓝图分享与工坊仓储](Mechanics.md#system-12)：分类：蓝图分享、工坊仓储与恢复
+- [13. 航空系统](Mechanics.md#system-13)：分类：飞行控制与仪表、机体结构与动力、挂载与武器、航空工坊与试验
+- [14. 舰船与港口](Mechanics.md#system-14)：分类：舰船设计、港口与海域
+- [15. 战斗与战术](Mechanics.md#system-15)：分类：战术 AI 与指挥、遭遇战与部署、战斗界面与记录
+- [16. 试验场与测试设备](Mechanics.md#system-16)：分类：靶场与训练、试验与诊断、驾驶与观察设备
+- [17. 天气、气候与植被](Mechanics.md#system-17)：分类：气候系统、地表与植被
+- [18. 战斗特效与弹道表现](Mechanics.md#system-18)：分类：弹道与抛射、烟尘与火焰、反馈与资源
+- [19. 世界地图与场景](Mechanics.md#system-19)：分类：地图框架与路网、区域地图；专题：[地图与布局](MapAuthoring.md)
+- [20. 生涯与企业经营](Mechanics.md#system-20)：分类：企业治理、研发与产业、生产与经营；专题：[生涯、科技树与经济](CareerResearchEconomy.md)、[生产、合同与市场经营](ProductionContractsMarket.md)、[试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)
+- [21. 营区与人员生活](Mechanics.md#system-21)：分类：营区日常、人员外观与工坊；专题：[员工、军营与医疗](WorkforceCampMedical.md)
+- [22. 乘员装备与野战](Mechanics.md#system-22)：分类：乘员管理与装备、野战与医疗
+- [23. 展会与展示空间](Mechanics.md#system-23)：分类：展会运行、军械展厅、展示与整备空间
+- [24. 音频与语音](Mechanics.md#system-24)：分类：载具与战斗音频、乘员语音、环境音频；专题：[视觉、音频与本地内容](VisualsAudioLocale.md)
+- [25. 界面与平台](Mechanics.md#system-25)：分类：战斗 HUD 与仪表、菜单与流程界面、主题、皮肤与平台
+- [26. 网络与联机](Mechanics.md#system-26)：分类：发现与目录、协议与传输、大厅与对战
+- [27. 模组与数据扩展](Mechanics.md#system-27)：分类：模组包与契约、模组运行时、模组战场与模板
+- [28. 性能优化](Mechanics.md#system-28)：分类：预算与追踪、批处理作业
+- [29. 资源与开发工具](Mechanics.md#system-29)：分类：资源数据、开发工具；专题：[资源与模型规范](AssetsAndResources.md)
+- [30. 游戏入口与主控](Mechanics.md#system-30)：分类：启动入口
 
 ### 参考与排错
 

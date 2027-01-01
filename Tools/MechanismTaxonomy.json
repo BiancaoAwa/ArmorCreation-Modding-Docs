@@ -1,0 +1,744 @@
+{
+  "systems": [
+    {
+      "system": "军械库与枪械工坊",
+      "categories": [
+        {
+          "category": "枪械设计与装配",
+          "subcategories": [
+            "枪械工作台"
+          ]
+        },
+        {
+          "category": "供弹与枪管工具",
+          "subcategories": [
+            "供弹工作台",
+            "枪管与部件"
+          ]
+        },
+        {
+          "category": "展示与试射",
+          "subcategories": [
+            "产品与规格"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "装甲与防护",
+      "categories": [
+        {
+          "category": "装甲材料与结构",
+          "subcategories": [
+            "装甲板与材料",
+            "碰撞与磨损"
+          ]
+        },
+        {
+          "category": "反应装甲",
+          "subcategories": [
+            "反应装甲组件"
+          ]
+        },
+        {
+          "category": "主动防护系统",
+          "subcategories": [
+            "APS 目录与系统"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "车体结构、模型与附件",
+      "categories": [
+        {
+          "category": "结构与装配",
+          "subcategories": [
+            "附加结构",
+            "附件树与吸附",
+            "总体设计"
+          ]
+        },
+        {
+          "category": "外部附件与装饰",
+          "subcategories": [
+            "附件与装饰"
+          ]
+        },
+        {
+          "category": "外观与内部",
+          "subcategories": [
+            "涂装",
+            "车内布置"
+          ]
+        },
+        {
+          "category": "模型与资源",
+          "subcategories": [
+            "模型与几何",
+            "资源与批次"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "武器、火控与供弹",
+      "categories": [
+        {
+          "category": "主炮与炮塔",
+          "subcategories": [
+            "炮塔与炮盾",
+            "炮膛与炮管"
+          ]
+        },
+        {
+          "category": "自动炮与机枪",
+          "subcategories": [
+            "自动炮",
+            "机枪"
+          ]
+        },
+        {
+          "category": "供弹系统",
+          "subcategories": [
+            "供弹机构"
+          ]
+        },
+        {
+          "category": "弹药与发射",
+          "subcategories": [
+            "弹药与战斗部",
+            "抛壳系统"
+          ]
+        },
+        {
+          "category": "火控与观瞄",
+          "subcategories": [
+            "火控与瞄具",
+            "制导武器",
+            "烟幕释放"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "动力、传动与电力",
+      "categories": [
+        {
+          "category": "动力总成",
+          "subcategories": [
+            "发动机与排气"
+          ]
+        },
+        {
+          "category": "传动系统",
+          "subcategories": [
+            "传动总装与方案",
+            "传动部件与适配"
+          ]
+        },
+        {
+          "category": "车载电网",
+          "subcategories": [
+            "电网与系统",
+            "电源与部件"
+          ]
+        },
+        {
+          "category": "照明与信号",
+          "subcategories": [
+            "灯光与照明"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "行走与悬挂",
+      "categories": [
+        {
+          "category": "车架与悬挂",
+          "subcategories": [
+            "车架套件与挂点",
+            "悬挂组件"
+          ]
+        },
+        {
+          "category": "履带与车轮",
+          "subcategories": [
+            "履带系统",
+            "车轮与布局"
+          ]
+        },
+        {
+          "category": "行驶与接地",
+          "subcategories": [
+            "行驶运动"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "散热与热管理",
+      "categories": [
+        {
+          "category": "热网络与求解",
+          "subcategories": [
+            "热网络与方案"
+          ]
+        },
+        {
+          "category": "热系统硬件",
+          "subcategories": [
+            "散热硬件"
+          ]
+        },
+        {
+          "category": "热系统控制",
+          "subcategories": [
+            "通风与维护"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "乘员与车内系统",
+      "categories": [
+        {
+          "category": "车组管理",
+          "subcategories": [
+            "乘员系统",
+            "乘员空间与体格"
+          ]
+        },
+        {
+          "category": "驾驶舱",
+          "subcategories": [
+            "座舱与车窗",
+            "驾驶舱设备与布局"
+          ]
+        },
+        {
+          "category": "车内安全与救护",
+          "subcategories": [
+            "车内布置与急救"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "载具模拟、损伤与平衡",
+      "categories": [
+        {
+          "category": "综合模拟",
+          "subcategories": [
+            "仿真与观察",
+            "性能与平衡"
+          ]
+        },
+        {
+          "category": "损伤系统",
+          "subcategories": [
+            "损伤与爆炸"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "载具设计工作台",
+      "categories": [
+        {
+          "category": "编辑框架与部件库",
+          "subcategories": [
+            "编辑器框架",
+            "部件面板"
+          ]
+        },
+        {
+          "category": "载具结构与防护表单",
+          "subcategories": [
+            "车体结构",
+            "装甲与防护"
+          ]
+        },
+        {
+          "category": "武器与供弹表单",
+          "subcategories": [
+            "武器与炮塔",
+            "烟幕与抛壳"
+          ]
+        },
+        {
+          "category": "动力行走与热控表单",
+          "subcategories": [
+            "动力传动",
+            "悬挂履带",
+            "散热热管理"
+          ]
+        },
+        {
+          "category": "乘员内饰与外观表单",
+          "subcategories": [
+            "乘员与内饰",
+            "外观与灯光"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "工程分析与 Pro 建模",
+      "categories": [
+        {
+          "category": "工程分析",
+          "subcategories": [
+            "工程分析工具",
+            "部件转换"
+          ]
+        },
+        {
+          "category": "Pro 建模",
+          "subcategories": [
+            "建模操作",
+            "选择与历史",
+            "读取与视图"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "蓝图分享与工坊仓储",
+      "categories": [
+        {
+          "category": "蓝图分享",
+          "subcategories": [
+            "分享文件",
+            "分享卡片与缩略图"
+          ]
+        },
+        {
+          "category": "工坊仓储与恢复",
+          "subcategories": [
+            "工坊存储",
+            "工坊恢复"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "航空系统",
+      "categories": [
+        {
+          "category": "飞行控制与仪表",
+          "subcategories": [
+            "飞行控制",
+            "仪表与遥测"
+          ]
+        },
+        {
+          "category": "机体结构与动力",
+          "subcategories": [
+            "气动结构",
+            "动力与旋翼"
+          ]
+        },
+        {
+          "category": "挂载与武器",
+          "subcategories": [
+            "挂载管理",
+            "武器与视觉"
+          ]
+        },
+        {
+          "category": "航空工坊与试验",
+          "subcategories": [
+            "模型与检查",
+            "机库与工坊"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "舰船与港口",
+      "categories": [
+        {
+          "category": "舰船设计",
+          "subcategories": [
+            "总体设计",
+            "内部空间"
+          ]
+        },
+        {
+          "category": "港口与海域",
+          "subcategories": [
+            "港口地图",
+            "试航与表现"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "战斗与战术",
+      "categories": [
+        {
+          "category": "战术 AI 与指挥",
+          "subcategories": [
+            "指挥与决策",
+            "感知与火力控制",
+            "检查器"
+          ]
+        },
+        {
+          "category": "遭遇战与部署",
+          "subcategories": [
+            "战斗定义",
+            "乘员安全与指令"
+          ]
+        },
+        {
+          "category": "战斗界面与记录",
+          "subcategories": [
+            "界面与反馈",
+            "记录与观察"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "试验场与测试设备",
+      "categories": [
+        {
+          "category": "靶场与训练",
+          "subcategories": [
+            "靶场设施",
+            "驾驶训练",
+            "空地训练",
+            "观瞄与仪器"
+          ]
+        },
+        {
+          "category": "试验与诊断",
+          "subcategories": [
+            "装甲试验",
+            "状态与损伤"
+          ]
+        },
+        {
+          "category": "驾驶与观察设备",
+          "subcategories": [
+            "面板与视角"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "天气、气候与植被",
+      "categories": [
+        {
+          "category": "气候系统",
+          "subcategories": [
+            "气候模型",
+            "天气与气候面板"
+          ]
+        },
+        {
+          "category": "地表与植被",
+          "subcategories": [
+            "地貌与地平线",
+            "植被"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "战斗特效与弹道表现",
+      "categories": [
+        {
+          "category": "弹道与抛射",
+          "subcategories": [
+            "抛射与散射",
+            "弹着与弹坑"
+          ]
+        },
+        {
+          "category": "烟尘与火焰",
+          "subcategories": [
+            "烟尘与排气",
+            "火焰与爆炸"
+          ]
+        },
+        {
+          "category": "反馈与资源",
+          "subcategories": [
+            "反馈与镜头",
+            "特效资源管理"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "世界地图与场景",
+      "categories": [
+        {
+          "category": "地图框架与路网",
+          "subcategories": [
+            "战场与路网",
+            "试验地图工具"
+          ]
+        },
+        {
+          "category": "区域地图",
+          "subcategories": [
+            "边境城镇",
+            "灰湾街区",
+            "军用机场",
+            "试验场",
+            "破碎前线",
+            "冬季林地",
+            "展会建筑"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "生涯与企业经营",
+      "categories": [
+        {
+          "category": "企业治理",
+          "subcategories": [
+            "公司架构与规则",
+            "人力与岗位"
+          ]
+        },
+        {
+          "category": "研发与产业",
+          "subcategories": [
+            "科技研发",
+            "采购与市场"
+          ]
+        },
+        {
+          "category": "生产与经营",
+          "subcategories": [
+            "工厂与工单",
+            "试验与竞赛"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "营区与人员生活",
+      "categories": [
+        {
+          "category": "营区日常",
+          "subcategories": [
+            "营区总控与日程",
+            "营区场景与角色"
+          ]
+        },
+        {
+          "category": "人员外观与工坊",
+          "subcategories": [
+            "服装与试衣",
+            "造型与表演",
+            "纪念与铭文"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "乘员装备与野战",
+      "categories": [
+        {
+          "category": "乘员管理与装备",
+          "subcategories": [
+            "人员名册",
+            "装备与装具",
+            "出击与通信"
+          ]
+        },
+        {
+          "category": "野战与医疗",
+          "subcategories": [
+            "野战行动",
+            "医疗照护"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "展会与展示空间",
+      "categories": [
+        {
+          "category": "展会运行",
+          "subcategories": [
+            "展示与交换",
+            "展会驱动"
+          ]
+        },
+        {
+          "category": "军械展厅",
+          "subcategories": [
+            "展厅装配与布局",
+            "展厅演出与导播"
+          ]
+        },
+        {
+          "category": "展示与整备空间",
+          "subcategories": [
+            "展厅与整备",
+            "机库界面"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "音频与语音",
+      "categories": [
+        {
+          "category": "载具与战斗音频",
+          "subcategories": [
+            "引擎与车辆循环",
+            "枪炮与战斗音效"
+          ]
+        },
+        {
+          "category": "乘员语音",
+          "subcategories": [
+            "通用与英语乘员",
+            "日语语音",
+            "俄语语音"
+          ]
+        },
+        {
+          "category": "环境音频",
+          "subcategories": [
+            "雨声音频"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "界面与平台",
+      "categories": [
+        {
+          "category": "战斗 HUD 与仪表",
+          "subcategories": [
+            "HUD 组件",
+            "桌面 HUD",
+            "移动 HUD"
+          ]
+        },
+        {
+          "category": "菜单与流程界面",
+          "subcategories": [
+            "主菜单与启动",
+            "设置与偏好"
+          ]
+        },
+        {
+          "category": "主题、皮肤与平台",
+          "subcategories": [
+            "主题与皮肤",
+            "平台兼容"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "网络与联机",
+      "categories": [
+        {
+          "category": "发现与目录",
+          "subcategories": [
+            "服务器发现"
+          ]
+        },
+        {
+          "category": "协议与传输",
+          "subcategories": [
+            "协议与内容签名",
+            "传输与队列"
+          ]
+        },
+        {
+          "category": "大厅与对战",
+          "subcategories": [
+            "大厅与聊天",
+            "同步与观战"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "模组与数据扩展",
+      "categories": [
+        {
+          "category": "模组包与契约",
+          "subcategories": [
+            "包格式"
+          ]
+        },
+        {
+          "category": "模组运行时",
+          "subcategories": [
+            "运行时与目录",
+            "存档兼容"
+          ]
+        },
+        {
+          "category": "模组战场与模板",
+          "subcategories": [
+            "模组战场",
+            "模板"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "性能优化",
+      "categories": [
+        {
+          "category": "预算与追踪",
+          "subcategories": [
+            "战斗预算",
+            "运行诊断"
+          ]
+        },
+        {
+          "category": "批处理作业",
+          "subcategories": [
+            "命中计算",
+            "齐射计算"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "资源与开发工具",
+      "categories": [
+        {
+          "category": "资源数据",
+          "subcategories": [
+            "乘员套件"
+          ]
+        },
+        {
+          "category": "开发工具",
+          "subcategories": [
+            "目录生成"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "游戏入口与主控",
+      "categories": [
+        {
+          "category": "启动入口",
+          "subcategories": [
+            "主循环"
+          ]
+        }
+      ]
+    }
+  ]
+}
