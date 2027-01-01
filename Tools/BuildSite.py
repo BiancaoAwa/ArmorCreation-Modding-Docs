@@ -112,7 +112,7 @@ NAV_GROUPS = [
     (
         "机制",
         [
-            page("Mechanics", "机制界面", "按 30 个系统、165 个子分类聚合全部机制专题与 651 条反编译脚本条目。"),
+            page("Mechanics", "机制界面", "按系统聚合机制专题文档，说明机制结果、数值口径与模组可见效果。"),
             branch(
                 "装甲与防护",
                 [
@@ -229,25 +229,6 @@ for _group_title, _nodes in NAV_GROUPS:
     _collect_pages(_group_title, _nodes, [])
 
 BASE_PAGE_COUNT = len(PAGES)
-SCRIPT_ENTRIES = []
-SCRIPT_PAGE_NAMES = set()
-_script_manifest = ROOT / "Tools" / "ScriptCatalog.json"
-if _script_manifest.exists():
-    _manifest_data = json.loads(_script_manifest.read_text(encoding="utf-8"))
-    SCRIPT_ENTRIES = _manifest_data.get("entries", [])
-    for _entry in SCRIPT_ENTRIES:
-        _name = _entry["page"]
-        if _name in PAGE_META:
-            raise RuntimeError(f"Script page collides with a regular page: {_name}")
-        SCRIPT_PAGE_NAMES.add(_name)
-        PAGES.append(_name)
-        PAGE_META[_name] = {
-            "group": "机制",
-            "path": [_entry["system"], _entry["category"], _entry["subcategory"]],
-            "title": _entry["title"],
-            "desc": f"{_entry['source']}（{_entry['system']} / {_entry['category']} / {_entry['subcategory']}）",
-        }
-
 _search_keywords_path = ROOT / "Tools" / "SearchKeywords.json"
 CURATED_KEYWORDS = (
     json.loads(_search_keywords_path.read_text(encoding="utf-8"))
@@ -269,28 +250,10 @@ def _dedupe_keywords(words: list[str]) -> list[str]:
 
 
 PAGE_KEYWORDS: dict[str, list[str]] = {}
-for _name in PAGES[:BASE_PAGE_COUNT]:
+for _name in PAGES:
     if _name not in CURATED_KEYWORDS:
         raise RuntimeError(f"Missing curated keywords for page: {_name}")
     PAGE_KEYWORDS[_name] = _dedupe_keywords(list(CURATED_KEYWORDS[_name]))
-
-for _entry in SCRIPT_ENTRIES:
-    _fallback = [
-        _entry["source"],
-        _entry["title"],
-        _entry["system"],
-        _entry["category"],
-        _entry["subcategory"],
-    ]
-    PAGE_KEYWORDS[_entry["page"]] = _dedupe_keywords(_entry.get("keywords") or _fallback)
-
-if SCRIPT_ENTRIES and "Mechanics" in PAGE_KEYWORDS:
-    _mech_words = list(PAGE_KEYWORDS["Mechanics"])
-    for _system in _manifest_data.get("systems", []):
-        _mech_words.append(_system["system"])
-        for _category in _system.get("categories", []):
-            _mech_words.append(_category["category"])
-    PAGE_KEYWORDS["Mechanics"] = _dedupe_keywords(_mech_words)
 
 GROUP_IDS = {group: f"group-{index}" for index, (group, _) in enumerate(NAV_GROUPS)}
 NAV_GROUP_MAP = {group: nodes for group, nodes in NAV_GROUPS}
@@ -752,12 +715,8 @@ def build() -> None:
         body, md = convert_markdown(markdown_text, f"docs/{name}.md", out_rel)
         toc = toc_html(md.toc_tokens)
         idx = PAGES.index(name)
-        if name in SCRIPT_PAGE_NAMES:
-            prev_item = None
-            next_item = None
-        else:
-            prev_item = (PAGES[idx - 1], PAGE_META[PAGES[idx - 1]]["title"]) if idx > 0 else None
-            next_item = (PAGES[idx + 1], PAGE_META[PAGES[idx + 1]]["title"]) if idx + 1 < len(PAGES) else None
+        prev_item = (PAGES[idx - 1], PAGE_META[PAGES[idx - 1]]["title"]) if idx > 0 else None
+        next_item = (PAGES[idx + 1], PAGE_META[PAGES[idx + 1]]["title"]) if idx + 1 < len(PAGES) else None
         page = shell(
             title=meta["title"],
             description=meta["desc"],
@@ -768,7 +727,7 @@ def build() -> None:
             page_title=meta["title"],
             page_group=meta["group"],
             prev_next=(prev_item, next_item),
-            updated=None if name in SCRIPT_PAGE_NAMES else last_updated(f"docs/{name}.md"),
+            updated=last_updated(f"docs/{name}.md"),
         )
         write_text(OUT / out_rel, page)
         plain = strip_html(body)
@@ -810,8 +769,6 @@ def build() -> None:
     group_sections = []
     for index, (group, nodes) in enumerate(NAV_GROUPS):
         size = count_pages(nodes)
-        if group == "机制" and SCRIPT_ENTRIES:
-            size += len(SCRIPT_ENTRIES)
         section = (
             f'<section class="index-group" id="group-{index}">'
             f'<h3><span>{html.escape(group)}</span><small>{size} 篇</small></h3>'
@@ -860,8 +817,8 @@ def build() -> None:
       <tbody>
         <tr><th>游戏版本</th><td><code>0.81.1</code></td></tr>
         <tr><th>接口</th><td>API 1 · API 2 / Lua</td></tr>
-        <tr><th>文档</th><td>{BASE_PAGE_COUNT} 篇专题 · {len(SCRIPT_ENTRIES)} 条脚本</td></tr>
-        <tr><th>脚本条目</th><td>{len(SCRIPT_ENTRIES)} 个独立页面，按系统拆解</td></tr>
+        <tr><th>文档</th><td>{BASE_PAGE_COUNT} 篇专题</td></tr>
+        <tr><th>机制</th><td>按系统聚合 14 篇机制专题</td></tr>
         <tr><th>示例包</th><td>2 套</td></tr>
         <tr><th>许可</th><td>CC BY-SA 4.0</td></tr>
       </tbody>
@@ -869,7 +826,7 @@ def build() -> None:
   </aside>
 </div>
 <section class="home-index" id="docs-index">
-  <div class="section-title"><h2>文档索引</h2><span>{BASE_PAGE_COUNT} 篇专题 · {len(SCRIPT_ENTRIES)} 条脚本条目 · {len(NAV_GROUPS)} 个分组</span></div>
+  <div class="section-title"><h2>文档索引</h2><span>{BASE_PAGE_COUNT} 篇专题 · {len(NAV_GROUPS)} 个分组</span></div>
   <div class="index-grid">{columns_html}</div>
 </section>
 <div class="home-content prose">{rest_html}</div>

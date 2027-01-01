@@ -5,3 +5,4 @@ desktop.ini
 *.bak
 site/
 __pycache__/
+Tools/ScriptCatalog.json

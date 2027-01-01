@@ -21,7 +21,7 @@
   "AgentRules": ["AI Agent 约束", "边界", "权限约束", "本地研究边界", "版本证据", "rules", "constraints"],
   "AgentWorkflow": ["AI Agent 工作流", "工作流程", "任务模板", "失败模式", "workflow", "task template"],
   "AgentExports": ["机器可读入口", "llms.txt", "llms-full.txt", "search-index.json", "AGENTS.md", "exports", "machine readable"],
-  "Mechanics": ["机制界面", "机制", "反编译脚本", "脚本条目", "系统", "分类", "子分类", "树状分类", "mechanics", "decompiled scripts", "taxonomy"],
+  "Mechanics": ["机制界面", "机制", "系统", "机制结果", "数值口径", "装甲", "武器", "动力", "散热", "乘员", "生涯", "经营", "地图", "音频", "资源", "mechanics", "systems"],
   "ArmorCompositePlate": ["护甲", "装甲", "复合装甲", "附加板", "armor", "composite", "plate", "shell_mm", "材料"],
   "ArmorBallistics": ["装甲弹道", "穿深", "等效厚度", "转正", "跳弹", "复合层", "耐久", "磨损", "反应装甲", "ballistics", "penetration", "ricochet"],
   "WeaponFireControl": ["武器", "装填", "火控", "炮族", "口径", "倍径", "弹种", "自动装填", "测距仪", "稳定器", "后坐", "散布", "weapon", "fire control", "reload"],

@@ -49,7 +49,7 @@
 ## 关键词索引与搜索
 
 - 42 个常规与专题页面的人工关键词表位于 `Tools/SearchKeywords.json`，页面名对应数组键；文档构建会检查每页是否存在关键词配置。
-- 反编译脚本条目的关键词由 `Tools/BuildScriptCatalog.py` 的 `script_keywords()` 自动生成并写入 `Tools/ScriptCatalog.json`，包含源路径、脚本名、继承类、系统/分类/子分类与预载目标；`Mechanics` 页面额外汇总全部系统与分类名称。
+- 公开站点只包含常规与机制专题页面，不包含反编译脚本、内部函数或逐脚本条目；`Mechanics` 页面按系统聚合机制专题，关键词同样在 `Tools/SearchKeywords.json` 中维护。
 - 每个页面底部渲染“关键词索引”栏，点击关键词可打开搜索并直接检索；页面 `<head>` 同时输出 `meta keywords`。
 - 站内搜索对多个以空格分隔的词做 AND 匹配，按页面标题、关键词、章节标题与正文加权排序，并在结果中展示命中的关键词与章节。
 
