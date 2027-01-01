@@ -1,0 +1,126 @@
+# 地图与布局
+
+地图用 `map` 条目声明，核心是 `map.layout` 指向的布局 JSON，以及四张必需资源：`heightfield`、`surface_mask`、`minimap`、`preview`。`model` 可选，用于生成 `props`。
+
+## map 条目
+
+```json
+{
+  "type": "map",
+  "id": "biancao.example:test_field",
+  "op": "add",
+  "data": {
+    "name": "示例战术地图",
+    "layout": "maps/test_field.layout.json",
+    "heightfield": "maps/test_field_height.png",
+    "surface_mask": "maps/test_field_surface.png",
+    "minimap": "maps/test_field_minimap.png",
+    "preview": "maps/test_field_preview.png",
+    "model": "models/prop.glb"
+  }
+}
+```
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `name` | 是 | 地图显示名 |
+| `layout` | 是 | 布局 JSON 路径，必须 `.json` |
+| `heightfield` | 是 | 高度图；红色通道 × `relief_m` 得到地形高度 |
+| `surface_mask` | 是 | 地表/地形贴图 |
+| `minimap` | 是 | 小地图图片 |
+| `preview` | 是 | 预览图片 |
+| `model` | 否 | `props` 的实例模型；写了就必须是包内真实存在的 `glb/gltf` |
+
+所有资源都必须是包内相对路径，图片扩展名为 `png/jpg/webp`，并通过安全路径检查。示例里的文件名是占位，实际文件必须存在。
+
+## layout JSON 完整示例
+
+`maps/test_field.layout.json`：
+
+```json
+{
+  "size_m": 1000,
+  "relief_m": 25,
+  "nodes": [
+    [-400, -300], [0, -300], [400, -300],
+    [-400, 0],    [0, 0],    [400, 0],
+    [-400, 300],  [0, 300],  [400, 300]
+  ],
+  "roads": [
+    [0, 1, 12], [1, 2, 12],
+    [3, 4, 12], [4, 5, 12],
+    [6, 7, 12], [7, 8, 12],
+    [0, 3, 10], [3, 6, 10],
+    [1, 4, 10], [4, 7, 10],
+    [2, 5, 10], [5, 8, 10]
+  ],
+  "spawns": [[-420, 0], [420, 0]],
+  "objective": [0, 0, 80],
+  "buildings": [
+    [-100, -150, 20, 8, 30],
+    [100, 150, 25, 6, 20]
+  ],
+  "props": [
+    [-250, -250],
+    [250, 250]
+  ]
+}
+```
+
+## 布局字段规则
+
+| 字段 | 规则 |
+| --- | --- |
+| `size_m` | 地图边长，`50~4096` m |
+| `relief_m` | 高差，有限数，默认 `0` |
+| `nodes` | 路网节点 `[[x,z], ...]`，2~4096 个；`x`、`z` 的绝对值 ≤ `size_m/2` |
+| `roads` | `[[a,b,width], ...]`，≤8192 条；`a`、`b` 是 `nodes` 下标整数且不相等；`width >0` |
+| `spawns` | 恰好 2 个 `[x,z]`，都在地图内且两点不重合 |
+| `objective` | 恰好 3 个数字 `[x,z,radius]`，`radius >0`；不做地图坐标范围校验 |
+| `buildings` | `[[x,z,w,h,d], ...]`，≤512 个；坐标在地图内；`w`、`h`、`d` 均为正 |
+| `props` | `[[x,z], ...]`，≤512 个；坐标在地图内；需同时配置 `map.model` 才会生成 |
+
+- 地图坐标范围是 `[-size_m/2, size_m/2]`；`roads` 与 `objective` 不参与该坐标范围校验。
+- `roads` 连接 `nodes` 形成 `AStar3D` 路网；`width` 是该边宽度。
+- `buildings` 每个元素包含 5 个数：`x, z, w, h, d`，不要把 5 个数漏写成 4 个。
+- `props` 每个元素是 `[x,z]` 两个数；没有 `map.model` 时不会生成实例。
+- 地图注册进 `Protocol.MAPS` 与地图选择列表。
+
+## 资源准备
+
+- `heightfield`：允许 `png/jpg/webp`；红色通道乘以 `relief_m` 作为地形高度。`relief_m` 为 0 时地形高度不变化。
+- `surface_mask`：作为地形贴图使用，建议与布局尺寸一致。
+- `minimap`、`preview`：用于界面展示的图片。
+- `model`：`props` 的实例模型；API 2 模型加载规则同样适用：`glb/gltf`、PackedScene、1~256 个非空 `MeshInstance3D`、外部 `uri` 内嵌 `data:`。
+- 资源字段都是包内相对路径；不要写绝对路径、`..` 或包外路径。
+
+## 常见错误
+
+| 错误 | 原因 | 修正 |
+| --- | --- | --- |
+| `地图缺少 layout` | `map.layout` 未写或为空 | 补 `layout` 字段 |
+| `地图布局应为 JSON` | `layout` 扩展名不是 `.json` | 改成 `.json` 路径 |
+| `地图资源超出预算 xxx` | 资源超过大小限制 | 压缩图片/模型或简化地图 |
+| `坐标不在地图内 xxx` | `nodes`、`spawns`、`buildings`、`props` 超出 `size_m/2` | 按范围重新计算坐标 |
+| `地图边长范围 50–4096 m` | `size_m` 越界 | 调整到 50~4096 m |
+| `资源缺失` | 高度图/贴图/预览图/模型文件不存在 | 补齐文件并检查相对路径 |
+
+## 设计检查清单
+
+- [ ] `size_m` 在 50~4096 m
+- [ ] `nodes` 至少 2 个，坐标绝对值 ≤ `size_m/2`
+- [ ] 每条 `roads` 的 `a`/`b` 都是有效 `nodes` 下标且不相等，`width >0`
+- [ ] `spawns` 恰好 2 个、都在地图内、不重合
+- [ ] `objective` 恰好 3 个数，`radius >0`
+- [ ] `buildings` 坐标在地图内、尺寸均为正
+- [ ] `props` 有对应 `map.model`，且模型文件存在
+- [ ] 五个必需资源文件都存在、路径安全
+- [ ] 地图 ID 属于本包命名空间
+
+## 测试
+
+1. 把地图包安装并启用，重启游戏。
+2. 在 **MOD 管理器 → 开发者** 确认 `errors` 无地图相关报错。
+3. 进入地图选择列表，确认地图名称与预览出现。
+4. 加载地图，检查出生点、目标点、道路连接、建筑与 `props` 位置。
+5. 若地形高度异常，检查 `heightfield` 红色通道与 `relief_m`；若 `props` 不出现，检查 `map.model` 是否存在。

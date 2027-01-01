@@ -93,6 +93,8 @@ API 1 的 `missile` 其余字段一律报“需要 API 2”；API 2 的 `device`
 
 ## 地图 map
 
+完整创建流程、布局示例与排错见[地图与布局](map-authoring.md)。
+
 `map` 的 `layout`、`heightfield`、`surface_mask`、`minimap`、`preview` 五项必填；`layout` 必须是 `.json` 并满足：
 
 | 字段 | 规则 |

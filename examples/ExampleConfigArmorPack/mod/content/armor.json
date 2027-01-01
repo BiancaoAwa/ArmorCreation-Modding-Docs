@@ -1,0 +1,28 @@
+[
+  {
+    "type": "armor",
+    "id": "biancao.armorpack:duplex_steel",
+    "op": "add",
+    "data": {
+      "base": "core:rolled",
+      "name": "双相钢示例",
+      "color": "#7f8b86",
+      "density_kg_m3": 7850,
+      "protection": [1.08, 1.02, 1.06],
+      "durability": { "setting": "durability_mul" }
+    }
+  },
+  {
+    "type": "armor",
+    "id": "biancao.armorpack:cermet",
+    "op": "add",
+    "data": {
+      "base": "core:ceramic",
+      "name": "金属陶瓷示例",
+      "color": "#6f7378",
+      "density_kg_m3": 6200,
+      "protection": [1.32, 0.86, 0.62],
+      "durability": 0.7
+    }
+  }
+]

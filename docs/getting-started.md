@@ -146,8 +146,10 @@ python modkit.py pack  biancao.example\mod --out biancao.example\dist
 
 ## 下一步
 
+- 跟一遍完整项目：[完整实战](walkthrough.md)
 - 查清单全部字段：[mod.json 清单](manifest.md)
 - 查条目操作与跨包规则：[内容条目](content.md)
 - 做材料、复合装甲与附加板：[护甲、复合装甲与附加板](armor-composite-plate.md)
 - 直接套用常见做法：[常见做法](recipes.md)
 - 查全部字段：[条目类型与字段速查](reference-fields.md)
+- 做地图或视觉/音频内容：[地图与布局](map-authoring.md)、[视觉、音频与本地内容](visuals-audio-locale.md)

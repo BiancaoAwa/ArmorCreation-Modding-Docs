@@ -1,0 +1,11 @@
+{
+  "type": "plate",
+  "id": "biancao.armorpack:duplex_plate",
+  "op": "add",
+  "data": {
+    "name": "双相钢附加板",
+    "width_m": 1.8,
+    "height_m": 1.4,
+    "thickness_mm": 25
+  }
+}
