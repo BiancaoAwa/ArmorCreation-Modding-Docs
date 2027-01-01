@@ -2,6 +2,9 @@
 
 ## 2027-01-02
 
+- 新增[生涯、科技树与经济](docs/CareerResearchEconomy.md)：说明每日 8 时段、企业 5 级声望门槛与晋升奖励、四种经营规则预设及各项倍率实际作用、6 时代 / 7 分支 / 76 个科技组节点与两层研发（科技组 + 可研发型号）、型号费用换算与固定覆盖价、初始技术档位、`research`/`economy` 模组条目的真实作用边界，以及战斗、试验、产品/改型奖励数值；同步接入站点“内容专题”导航、[文档目录](docs/Directory.md)与 README。
+- 扩写[原版 core id 速查](docs/CoreIds.md)的科技节点表：补全 76 个原版 `research` 节点的 id、名称、时代、栏位、研发点/资金基准与组前置，并按 H/P/W/A/D/G/F 七分支分组说明。
+- 修正 `economy.order_factor` 说明：它只作用于订单/采购合同里客户支付的金额，不是企业采购支出；同时明确 `research` 模组条目只新增科技树组节点，不生成可研发型号，也不构成模组装备的研发门槛。同步更新[内容条目](docs/Content.md)、[条目类型与字段速查](docs/ReferenceFields.md)与[常见问题](docs/Faq.md)。
 - 新增[游戏更新日志](docs/GameChangelog.md)：按版本记录 `0.81.0`、`0.80.0`、`0.76.0`、`0.72.10`、`0.72.7` 的游戏内容变化与模组接口 / API 变化，汇总主要弃用节点及 `0.81.0` 是否仍提供支持；接入站点导航“参考与排错”、[文档目录](docs/Directory.md)与 README。
 - 调整可用与弃用内容的表述方式：可用内容改为正常描述，不再加“当前支持/部分支持/仅官方”等状态标签；不可用或弃用内容统一注明弃用时间与 `0.81.0` 是否仍提供支持。同步更新[条目类型与字段速查](docs/ReferenceFields.md)（改为“使用范围速查”）、[动力、传动与机动逻辑](docs/MobilityPowertrain.md)、[武器、装填与火控逻辑](docs/WeaponFireControl.md)、[护甲、复合装甲与附加板](docs/ArmorCompositePlate.md)、[兼容性与版本边界](docs/Compatibility.md)、[视觉、音频与本地内容](docs/VisualsAudioLocale.md)、[内容条目](docs/Content.md)、[常见问题](docs/Faq.md)、[术语表](docs/Glossary.md)、[文档目录](docs/Directory.md)与 README。
 - 修复若干页内锚点：为“按 API 分组”“使用范围速查”“全部类型与字段类型”及迁移速查标题补充显式 id，消除构建后 TOC 与页内链接的失效锚点。

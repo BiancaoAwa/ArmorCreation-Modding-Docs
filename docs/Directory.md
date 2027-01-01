@@ -20,7 +20,8 @@
 5. [装甲与弹道结算逻辑](ArmorBallistics.md)：理解穿深、等效厚度、跳弹、复合层、磨损与材料系数如何参与结算。
 6. [武器、装填与火控逻辑](WeaponFireControl.md)：理解炮族、口径倍径、弹种、装填、测距与稳定器如何决定实际射速和命中表现。
 7. [动力、传动与机动逻辑](MobilityPowertrain.md)：理解发动机/多机功率、散热油耗、变速箱与主减速比、牵引转向、悬挂与履带接地如何决定机动表现。
-8. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
+8. [生涯、科技树与经济](CareerResearchEconomy.md)：理解每日时段、经营规则、科技组与型号研发费用，以及 `research`/`economy` 条目的作用边界。
+9. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
 
 ### 路径 B：数据包进阶与跨模组协作
 
@@ -85,6 +86,7 @@
 | [装甲与弹道结算逻辑](ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
 | [武器、装填与火控逻辑](WeaponFireControl.md) | 炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布 |
 | [动力、传动与机动逻辑](MobilityPowertrain.md) | 发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地 |
+| [生涯、科技树与经济](CareerResearchEconomy.md) | 每日时段、企业等级、经营规则预设、科技节点与型号研发费用、`research`/`economy` 条目与奖励结算 |
 | [常见做法](Recipes.md) | 新增材料、引用外部材料、150 mm 上限复合结构、附加板、跨包补丁、模板与可调配置 |
 | [地图与布局](MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则与排错 |
 | [视觉、音频与本地内容](VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 规则 |
@@ -139,6 +141,7 @@
 | 调装甲数值或解释击穿、跳弹、磨损现象 | [装甲与弹道结算逻辑](ArmorBallistics.md) | [护甲、复合装甲与附加板](ArmorCompositePlate.md)、[Recipes](Recipes.md) |
 | 调火炮口径/倍径或解释穿深、射速、后坐、测距与稳定器 | [武器、装填与火控逻辑](WeaponFireControl.md) | [装甲与弹道结算逻辑](ArmorBallistics.md)、[条目类型与字段速查](ReferenceFields.md)、[内容条目](Content.md) |
 | 调发动机、变速箱、履带或解释车跑不动、过热、油耗与爬坡 | [动力、传动与机动逻辑](MobilityPowertrain.md) | [内容条目](Content.md)、[条目类型与字段速查](ReferenceFields.md)、[车辆蓝图与设计码](BlueprintSharing.md) |
+| 查科技树节点、研发费用、经营预设或经济倍率 | [生涯、科技树与经济](CareerResearchEconomy.md) | [原版 core id 速查](CoreIds.md)、[条目类型与字段速查](ReferenceFields.md)、[内容条目](Content.md) |
 | 让数值随配置项变化 | [Manifest](Manifest.md) 的 `settings` | [Content](Content.md) 的配置值替换、[Recipes](Recipes.md) |
 | 跨模组引用或修改条目 | [Content](Content.md) 的跨包权限 | [Recipes](Recipes.md)、[LoadOrderAndLifecycle](LoadOrderAndLifecycle.md) |
 | 替换原版贴图或音效 | [Manifest](Manifest.md) 的 `assets_redirects` | [AssetsAndResources](AssetsAndResources.md)、[VisualsAudioLocale](VisualsAudioLocale.md) |

@@ -153,6 +153,12 @@
 **0.81.0 里哪些模组类型有额外限制？**
 `template` 只能由官方库写入，第三方只能引用；`ammo` 只覆盖机枪弹药，不能给坦克炮加弹种；`part.model` 会通过校验但运行时不用于替换外观；`missile` 在 API 1 下只支持 `base`、`name`、`mass_kg`、`speed_m_s`、`cost`，完整功能要走 API 2。完整说明见[条目类型与字段速查](ReferenceFields.md)的“使用范围速查”。
 
+**用 `research` 能给模组装备加研发门槛吗？**
+不能。原版可研发型号来自游戏内置装备表；模组新增 `research` 只会向科技树加入一个科技组节点（通常显示 `0/0`），不会生成可研发型号，也不会让其他模组条目受研发锁限制。只有需要在科技树界面留下节点记录时才写 `research`。科技树结构、76 个原版节点与研发费用见[生涯、科技树与经济](CareerResearchEconomy.md)和[原版 core id 速查](CoreIds.md#research)。
+
+**`economy.order_factor` 会降低我的采购花费吗？**
+不会。`order_factor` 乘的是订单/采购合同里客户支付给企业的金额；`cash_factor` 与 `research_factor` 乘的是战斗、试验、产品发布、里程碑等经 `Growth.amount` 结算的现金/研发点奖励，不影响声望，也不直接进入订单研发点结算。多个包的叠乘与覆盖规则见[生涯、科技树与经济](CareerResearchEconomy.md)。
+
 **“经典悬挂”“经典轮型”还能正常用吗？**
 可以。经典悬挂 T0~T2、R0~R2 与经典轮型保留在目录中可直接选用，界面会标“经典款/旧式”；它们和已弃用的旧版基础传动、旧版散热器不同，不属于拆除即退役。模组不能用 `suspension` 新增经典编号或车轮类型，详见[动力、传动与机动逻辑](MobilityPowertrain.md)。
 

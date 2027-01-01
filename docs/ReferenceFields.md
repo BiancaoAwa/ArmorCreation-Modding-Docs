@@ -41,7 +41,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 
 | 类别 | 类型/字段 | 实际作用 |
 | --- | --- | --- |
-| 数据/目录类 | `armor`、`composite`、`machine_gun`、`research`、`economy`、`livery`、`map`、`aps`、`engine`、`suspension` | 写入或扩展对应数据表、科技树、地图、涂装等；`composite` 作为车间方案受层数与 150 mm 总厚上限约束；`engine`、`suspension` 只扩展现代表 |
+| 数据/目录类 | `armor`、`composite`、`machine_gun`、`research`、`economy`、`livery`、`map`、`aps`、`engine`、`suspension` | 写入或扩展对应数据表、科技树、地图、涂装等；`composite` 作为车间方案受层数与 150 mm 总厚上限约束；`engine`、`suspension` 只扩展现代表；`research` 只新增科技组节点（无关联可研发型号）；`economy` 为全局结算倍率，作用与边界见[生涯、科技树与经济](CareerResearchEconomy.md) |
 | 编辑器预设 | `gun`、`autocannon`、`plate`、`smoke`、`hull`、`turret`、`airframe`、`wing`、`rotor`、`air_engine` | 在编辑器显示为 `MOD` 预设按钮，点击后把字段写进当前设计或当前部件；不是全局注册表，也不等同于兵工厂产品或原生总成 |
 | 本地配置 | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head` | 由对应系统读取；`crew_look.binding_version` 取 `1` 时使用官方一代骨架骨名集合，取 `2` 时使用新版骨架 |
 | 机枪弹药 | `ammo` | 只用于 `machine_gun.ammo`，不能给坦克炮、榴弹炮、机炮或导弹新增弹种 |
@@ -111,7 +111,8 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 
 ### 武器、乘员与科技
 
-- `research`：`name` ≤64 字符；`branch` 取原版科技分支代码（默认 `H`）；`era ≤5`；`requires` 只能引用存在的 `core:` 原版科技 id。
+- `research`：`name` ≤64 字符；`branch` 取原版科技分支代码（默认 `H`）；`era ≤5`（建议写 `0~5` 整数）；`requires` 只能引用存在的 `core:` 原版科技 id。模组 `research` 只新增一个科技组节点，不会生成可研发型号，也不会为其他模组条目提供研发前置。
+- `economy`：`cash_factor`、`research_factor`、`order_factor` 是非负结算倍率；`enabled: false` 时不生效。`order_factor` 作用于订单/采购合同的客户支付金额，不是采购支出；`cash_factor`/`research_factor` 只作用于 `Growth.amount` 结算项。详见[生涯、科技树与经济](CareerResearchEconomy.md)。
 - `aps`：`base`（缺省取自身去 `core:`）必须是原版 APS 原型 id；`charges` 必须是整数；`half_angle_deg` 默认 90，`>180` 报错；`charges`、`cooldown_s`、`range_m`、`half_angle_deg` 仅在原型支持时允许写。
 - `smoke`：`count` 1~16、`pattern` 0~5、`spacing_m` 0.13~0.48、`fan_deg` 0~120、`elevation_deg` -15~75、`name` ≤18 字符；缺省值取自原版发烟器默认配置。
 - `ammo`：只为 `machine_gun.ammo` 提供 `speed_m_s`/`penetration_mm`，不会影响坦克炮、导弹或已有核心弹药表；`machine_gun.ammo` 必须指向已加载的 `ammo` 完整 id。

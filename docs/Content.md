@@ -204,8 +204,8 @@
 | `engine` | 写入/替换发动机表；新增条目进入发动机选择器 | 省略 `base` 时沿用 `core:v_gas` 数据；`name` 缺省为 id | `power_kw`、`mass_kg` 覆盖对应参数 |
 | `suspension` | 写入/替换悬挂表；新增条目进入悬挂选择器 | 省略 `base` 时改用 `S06` 数据与外观模型；道路/履带分类跟随 `base` | `spring`、`damping`、`travel_m`、`mass_kg` 覆盖对应参数 |
 | `part` | 追加到装饰件/配件目录 | 省略 `base` 时沿用 `crate` 数据；`name` 缺省为 id；`size_m`、`mass_kg` 可选覆盖 | **`model` 字段会通过校验与资源检查，但 `0.81.0` 安装时未使用**；实际模型取 `base` 对应的原版装饰件，无有效 `base` 时用 `crate` |
-| `research` | 写入科技树节点 | 新节点缺省 `branch=H`、`era=0`、`lane=0`、`points=10`、`funds=0` | `requires` 只能引用 `core:` 原版科技；启用 `official.compat_pack` 时，新增节点若与已有节点同分支/时代/栏位会自动后移 `lane` |
-| `economy` | `DB.factor()` 读取系数 | `enabled` 缺省 `true`；未配置对应键时系数为 1.0 | `cash_factor`/`research_factor` 作用于职业收益，`order_factor` 作用于订单/采购费用；启用 `official.compat_pack` 时多个条目相乘，否则后加载条目覆盖前值 |
+| `research` | 写入科技树组节点 | 缺省 `branch=H`、`era=0`、`lane=0`、`points=10`、`funds=0` | `requires` 只能引用 `core:` 原版科技；新增节点只显示为 `0/0` 组节点，不生成可研发型号，也不构成模组装备的研发门槛；启用 `official.compat_pack` 时同分支/时代/栏位自动后移 `lane` |
+| `economy` | `DB.factor()` 读取全局经济倍率 | `enabled` 缺省 `true`；未配置对应键时系数为 1.0 | `cash_factor`/`research_factor` 作用于 `Growth.amount` 结算项（战斗、试验、产品、里程碑等），`order_factor` 作用于订单/采购合同的客户支付金额，不是采购支出；启用 `official.compat_pack` 时多个条目相乘，否则后加载条目覆盖前值 |
 | `livery` | 写入涂装预设表并进入涂装选择列表 | `base` 建议必写；省略时回退第一个原版预设 | 详见[视觉、音频与本地内容](VisualsAudioLocale.md#livery) |
 | `audio`、`music`、`theme`、`voice`、`crew_look`、`crew_head` | LOCAL 条目，由对应系统运行时读取 | 见字段表与专题页 | 详见[视觉、音频与本地内容](VisualsAudioLocale.md) |
 
