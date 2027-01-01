@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- 新增并细化[散热、液冷回路与热管理](docs/CoolingThermalManagement.md)（Cooling, Coolant Loops & Thermal Management）：拆解发动机产热/冷却方式（液冷、自然/强制风冷、燃机）与过热阈值；整理 10 种换热芯体、9 种风扇/集成总成、循环泵、冷却管路的参数、计算与质量/风阻/换热公式；说明车体开口与 9 类百叶/盖板、进排风匹配、污染/泥水/积雪修正、风扇增益与传动/电力驱动；给出液冷回路流量、芯体与机油/中冷换热、热平衡和设计器试算/诊断/模板/总成库；补充驾驶面板控制、热信号/残骸余热、战损漏液与检修修理；明确旧版散热器迁移及模组边界（无散热 `type`/字段，数据包不能扩展）。同步接入站点“内容专题”导航、[文档目录](docs/Directory.md)、README、[术语表](docs/Glossary.md)、[常见问题](docs/Faq.md)，并把[动力、传动与机动逻辑](docs/MobilityPowertrain.md#temperature-cooling)旧散热段改为“新热管理网络 + 纯发动机简化模型”双路径说明。
 - 更新文档基线到游戏 `0.81.1`，新增[电力、蓄电池与辅助动力](docs/ElectricalPowerSystem.md)（Electrical Power, Batteries & APU）：记录车载直流电网与 7 个电气页签、5 种蓄电池与串并联/损耗、基础发电与 3 种附属发电机、APU、牵引降压电源、低压隔离转换器、负载档案与优先级/启动门槛、电控盒修正、发电占用轴功率与热/燃油/传动联动、设计器/试车/联机控制、`device.power_spec` 校验与默认值、`ctx.power`/`ctx.online` 语义、旧 `power_module` 迁移及 F02 科技位置；同步接入站点“内容专题”导航、[文档目录](docs/Directory.md)、README 与各主题页。
 - 更新[游戏更新日志](docs/GameChangelog.md)：新增 `0.81.1` 游戏内容与模组接口变化（直流电网、电池负载、电控盒、UI、轴功率/油耗/热联动、传动油冷移除、科技与音乐、存档旧迁移；模组 API 只新增 `device.power_spec`，`electric` 设备在线判定改为电网分配比例并新增条件字段 `ctx.power`，schema 37、内容签名与联机 `service_power`/`dc` 快照），并在弃用表新增 `power_module`。
 - 更新[API 2 与 Lua](docs/Api2.md)、[API 2 实战配方](docs/Api2Recipes.md)与[条目类型与字段速查](docs/ReferenceFields.md)：补充 `device.power_spec` 字段限制/默认值/报错、`ctx` 条件字段 `ctx.power` 及 `enabled`/`online` 语义；`online` 在 `electric` 设备上按所在电网分配 `ratio > 0` 判定；同步更新[常见问题](docs/Faq.md)与[术语表](docs/Glossary.md)的电力问答与术语。

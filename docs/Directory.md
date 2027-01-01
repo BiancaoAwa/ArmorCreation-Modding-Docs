@@ -19,14 +19,15 @@
 4. [护甲、复合装甲与附加板](ArmorCompositePlate.md)：掌握最常用的三类数据条目。
 5. [装甲与弹道结算逻辑](ArmorBallistics.md)：理解穿深、等效厚度、跳弹、复合层、磨损与材料系数如何参与结算。
 6. [武器、装填与火控逻辑](WeaponFireControl.md)：理解炮族、口径倍径、弹种、装填、测距与稳定器如何决定实际射速和命中表现。
-7. [动力、传动与机动逻辑](MobilityPowertrain.md)：理解发动机/多机功率、散热油耗、变速箱与主减速比、牵引转向、悬挂与履带接地如何决定机动表现。
-8. [电力、蓄电池与辅助动力](ElectricalPowerSystem.md)：理解车载直流电网、蓄电池组、基础发电/附属发电机/APU、负载优先级与降级，以及旧供电模块迁移。
-9. [生涯、科技树与经济](CareerResearchEconomy.md)：理解每日时段、经营规则、科技组与型号研发费用，以及 `research`/`economy` 条目的作用边界。
-10. [生产、合同与市场经营](ProductionContractsMarket.md)：理解样车登记、工位与材料、工单、订单验收与交付结算、公开市场挂牌与竞争企业规则。
-11. [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)：理解试车任务与同版本试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑。
-12. [员工、军营与医疗](WorkforceCampMedical.md)：理解员工岗位与班次、培训与日薪、营区时段与房间、伤情疗养、永久岗位限制与退役返聘。
-13. [乘员、车组与战伤救护](CrewStationsCasualtyCare.md)：理解乘员岗位与副职、姿态工效、设计期站位与武器站效率、车内伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗。
-14. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
+7. [动力、传动与机动逻辑](MobilityPowertrain.md)：理解发动机/多机功率、变速箱与主减速比、牵引转向、悬挂与履带接地如何决定机动表现。
+8. [散热、液冷回路与热管理](CoolingThermalManagement.md)：理解发动机产热/冷却方式、芯体/风扇/泵/管与百叶风口、风量与热平衡、寒冷泥水损伤、冷却页试算及热信号。
+9. [电力、蓄电池与辅助动力](ElectricalPowerSystem.md)：理解车载直流电网、蓄电池组、基础发电/附属发电机/APU、负载优先级与降级，以及旧供电模块迁移。
+10. [生涯、科技树与经济](CareerResearchEconomy.md)：理解每日时段、经营规则、科技组与型号研发费用，以及 `research`/`economy` 条目的作用边界。
+11. [生产、合同与市场经营](ProductionContractsMarket.md)：理解样车登记、工位与材料、工单、订单验收与交付结算、公开市场挂牌与竞争企业规则。
+12. [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)：理解试车任务与同版本试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑。
+13. [员工、军营与医疗](WorkforceCampMedical.md)：理解员工岗位与班次、培训与日薪、营区时段与房间、伤情疗养、永久岗位限制与退役返聘。
+14. [乘员、车组与战伤救护](CrewStationsCasualtyCare.md)：理解乘员岗位与副职、姿态工效、设计期站位与武器站效率、车内伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗。
+15. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
 
 ### 路径 B：数据包进阶与跨模组协作
 
@@ -92,6 +93,7 @@
 | [装甲与弹道结算逻辑](ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
 | [武器、装填与火控逻辑](WeaponFireControl.md) | 炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布 |
 | [动力、传动与机动逻辑](MobilityPowertrain.md) | 发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地 |
+| [散热、液冷回路与热管理](CoolingThermalManagement.md) | 发动机产热/冷却方式、换热芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、寒冷泥水损伤、冷却页试算、热信号与旧散热器迁移 |
 | [电力、蓄电池与辅助动力](ElectricalPowerSystem.md) | 车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 `device.power_spec` |
 | [生涯、科技树与经济](CareerResearchEconomy.md) | 每日时段、企业等级、经营规则预设、科技节点与型号研发费用、`research`/`economy` 条目与奖励结算 |
 | [生产、合同与市场经营](ProductionContractsMarket.md) | 样车登记、工位与材料采购、工单与成本、合同验收与交付结算、公开市场、兵工供货与同行竞争 |
@@ -151,8 +153,9 @@
 | 新增装甲材料或复合装甲 | [护甲、复合装甲与附加板](ArmorCompositePlate.md) | [装甲与弹道结算逻辑](ArmorBallistics.md)、[Recipes](Recipes.md)、[CoreIds](CoreIds.md) |
 | 调装甲数值或解释击穿、跳弹、磨损现象 | [装甲与弹道结算逻辑](ArmorBallistics.md) | [护甲、复合装甲与附加板](ArmorCompositePlate.md)、[Recipes](Recipes.md) |
 | 调火炮口径/倍径或解释穿深、射速、后坐、测距与稳定器 | [武器、装填与火控逻辑](WeaponFireControl.md) | [装甲与弹道结算逻辑](ArmorBallistics.md)、[条目类型与字段速查](ReferenceFields.md)、[内容条目](Content.md) |
-| 调发动机、变速箱、履带或解释车跑不动、过热、油耗与爬坡 | [动力、传动与机动逻辑](MobilityPowertrain.md) | [内容条目](Content.md)、[条目类型与字段速查](ReferenceFields.md)、[车辆蓝图与设计码](BlueprintSharing.md) |
-| 调蓄电池、APU、供电限载、设备供电或旧供电模块迁移 | [电力、蓄电池与辅助动力](ElectricalPowerSystem.md) | [动力、传动与机动逻辑](MobilityPowertrain.md)、[兼容性与版本边界](Compatibility.md)、[API 2 与 Lua](Api2.md) |
+| 调发动机、变速箱、履带或解释车跑不动、油耗与爬坡 | [动力、传动与机动逻辑](MobilityPowertrain.md) | [散热、液冷回路与热管理](CoolingThermalManagement.md)、[内容条目](Content.md)、[条目类型与字段速查](ReferenceFields.md)、[车辆蓝图与设计码](BlueprintSharing.md) |
+| 解释过热、水温高、风扇/水泵不转、百叶/风口堵塞、漏液或散热器迁移 | [散热、液冷回路与热管理](CoolingThermalManagement.md) | [动力、传动与机动逻辑](MobilityPowertrain.md)、[电力、蓄电池与辅助动力](ElectricalPowerSystem.md)、[兼容性与版本边界](Compatibility.md) |
+| 调蓄电池、APU、供电限载、设备供电或旧供电模块迁移 | [电力、蓄电池与辅助动力](ElectricalPowerSystem.md) | [动力、传动与机动逻辑](MobilityPowertrain.md)、[散热、液冷回路与热管理](CoolingThermalManagement.md)、[兼容性与版本边界](Compatibility.md)、[API 2 与 Lua](Api2.md) |
 | 查科技树节点、研发费用、经营预设或经济倍率 | [生涯、科技树与经济](CareerResearchEconomy.md) | [原版 core id 速查](CoreIds.md)、[条目类型与字段速查](ReferenceFields.md)、[内容条目](Content.md) |
 | 查样车收费、工厂排产与材料、合同验收/交付、公开市场或兵工供货 | [生产、合同与市场经营](ProductionContractsMarket.md) | [生涯、科技树与经济](CareerResearchEconomy.md)、[常见问题](Faq.md) |
 | 查试车任务、试验记录、展会与设计评选、企业竞赛、自主科研或里程碑 | [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md) | [生涯、科技树与经济](CareerResearchEconomy.md)、[生产、合同与市场经营](ProductionContractsMarket.md) |

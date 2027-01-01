@@ -26,6 +26,7 @@
 | 内容专题 | [装甲与弹道结算逻辑](docs/ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
 | 内容专题 | [武器、装填与火控逻辑](docs/WeaponFireControl.md) | 炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布 |
 | 内容专题 | [动力、传动与机动逻辑](docs/MobilityPowertrain.md) | 发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地 |
+| 内容专题 | [散热、液冷回路与热管理](docs/CoolingThermalManagement.md) | 发动机产热与冷却方式、换热芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、寒冷泥水损伤、冷却页试算、热信号与旧散热器迁移 |
 | 内容专题 | [电力、蓄电池与辅助动力](docs/ElectricalPowerSystem.md) | 车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 `device.power_spec` |
 | 内容专题 | [生涯、科技树与经济](docs/CareerResearchEconomy.md) | 每日时段、企业等级、经营规则预设、科技节点与型号研发费用、`research`/`economy` 条目与奖励结算 |
 | 内容专题 | [生产、合同与市场经营](docs/ProductionContractsMarket.md) | 样车与登记、工位与材料采购、工单、合同验收与交付结算、公开市场挂牌、兵工供货与同行竞争 |
