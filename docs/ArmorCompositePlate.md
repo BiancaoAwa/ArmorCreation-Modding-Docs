@@ -8,6 +8,8 @@
 | `composite` | 多层复合装甲 | `shell_mm`、`layers[].material`、`layers[].thickness_mm` | 车间方案总厚 `2×shell_mm + Σ层厚 ≤150 mm` |
 | `plate` | 披挂/附加装甲板 | `width_m`、`height_m`、`thickness_mm` | 单板 `thickness_mm ≤150` |
 
+旧版载具里的“旧版分层装甲 / 旧版间隙装甲”是原生兼容内容，不在上述三类条目里：旧载具保留，新建间隙装甲用新版「间隙装甲」；`plate` 不能重新生成旧版分层板。完整状态见[旧版弃用内容与当前支持总表](LegacySupport.md)。
+
 ## 护甲材料 armor
 
 ```json

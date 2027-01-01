@@ -20,14 +20,16 @@
 5. [装甲与弹道结算逻辑](ArmorBallistics.md)：理解穿深、等效厚度、跳弹、复合层、磨损与材料系数如何参与结算。
 6. [武器、装填与火控逻辑](WeaponFireControl.md)：理解炮族、口径倍径、弹种、装填、测距与稳定器如何决定实际射速和命中表现。
 7. [动力、传动与机动逻辑](MobilityPowertrain.md)：理解发动机/多机功率、散热油耗、变速箱与主减速比、牵引转向、悬挂与履带接地如何决定机动表现。
-8. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
+8. [旧版弃用内容与当前支持总表](LegacySupport.md)：分清当前支持、仅兼容保留、仅旧存档与已移除内容，避免把旧版原生部件当成模组字段。
+9. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
 
 ### 路径 B：数据包进阶与跨模组协作
 
 1. [内容条目](Content.md)：继承、模板、配置值替换与 `add/patch/replace/remove` 权限。
 2. [常见做法](Recipes.md)：新增材料、跨包引用、跨包补丁、受配置驱动的数值。
 3. [条目类型与字段速查](ReferenceFields.md) 与[原版 core id 速查](CoreIds.md)：逐字段核对。
-4. [兼容性与版本边界](Compatibility.md)：版本规则、存档依赖与联机矩阵。
+4. [旧版弃用内容与当前支持总表](LegacySupport.md)：区分当前支持的模组类型、仅兼容保留的旧版原生部件与已移除内容。
+5. [兼容性与版本边界](Compatibility.md)：版本规则、存档依赖与联机矩阵。
 
 ### 路径 C：地图、外观与本地内容
 
@@ -124,6 +126,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [原版 core id 速查](CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围 |
+| [旧版弃用内容与当前支持总表](LegacySupport.md) | `0.81.0` 全部模组类型的支持状态，原版旧版发动机、传动、散热器、装弹机、装甲等弃用内容的游戏与模组支持情况 |
 | [调试与常见错误](Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
 | [兼容性与版本边界](Compatibility.md) | `0.81.0` 支持范围、联机矩阵、存档依赖、迁移速查 |
 | [常见问题](Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |
@@ -152,6 +155,7 @@
 | 让 AI 查本地字段、默认值、报错或资源路径 | [AI 与拆包查证](AgentUnpack.md) | [ReferenceFields](ReferenceFields.md)、[CoreIds](CoreIds.md)、[AssetsAndResources](AssetsAndResources.md) |
 | 排查报错或联机问题 | [调试与常见错误](Debugging.md) | [常见问题](Faq.md)、[兼容性与版本边界](Compatibility.md) |
 | 查某个字段或原版 id | [条目类型与字段速查](ReferenceFields.md) | [原版 core id 速查](CoreIds.md)、[术语表](Glossary.md) |
+| 确认某类内容是当前支持、仅官方还是旧版兼容，或查旧版发动机/传动/装甲怎么处理 | [旧版弃用内容与当前支持总表](LegacySupport.md) | [兼容性与版本边界](Compatibility.md)、[内容条目](Content.md)、[术语表](Glossary.md) |
 
 ## 文档约定
 
