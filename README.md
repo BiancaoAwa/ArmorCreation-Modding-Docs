@@ -12,31 +12,31 @@
 
 ## 文档导航
 
-文档按“入门与导览 → 清单与内容规范 → 内容专题 → API 2 与脚本 → 工具与生命周期 → AI Agent 与拆包 → 参考与排错”组织。
+文档按“入门与导览 → 模组基础与规范 → 装甲与武器系统 → 载具与动力系统 → 乘员与车内系统 → 生涯与经营系统 → 地图与视听资源 → API 2 与脚本 → 工具与生命周期 → AI Agent 与拆包 → 参考与排错”组织。
 
 | 分组 | 文档 | 内容 |
 | --- | --- | --- |
 | 入门与导览 | [文档目录](docs/Directory.md) | 全站分组索引、推荐学习路径、按任务找文档与文档约定 |
 | 入门与导览 | [快速开始](docs/GettingStarted.md) | API 1 / API 2 区别、安装目录、从零做最小护甲模组、加载顺序 |
 | 入门与导览 | [完整实战](docs/Walkthrough.md) | 从零做一个带配置项的装甲包：材料、复合层、附加板、文档、升级 |
-| 清单与内容规范 | [mod.json 清单](docs/Manifest.md) | 必填/可选字段、版本规则、依赖、加载顺序、配置项、API 2 权限 |
-| 清单与内容规范 | [内容条目](docs/Content.md) | `content/` 与 `patches/`、`add/patch/replace/remove`、命名空间、继承与实际作用 |
-| 清单与内容规范 | [条目类型与字段速查](docs/ReferenceFields.md) | 全部 `type` 的字段类型、通用规则、关键校验与错误定位 |
-| 内容专题 | [护甲、复合装甲与附加板](docs/ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
-| 内容专题 | [装甲与弹道结算逻辑](docs/ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
-| 内容专题 | [武器、装填与火控逻辑](docs/WeaponFireControl.md) | 炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布 |
-| 内容专题 | [动力、传动与机动逻辑](docs/MobilityPowertrain.md) | 发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地 |
-| 内容专题 | [散热、液冷回路与热管理](docs/CoolingThermalManagement.md) | 发动机产热与冷却方式、换热芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、寒冷泥水损伤、冷却页试算、热信号与旧散热器迁移 |
-| 内容专题 | [电力、蓄电池与辅助动力](docs/ElectricalPowerSystem.md) | 车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 `device.power_spec` |
-| 内容专题 | [生涯、科技树与经济](docs/CareerResearchEconomy.md) | 每日时段、企业等级、经营规则预设、科技节点与型号研发费用、`research`/`economy` 条目与奖励结算 |
-| 内容专题 | [生产、合同与市场经营](docs/ProductionContractsMarket.md) | 样车与登记、工位与材料采购、工单、合同验收与交付结算、公开市场挂牌、兵工供货与同行竞争 |
-| 内容专题 | [试验、展会、竞赛与自主科研](docs/TrialsExposCompetitionsResearch.md) | 试车任务与同版本试验记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑 |
-| 内容专题 | [员工、军营与医疗](docs/WorkforceCampMedical.md) | 9 个员工岗位与初始编制、聘任/班次/用餐/休假/培训与日薪、营区 8 时段与 7 个房间、伤情疗养与治疗加速、永久岗位限制、退役返聘与纪念记录 |
-| 内容专题 | [乘员、车组与战伤救护](docs/CrewStationsCasualtyCare.md) | 5 个主岗位与副职、8 种姿态与工效、设计期站位/干涉/武器站效率、伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗 |
-| 内容专题 | [常见做法](docs/Recipes.md) | 新增材料、引用外部材料、超 150 mm 复合结构、附加板、跨模组补丁与配置 |
-| 内容专题 | [地图与布局](docs/MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则、本地自检与排错 |
-| 内容专题 | [视觉、音频与本地内容](docs/VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 配置 |
-| 内容专题 | [资源与模型规范](docs/AssetsAndResources.md) | 路径安全、图片/音频/模型限制、`assets_redirects` 与联机同步边界 |
+| 模组基础与规范 | [mod.json 清单](docs/Manifest.md) | 必填/可选字段、版本规则、依赖、加载顺序、配置项、API 2 权限 |
+| 模组基础与规范 | [内容条目](docs/Content.md) | `content/` 与 `patches/`、`add/patch/replace/remove`、命名空间、继承与实际作用 |
+| 模组基础与规范 | [条目类型与字段速查](docs/ReferenceFields.md) | 全部 `type` 的字段类型、按系统分类、通用规则、关键校验与错误定位 |
+| 模组基础与规范 | [常见做法](docs/Recipes.md) | 新增材料、引用外部材料、超 150 mm 复合结构、附加板、跨模组补丁与配置 |
+| 装甲与武器系统 | [护甲、复合装甲与附加板](docs/ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
+| 装甲与武器系统 | [装甲与弹道结算逻辑](docs/ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
+| 装甲与武器系统 | [武器、装填与火控逻辑](docs/WeaponFireControl.md) | 炮族与口径倍径上限、弹种表与弹药缩放、装填与自动装填、测距/稳定器、射击判定与后坐散布 |
+| 载具与动力系统 | [动力、传动与机动逻辑](docs/MobilityPowertrain.md) | 发动机配置与多机权重、散热与油耗、变速箱与主减速比、牵引转向、悬挂与履带接地 |
+| 载具与动力系统 | [散热、液冷回路与热管理](docs/CoolingThermalManagement.md) | 发动机产热与冷却方式、换热芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、寒冷泥水损伤、冷却页试算、热信号与旧散热器迁移 |
+| 载具与动力系统 | [电力、蓄电池与辅助动力](docs/ElectricalPowerSystem.md) | 车载直流电网、蓄电池组与电压转换、基础发电/附属发电机/APU/牵引降压、负载优先级与降级、旧供电迁移与 `device.power_spec` |
+| 乘员与车内系统 | [乘员、车组与战伤救护](docs/CrewStationsCasualtyCare.md) | 5 个主岗位与副职、8 种姿态与工效、设计期站位/干涉/武器站效率、伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗 |
+| 生涯与经营系统 | [生涯、科技树与经济](docs/CareerResearchEconomy.md) | 每日时段、企业等级、经营规则预设、科技节点与型号研发费用、`research`/`economy` 条目与奖励结算 |
+| 生涯与经营系统 | [生产、合同与市场经营](docs/ProductionContractsMarket.md) | 样车与登记、工位与材料采购、工单、合同验收与交付结算、公开市场挂牌、兵工供货与同行竞争 |
+| 生涯与经营系统 | [试验、展会、竞赛与自主科研](docs/TrialsExposCompetitionsResearch.md) | 试车任务与同版本试验记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑 |
+| 生涯与经营系统 | [员工、军营与医疗](docs/WorkforceCampMedical.md) | 9 个员工岗位与初始编制、聘任/班次/用餐/休假/培训与日薪、营区 8 时段与 7 个房间、伤情疗养与治疗加速、永久岗位限制、退役返聘与纪念记录 |
+| 地图与视听资源 | [地图与布局](docs/MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则、本地自检与排错 |
+| 地图与视听资源 | [视觉、音频与本地内容](docs/VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 配置 |
+| 地图与视听资源 | [资源与模型规范](docs/AssetsAndResources.md) | 路径安全、图片/音频/模型限制、`assets_redirects` 与联机同步边界 |
 | API 2 与脚本 | [API 2 与 Lua](docs/Api2.md) | 能力声明、条目契约、内置组件、Lua 运行时与脚本模板 |
 | API 2 与脚本 | [API 2 实战配方](docs/Api2Recipes.md) | 独立导弹与发射架、旋转测距仪、事件广播三套完整示例 |
 | 工具与生命周期 | [打包与发布总览](docs/ToolsAndRelease.md) | ModKit 与打包发布主题入口，区分规则页与流程建议页 |
@@ -52,7 +52,7 @@
 | AI Agent 与拆包 | [手动拆包教程](docs/UnpackManual.md) | 准备、提取、脚本解码、检索、全资源导出与手工核对步骤 |
 | AI Agent 与拆包 | [AI Agent 工作流](docs/AgentWorkflow.md) | 模组开发闭环、任务模板与常见失败模式 |
 | 参考与排错 | [原版 core id 速查](docs/CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围 |
-| 参考与排错 | [游戏更新日志](docs/GameChangelog.md) | 各版本游戏内容与 API 变化、弃用节点与模组迁移影响 |
+| 参考与排错 | [游戏更新日志](docs/GameChangelog.md) | 各版本游戏内容与 API 变化、弃用节点和模组迁移影响 |
 | 参考与排错 | [调试与常见错误](docs/Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
 | 参考与排错 | [兼容性与版本边界](docs/Compatibility.md) | `0.81.1` 支持范围、联机矩阵、存档依赖、旧版本适配 |
 | 参考与排错 | [常见问题](docs/Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |

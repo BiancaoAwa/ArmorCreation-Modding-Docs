@@ -36,7 +36,7 @@
 ```json
 {
   "title": "条目类型与字段速查",
-  "group": "清单与内容规范",
+  "group": "模组基础与规范",
   "url": "docs/ReferenceFields.html",
   "text": "本页列出全部条目类型与字段规则……"
 }

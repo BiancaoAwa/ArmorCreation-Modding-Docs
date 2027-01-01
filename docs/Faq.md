@@ -192,7 +192,7 @@
 不能。它们已在不晚于 `0.80.0` 弃用，`0.81.1` 仍对旧载具提供兼容保留：旧载具可以继续使用或升级，但不能用数据包新建。`engine`、`suspension` 只写现代发动机/悬挂表；`plate` 是单块附加板预设，`composite` 是复合装甲方案，都不是旧版分层板；API 2 `device` 也不是原生自动装弹机。弃用时间与兼容方式分列在[动力、传动与机动逻辑](MobilityPowertrain.md)、[武器、装填与火控逻辑](WeaponFireControl.md)、[护甲、复合装甲与附加板](ArmorCompositePlate.md)与[兼容性与版本边界](Compatibility.md)。
 
 **0.81.1 里哪些模组类型有额外限制？**
-`template` 只能由官方库写入，第三方只能引用；`ammo` 只覆盖机枪弹药，不能给坦克炮加弹种；`part.model` 会通过校验但运行时不用于替换外观；`missile` 在 API 1 下只支持 `base`、`name`、`mass_kg`、`speed_m_s`、`cost`，完整功能要走 API 2。完整说明见[条目类型与字段速查](ReferenceFields.md)的“使用范围速查”。
+`template` 只能由官方库写入，第三方只能引用；`ammo` 只覆盖机枪弹药，不能给坦克炮加弹种；`part.model` 会通过校验但运行时不用于替换外观；`missile` 在 API 1 下只支持 `base`、`name`、`mass_kg`、`speed_m_s`、`cost`，完整功能要走 API 2。完整说明见[条目类型与字段速查](ReferenceFields.md)的“按系统的实际作用与限制”。
 
 **旧设计里的“备用供电”模块还能用吗？升级会怎样？**
 能。`power_module` 在 `0.81.1` 改标为“历史供电模块 · 存量”，旧载具保留原有发电资格与旧用电关系（每件旧供电模块提供 30 秒历史备用供电，旧负载不参加新电网预算竞争），但不能新增、复制或研发；新装的设备按新电网预算结算，可能限载。一键升级会放弃原基础发电资格并移除旧模块，正式保存并读回后永久退役，不能回退；升级前请备份或先确认新发电/蓄电池足够。详见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#legacy-power)。
