@@ -30,6 +30,7 @@
 | 内容专题 | [生产、合同与市场经营](docs/ProductionContractsMarket.md) | 样车与登记、工位与材料采购、工单、合同验收与交付结算、公开市场挂牌、兵工供货与同行竞争 |
 | 内容专题 | [试验、展会、竞赛与自主科研](docs/TrialsExposCompetitionsResearch.md) | 试车任务与同版本试验记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑 |
 | 内容专题 | [员工、军营与医疗](docs/WorkforceCampMedical.md) | 9 个员工岗位与初始编制、聘任/班次/用餐/休假/培训与日薪、营区 8 时段与 7 个房间、伤情疗养与治疗加速、永久岗位限制、退役返聘与纪念记录 |
+| 内容专题 | [乘员、车组与战伤救护](docs/CrewStationsCasualtyCare.md) | 5 个主岗位与副职、8 种姿态与工效、设计期站位/干涉/武器站效率、伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗 |
 | 内容专题 | [常见做法](docs/Recipes.md) | 新增材料、引用外部材料、超 150 mm 复合结构、附加板、跨模组补丁与配置 |
 | 内容专题 | [地图与布局](docs/MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则、本地自检与排错 |
 | 内容专题 | [视觉、音频与本地内容](docs/VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 配置 |

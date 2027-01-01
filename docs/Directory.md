@@ -24,7 +24,8 @@
 9. [生产、合同与市场经营](ProductionContractsMarket.md)：理解样车登记、工位与材料、工单、订单验收与交付结算、公开市场挂牌与竞争企业规则。
 10. [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)：理解试车任务与同版本试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑。
 11. [员工、军营与医疗](WorkforceCampMedical.md)：理解员工岗位与班次、培训与日薪、营区时段与房间、伤情疗养、永久岗位限制与退役返聘。
-12. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
+12. [乘员、车组与战伤救护](CrewStationsCasualtyCare.md)：理解乘员岗位与副职、姿态工效、设计期站位与武器站效率、车内伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗。
+13. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
 
 ### 路径 B：数据包进阶与跨模组协作
 
@@ -93,6 +94,7 @@
 | [生产、合同与市场经营](ProductionContractsMarket.md) | 样车登记、工位与材料采购、工单与成本、合同验收与交付结算、公开市场、兵工供货与同行竞争 |
 | [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md) | 59 项试车任务与同版本记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑 |
 | [员工、军营与医疗](WorkforceCampMedical.md) | 9 个员工岗位与初始编制、聘任/班次/用餐/休假/培训与日薪、营区 8 时段与 7 个房间、伤情疗养与治疗加速、永久岗位限制、退役返聘与纪念记录 |
+| [乘员、车组与战伤救护](CrewStationsCasualtyCare.md) | 5 个主岗位与副职、8 种姿态与工效、设计期站位/干涉/武器站效率、伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗 |
 | [常见做法](Recipes.md) | 新增材料、引用外部材料、150 mm 上限复合结构、附加板、跨包补丁、模板与可调配置 |
 | [地图与布局](MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则与排错 |
 | [视觉、音频与本地内容](VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 规则 |
@@ -151,6 +153,7 @@
 | 查样车收费、工厂排产与材料、合同验收/交付、公开市场或兵工供货 | [生产、合同与市场经营](ProductionContractsMarket.md) | [生涯、科技树与经济](CareerResearchEconomy.md)、[常见问题](Faq.md) |
 | 查试车任务、试验记录、展会与设计评选、企业竞赛、自主科研或里程碑 | [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md) | [生涯、科技树与经济](CareerResearchEconomy.md)、[生产、合同与市场经营](ProductionContractsMarket.md) |
 | 查员工岗位/班次/培训/日薪、营区房间与时段、疗养治疗或退役返聘 | [员工、军营与医疗](WorkforceCampMedical.md) | [生产、合同与市场经营](ProductionContractsMarket.md)、[视觉、音频与本地内容](VisualsAudioLocale.md) |
+| 查乘员席位岗位/姿态工效、炮位效率、车内受伤失血、急救包与自救互救或换岗 | [乘员、车组与战伤救护](CrewStationsCasualtyCare.md) | [武器、装填与火控逻辑](WeaponFireControl.md)、[员工、军营与医疗](WorkforceCampMedical.md) |
 | 让数值随配置项变化 | [Manifest](Manifest.md) 的 `settings` | [Content](Content.md) 的配置值替换、[Recipes](Recipes.md) |
 | 跨模组引用或修改条目 | [Content](Content.md) 的跨包权限 | [Recipes](Recipes.md)、[LoadOrderAndLifecycle](LoadOrderAndLifecycle.md) |
 | 替换原版贴图或音效 | [Manifest](Manifest.md) 的 `assets_redirects` | [AssetsAndResources](AssetsAndResources.md)、[VisualsAudioLocale](VisualsAudioLocale.md) |

@@ -1,6 +1,6 @@
 # 员工、军营与医疗（Workforce, Camp & Medical Care）
 
-对应游戏 `0.81.0`。本页说明生涯企业的员工岗位、初始编制、聘任/班次/休假/培训与日薪，营区 8 时段时钟与房间开放时间，以及乘员受伤后的疗养、治疗安排、岗位限制、退役与营区纪念记录。岗位数值加成对生产、市场与研发的具体公式见[生产、合同与市场经营](ProductionContractsMarket.md#position-bonuses)，经营规则与薪酬倍率见[生涯、科技树与经济](CareerResearchEconomy.md)。
+对应游戏 `0.81.0`。本页说明生涯企业的员工岗位、初始编制、聘任/班次/休假/培训与日薪，营区 8 时段时钟与房间开放时间，以及乘员受伤后的疗养、治疗安排、岗位限制、退役与营区纪念记录。车内乘员席位、岗位效率、战伤自救互救与自动换座见[乘员、车组与战伤救护](CrewStationsCasualtyCare.md)。岗位数值加成对生产、市场与研发的具体公式见[生产、合同与市场经营](ProductionContractsMarket.md#position-bonuses)，经营规则与薪酬倍率见[生涯、科技树与经济](CareerResearchEconomy.md)。
 
 ## 员工岗位与初始编制 {: #workforce-roles }
 

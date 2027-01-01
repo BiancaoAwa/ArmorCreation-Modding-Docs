@@ -51,6 +51,7 @@ NAV_GROUPS = [
             ("ProductionContractsMarket", "生产、合同与市场经营", "样车与登记、工厂产线与材料采购、订单合同验收与交付结算、公开市场挂牌、兵工供货、同行竞争与岗位加成。"),
             ("TrialsExposCompetitionsResearch", "试验、展会、竞赛与自主科研", "59 项试车任务与同版本记录、展会与设计评选、产品设计授权、6 项企业竞赛、18 个自主科研项目与 34 个经营里程碑。"),
             ("WorkforceCampMedical", "员工、军营与医疗", "9 个员工岗位与初始编制、聘任/班次/用餐/休假/培训与日薪、营区 8 时段与 7 个房间、伤情疗养/治疗加速、永久岗位限制与退役返聘。"),
+            ("CrewStationsCasualtyCare", "乘员、车组与战伤救护", "5 个主岗位与副职、8 种姿态与工效、设计期站位/干涉/武器站效率、伤情/失血/防护、医疗包与自救互救、休养恢复与自动换岗。"),
             ("Recipes", "常见做法", "新增材料、引用外部材料、150 mm 上限复合结构、附加板、跨模组补丁与配置。"),
             ("MapAuthoring", "地图与布局", "map 条目、布局 JSON、资源要求、坐标规则与排错。"),
             ("VisualsAudioLocale", "视觉、音频与本地内容", "theme、audio、music、voice、crew_look、crew_head、livery 与 LOCAL。"),
