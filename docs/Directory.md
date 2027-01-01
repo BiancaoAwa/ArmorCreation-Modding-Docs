@@ -108,24 +108,40 @@
 
 ### 机制
 
-完整的系统 → 分类 → 子分类界面见[机制界面](Mechanics.md)。
+完整的系统 → 分类 → 子分类树状界面见[机制界面](Mechanics.md)。
 
-| 系统 | 分类 | 子分类（文档） | 内容 |
-| --- | --- | --- | --- |
-| 装甲与武器系统 | 防护 | [护甲、复合装甲与附加板](ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
-| 装甲与武器系统 | 防护 | [装甲与弹道结算逻辑](ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲 |
-| 装甲与武器系统 | 火力 | [武器、装填与火控逻辑](WeaponFireControl.md) | 炮族与口径倍径、弹种与弹药缩放、装填、测距/稳定器、射击判定与后坐散布 |
-| 载具与动力系统 | 行走与传动 | [动力、传动与机动逻辑](MobilityPowertrain.md) | 发动机配置与多机权重、变速箱与主减速比、牵引转向、悬挂与履带接地 |
-| 载具与动力系统 | 热管理 | [散热、液冷回路与热管理](CoolingThermalManagement.md) | 发动机产热/冷却、芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、旧散热器迁移 |
-| 载具与动力系统 | 车载电力 | [电力、蓄电池与辅助动力](ElectricalPowerSystem.md) | 车载直流电网、蓄电池组、基础发电/附属发电机/APU、负载优先级与降级、旧供电迁移 |
-| 乘员与车内系统 | 车组 | [乘员、车组与战伤救护](CrewStationsCasualtyCare.md) | 乘员岗位与副职、姿态工效、设计期站位与武器站效率、伤情/失血/防护、急救与换岗 |
-| 生涯与经营系统 | 科技与经济 | [生涯、科技树与经济](CareerResearchEconomy.md) | 每日时段、企业等级、经营预设、科技节点与型号研发费用、`research`/`economy` 边界 |
-| 生涯与经营系统 | 生产与市场 | [生产、合同与市场经营](ProductionContractsMarket.md) | 样车登记、工位与材料采购、工单、合同验收与交付结算、公开市场、兵工供货与竞争 |
-| 生涯与经营系统 | 试验与科研 | [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md) | 试车任务与试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑 |
-| 生涯与经营系统 | 人力与医疗 | [员工、军营与医疗](WorkforceCampMedical.md) | 员工岗位与班次、聘任/培训/日薪、营区时段与房间、伤情疗养、永久岗位限制与退役返聘 |
-| 场景与表现系统 | 地图 | [地图与布局](MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则与排错 |
-| 场景与表现系统 | 视听与本地化 | [视觉、音频与本地内容](VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 规则 |
-| 场景与表现系统 | 资源管线 | [资源与模型规范](AssetsAndResources.md) | 资源路径规则、图片/音频/模型限制、`assets_redirects` 与同步边界 |
+- **装甲与武器系统**
+  - **防护**
+    - [护甲、复合装甲与附加板](ArmorCompositePlate.md)：`armor`、`composite`、`plate` 字段、数值口径、示例与选型
+    - [装甲与弹道结算逻辑](ArmorBallistics.md)：穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲
+  - **火力**
+    - [武器、装填与火控逻辑](WeaponFireControl.md)：炮族与口径倍径、弹种与弹药缩放、装填、测距/稳定器、射击判定与后坐散布
+- **载具与动力系统**
+  - **行走与传动**
+    - [动力、传动与机动逻辑](MobilityPowertrain.md)：发动机配置与多机权重、变速箱与主减速比、牵引转向、悬挂与履带接地
+  - **热管理**
+    - [散热、液冷回路与热管理](CoolingThermalManagement.md)：发动机产热/冷却、芯体/风扇/水泵/管路/百叶、液冷回路、风量与热平衡、旧散热器迁移
+  - **车载电力**
+    - [电力、蓄电池与辅助动力](ElectricalPowerSystem.md)：车载直流电网、蓄电池组、基础发电/附属发电机/APU、负载优先级与降级、旧供电迁移
+- **乘员与车内系统**
+  - **车组**
+    - [乘员、车组与战伤救护](CrewStationsCasualtyCare.md)：乘员岗位与副职、姿态工效、设计期站位与武器站效率、伤情/失血/防护、急救与换岗
+- **生涯与经营系统**
+  - **科技与经济**
+    - [生涯、科技树与经济](CareerResearchEconomy.md)：每日时段、企业等级、经营预设、科技节点与型号研发费用、`research`/`economy` 边界
+  - **生产与市场**
+    - [生产、合同与市场经营](ProductionContractsMarket.md)：样车登记、工位与材料采购、工单、合同验收与交付结算、公开市场、兵工供货与竞争
+  - **试验与科研**
+    - [试验、展会、竞赛与自主科研](TrialsExposCompetitionsResearch.md)：试车任务与试验记录、展会与设计评选、企业竞赛、自主科研项目与经营里程碑
+  - **人力与医疗**
+    - [员工、军营与医疗](WorkforceCampMedical.md)：员工岗位与班次、聘任/培训/日薪、营区时段与房间、伤情疗养、永久岗位限制与退役返聘
+- **场景与表现系统**
+  - **地图**
+    - [地图与布局](MapAuthoring.md)：`map` 条目、完整布局 JSON、资源要求、坐标规则与排错
+  - **视听与本地化**
+    - [视觉、音频与本地内容](VisualsAudioLocale.md)：`theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 规则
+  - **资源管线**
+    - [资源与模型规范](AssetsAndResources.md)：资源路径规则、图片/音频/模型限制、`assets_redirects` 与同步边界
 
 ### 参考与排错
 

@@ -360,8 +360,15 @@ def toc_html(tokens: list[dict]) -> str:
     return render(items) if items else ""
 
 
+def _node_contains(node: dict, active: str) -> bool:
+    if node["kind"] == "page":
+        return node["name"] == active
+    return any(_node_contains(child, active) for child in node["children"])
+
+
 def _nav_nodes_html(nodes: list[dict], root: str, active: str, depth: int) -> str:
     parts: list[str] = []
+    force_open = active in ("", "Directory", "Mechanics")
     for node in nodes:
         if node["kind"] == "page":
             name = node["name"]
@@ -372,10 +379,13 @@ def _nav_nodes_html(nodes: list[dict], root: str, active: str, depth: int) -> st
             )
         else:
             children = _nav_nodes_html(node["children"], root, active, depth + 1)
+            is_open = force_open or _node_contains(node, active)
+            open_attr = " open" if is_open else ""
             parts.append(
                 f'<li class="nav-branch depth-{depth}">'
-                f'<div class="nav-branch-title">{html.escape(node["title"])}</div>'
-                f'<ul class="nav-list">{children}</ul></li>'
+                f'<details class="nav-tree"{open_attr}>'
+                f'<summary>{html.escape(node["title"])}</summary>'
+                f'<ul class="nav-list">{children}</ul></details></li>'
             )
     return "".join(parts)
 
