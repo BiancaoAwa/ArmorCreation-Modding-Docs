@@ -18,3 +18,4 @@
 - 继续扩充规范文档：[mod.json 清单](docs/Manifest.md) 新增官方内置包、配置项错误表与清单校验顺序；[内容条目](docs/Content.md) 新增操作选择指南、跨文件顺序说明与修改/移除引用检查；[视觉、音频与本地内容](docs/VisualsAudioLocale.md) 新增字段速查并明确 `decal`/`fx` 与 `preview` 边界。
 - 新增[打包与发布](docs/ToolsAndRelease.md)版本位选择参考、README/CHANGELOG 模板与发布后更新流程；[护甲、复合装甲与附加板](docs/ArmorCompositePlate.md)新增调参记录表与平衡检查。
 - 文档页新增“最后修订”日期，构建工作流改为完整拉取 Git 历史以计算每篇文档的修订日期。
+- 新增 [API 2 实战配方](docs/Api2Recipes.md)：提供纯数据独立导弹与发射架、旋转测距仪（内置组件 + Lua）、事件定义/广播/接收三套完整示例，并加入导航、README 与 API 2 文档互链。
