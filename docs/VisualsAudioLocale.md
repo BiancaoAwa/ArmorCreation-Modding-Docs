@@ -17,7 +17,7 @@
 | 声音 | `ogg`、`wav`、`mp3` | `sound`、`motor_sound` 等 |
 | 布局 | `.json` | 仅 `map.layout` |
 
-- 所有资源字段必须是包内相对路径，文件必须存在并通过安全路径检查。
+- 所有资源字段必须是包内相对路径，文件必须存在并通过安全路径检查；示例中的资源路径需替换为实际文件。
 - API 2 加载模型时要求为 PackedScene，包含 1~256 个非空 `MeshInstance3D`。
 - glTF 外部 `uri` 必须内嵌为 `data:`；`extensionsUsed` 只允许 `KHR_materials_unlit`、`KHR_texture_transform`、`KHR_materials_emissive_strength`。
 - 任一边大于 2048 的贴图只警告，不拒绝。
@@ -27,7 +27,7 @@
 
 ```json
 {
-  "preview": "preview.png"
+  "preview": "Preview.png"
 }
 ```
 
@@ -60,8 +60,9 @@
 {
   "settings": {
     "accent": {
-      "type": "text",
+      "type": "choice",
       "default": "#c96a2b",
+      "options": ["#c96a2b", "#2b7ac9"],
       "label": "主题强调色",
       "sync": false
     }
@@ -69,7 +70,7 @@
 }
 ```
 
-`content/theme.json` 片段：
+`content/Theme.json` 片段：
 
 ```json
 {
@@ -92,7 +93,7 @@
   "op": "add",
   "data": {
     "name": "示例音效",
-    "sound": "audio/custom_click.ogg"
+    "sound": "Audio/CustomClick.ogg"
   }
 }
 ```
@@ -105,7 +106,7 @@
   "data": {
     "name": "示例菜单音乐",
     "place": "menu",
-    "sound": "audio/menu_theme.ogg"
+    "sound": "Audio/MenuTheme.ogg"
   }
 }
 ```
@@ -115,7 +116,7 @@
 - `audio`、`music`、`voice` 必须有 `sound`，扩展名 `ogg/wav/mp3`。
 - `music.place` 只能取 `menu` 或 `field`。
 - 声音文件必须在包内且真实存在。
-- `audio` 的原版核心 id 取自 `sound_bank` 的 `CLIPS` 键名；引擎动态缓存键不是核心 id。
+- `audio` 的原版核心 id 取自原版 `audio` 条目的音频键名；引擎动态缓存键不是核心 id。
 
 ## voice
 
@@ -141,9 +142,9 @@
   "data": {
     "binding_version": 2,
     "name": "示例乘员外观",
-    "model": "models/crew.glb",
-    "avatar": "ui/crew_avatar.png",
-    "portrait": "ui/crew_portrait.png"
+    "model": "Models/Crew.glb",
+    "avatar": "UI/CrewAvatar.png",
+    "portrait": "UI/CrewPortrait.png"
   }
 }
 ```
@@ -153,7 +154,7 @@
 `name`、`role`、`model`、`replace_headgear`
 
 - `crew_head` 必须有 `model`。
-- `role` 必须是 `Crew.ROLES` 中的有效岗位。
+- `role` 必须是原版乘员岗位列表中的有效岗位。
 - `crew_head`、`crew_look` 等引用资源时，路径与文件必须有效。
 - `crew_look.binding_version` 只支持 `1` 或 `2`。
 - 若使用 `base`，必须是同类型原版 `core:` id。
@@ -162,7 +163,7 @@
 
 `livery` 字段：`name`、`base`、`texture`。
 
-- `base` 必须是原版 `livery` 的 `core:` id；完整列表见游戏开发者面板或 `assets/vehicles/camouflage/catalog.json`。
+- `base` 必须是原版 `livery` 的 `core:` id；完整列表见游戏 **MOD 管理器 → 开发者** 面板。
 - `texture` 是包内贴图路径。
 - `0.80.0` 的 `livery` 原版预设共 72 个，包括新增的 `F` 法制系列 `CAM_F_001`～`CAM_F_012`。
 - 不要在没有确认原版 id 的情况下手写 `base`；从开发者面板复制完整 `core:` id 最稳妥。

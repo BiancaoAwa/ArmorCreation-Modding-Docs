@@ -7,7 +7,7 @@
 - 单个条目对象；
 - 条目数组，按数组顺序处理。
 
-文件名可以任意取，但建议按内容命名，例如 `armor.json`、`composites.json`、`patches.json`。真正决定类别的是条目里的 `type`。
+文件名可以任意取，但建议按内容命名，例如 `Armor.json`、`Composites.json`、`Patches.json`。真正决定类别的是条目里的 `type`。
 
 ```json
 [
@@ -44,7 +44,7 @@
 
 | 键 | 必需 | 说明 |
 | --- | --- | --- |
-| `type` | 是 | 条目类别，必须在 `fields.json` 中；完整列表见[条目类型与字段速查](reference-fields.md) |
+| `type` | 是 | 条目类别，必须是游戏支持的条目类型；完整列表见[条目类型与字段速查](ReferenceFields.md) |
 | `id` | 是 | `^[a-z0-9_.]+:[A-Za-z0-9_.-]+$`；`core:` 是原版条目；新增必须用自己的 `<id>:条目名` |
 | `op` | 否 | `add`（默认）、`patch`、`replace`、`remove` |
 | `data` | 视 op | 字段对象；`remove` 时可省略，缺省按 `{}` 处理 |
@@ -141,7 +141,7 @@
 ## 继承：base 与 template
 
 - `base`：多数类型支持，必须填 `core:` 下已存在的原版 id。新条目以 `base` 原版对象为模板，再用 `data` 覆盖字段。例如 `armor` 的 `base` 只能是 `core:rolled`、`core:hard`、`core:ceramic` 等原版护甲 id。
-- `template`：第三方条目用 `template` 引用 `official.base_lib` 的官方模板补齐未写字段；需要在 `dependencies` 中声明 `official.base_lib`，且字段必须在目标类型的 `fields.json` 中存在。护甲类可用 `official.base_lib:armor` 一类模板。
+- `template`：第三方条目用 `template` 引用 `official.base_lib` 的官方模板补齐未写字段；需要在 `dependencies` 中声明 `official.base_lib`，且字段必须在目标类型的字段表中。护甲类可用 `official.base_lib:armor` 一类模板。
 - 独立 `missile`（不写 `base` 且 id 不是 `core:*`）是例外，仅 API 2 支持。
 - `base` 永远不能指向模组条目；模组材料只能作为 `composite.layers[].material` 等引用。
 
@@ -158,7 +158,7 @@
 | `color` | 合法 HTML 颜色串 |
 | `vec` | 恰好 3 个数字的数组 |
 
-写入了 `fields.json` 之外的字段会直接报“字段无效”。不同 `type` 还有额外校验，见[条目类型与字段速查](reference-fields.md)。
+写入了字段表之外的字段会直接报“字段无效”。不同 `type` 还有额外校验，见[条目类型与字段速查](ReferenceFields.md)。
 
 ## 配置值替换
 
@@ -202,11 +202,11 @@ API 2 会实际加载 `model`、`flight_model`、`icon`、`sound`、`motor_sound
 | `重复或越权新增` | `add` 写了别人的 id，或 id 重复 | 改为 `<本包id>:条目名` |
 | `未找到目标` | `patch`/`replace` 的目标不存在 | 检查目标 id 与加载顺序 |
 | `未声明依赖` | 修改了未写入 `dependencies` 的包 | 补依赖与版本 |
-| `字段无效 xxx` | 字段不在 `fields.json` 或类型错误 | 查[字段速查](reference-fields.md) |
+| `字段无效 xxx` | 字段不在字段表或类型错误 | 查[字段速查](ReferenceFields.md) |
 | `缺少 data.xxx` | 必填字段没写 | 补字段或换合适的 `base` |
 
 ## 下一步
 
-- 护甲、复合装甲、附加板：[护甲、复合装甲与附加板](armor-composite-plate.md)
-- 全部字段：[条目类型与字段速查](reference-fields.md)
-- 原版 id：[原版 core id 速查](core-ids.md)
+- 护甲、复合装甲、附加板：[护甲、复合装甲与附加板](ArmorCompositePlate.md)
+- 全部字段：[条目类型与字段速查](ReferenceFields.md)
+- 原版 id：[原版 core id 速查](CoreIds.md)

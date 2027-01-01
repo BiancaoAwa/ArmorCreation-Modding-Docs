@@ -1,6 +1,6 @@
 # 条目类型与字段速查
 
-对应游戏 `0.80.0` 的 `fields.json`。表中没有列出的字段不允许写入；没有列出的 `type` 不能通过数据包新增。
+对应游戏 `0.80.0` 的条目规范。表中没有列出的字段不允许写入；没有列出的 `type` 不能通过数据包新增。
 
 ## 按 API 分组
 
@@ -41,7 +41,7 @@ API 1 的 `missile` 其余字段一律报“需要 API 2”；API 2 的 `device`
 | `airframe` | `name`, `section`(0~5 整数), `length_m`, `width_m`, `height_m` |
 | `wing` | `name`, `span_m`, `root_chord_m`, `tip_chord_m`, `sweep_deg` |
 | `rotor` | `name`, `blades`(2~12), `radius_m`(≤20), `root_chord_m`, `tip_chord_m` |
-| `air_engine` | `name`, `tune`, `diameter`, `length`, `air`, `pipe`, `radiator`；调校范围见 `aviation/powerplant.gd` 的 `LIMIT` |
+| `air_engine` | `name`, `tune`, `diameter`, `length`, `air`, `pipe`, `radiator`；调校字段须在原版允许范围内 |
 | `map` | `name`, `layout`, `heightfield`, `surface_mask`, `minimap`, `preview`, `model` |
 | `crew_look` | `binding_version`(1/2，默认 1), `name`, `model`, `avatar`, `portrait` |
 | `crew_head` | `name`, `role`, `model`, `replace_headgear` |
@@ -65,11 +65,11 @@ API 1 的 `missile` 其余字段一律报“需要 API 2”；API 2 的 `device`
 - `armor`：`protection` 每项 ≥0；`density_kg_m3`、`durability` 为有限非负数。
 - `composite`：`layers` 不能为空；每层必须是 `{material: 字符串, thickness_mm: >0}`；缺材料报“缺少材料”。模组复合装甲没有 150 mm 总厚上限；`shell_mm` 只要求 ≥0 有限数。
 - `plate`：`width_m ≤7.1`、`height_m ≤3.9`、`thickness_mm ≤150`；默认宽 1、高 1、厚 30；超出报“装甲板超出车间尺寸”。
-- `research`：`name` ≤64 字符；`branch` 取 `Tech.BRANCHES`（默认 `H`）；`era ≤5`；`requires` 只能引用存在的 `core:` 原版科技 id。
-- `aps`：`base`（缺省取自身去 `core:`）必须在 `APS.PARTS` 中；`charges` 必须是整数；`half_angle_deg` 默认 90，`>180` 报错；`charges`、`cooldown_s`、`range_m`、`half_angle_deg` 仅在原型支持时允许写。
-- `smoke`：参数必须通过 `Smoke.valid_part`。
+- `research`：`name` ≤64 字符；`branch` 取原版科技分支代码（默认 `H`）；`era ≤5`；`requires` 只能引用存在的 `core:` 原版科技 id。
+- `aps`：`base`（缺省取自身去 `core:`）必须是原版 APS 原型 id；`charges` 必须是整数；`half_angle_deg` 默认 90，`>180` 报错；`charges`、`cooldown_s`、`range_m`、`half_angle_deg` 仅在原型支持时允许写。
+- `smoke`：参数必须符合原版发烟装置的合法范围。
 - `music.place` 取 `menu` 或 `field`；`voice`、`audio`、`music` 必须有 `sound`，扩展名 `ogg/wav/mp3`。
-- `crew_look.binding_version` 只支持 `1` 或 `2`；`crew_head` 必须有 `model`，`role` 取 `Crew.ROLES`；`airframe.section` 必须是 `0~5` 的整数；`rotor.blades` 取 `2~12`，`radius_m ≤20`；`air_engine` 各调校字段必须在 `LIMIT` 范围内。
+- `crew_look.binding_version` 只支持 `1` 或 `2`；`crew_head` 必须有 `model`，`role` 取原版乘员岗位列表；`airframe.section` 必须是 `0~5` 的整数；`rotor.blades` 取 `2~12`，`radius_m ≤20`；`air_engine` 各调校字段必须在原版允许范围内。
 - `part`、`crew_head`、`livery` 等类型的 `base` 必须是对应类型的 `core:` 原版 id。
 - `part.size_m` 每维必须 `>0`。
 
@@ -89,11 +89,11 @@ API 1 的 `missile` 其余字段一律报“需要 API 2”；API 2 的 `device`
 
 `launcher`：`size_m` 每维 0.001~40；`ports` 每个分量绝对值 ≤20；`phase` 整数 ≤2。
 
-`device`：`size_m` 与 `collision_m` 每维 0.001~40；`center_m` 每维绝对值 ≤20；`power` ∈ `none/engine/electric`（默认 `none`）；`period_s` 0.05~10（默认 0.2）；`key` ≤24 字符且可被 `OS.find_keycode_from_string` 识别；`sound` 扩展名 `ogg/wav/mp3`；`parameters` ≤24 个字段定义，键满足 `^[a-z][a-z0-9_]{0,31}$`。
+`device`：`size_m` 与 `collision_m` 每维 0.001~40；`center_m` 每维绝对值 ≤20；`power` ∈ `none/engine/electric`（默认 `none`）；`period_s` 0.05~10（默认 0.2）；`key` ≤24 字符且是游戏可识别的按键名；`sound` 扩展名 `ogg/wav/mp3`；`parameters` ≤24 个字段定义，键满足 `^[a-z][a-z0-9_]{0,31}$`。
 
 ## 地图 map
 
-完整创建流程、布局示例与排错见[地图与布局](map-authoring.md)。
+完整创建流程、布局示例与排错见[地图与布局](MapAuthoring.md)。
 
 `map` 的 `layout`、`heightfield`、`surface_mask`、`minimap`、`preview` 五项必填；`layout` 必须是 `.json` 并满足：
 
@@ -110,6 +110,6 @@ API 1 的 `missile` 其余字段一律报“需要 API 2”；API 2 的 `device`
 
 - 除 `roads` 和 `objective` 外，上述坐标的 `[0]`、`[1]` 都必须在 `[-size_m/2, size_m/2]` 内。
 - `heightfield` 的红色通道乘以 `relief_m` 得到地形高度；`surface_mask` 用作地形贴图；`model` 可选，提供时用作 `props` 的实例模型。
-- 地图注册进 `Protocol.MAPS` 与地图选择列表。
+- 地图注册进游戏地图列表，并出现在地图选择界面。
 
 完整原版 `core:` id 可在游戏 **MOD 管理器 → 开发者** 面板直接查看。

@@ -2,7 +2,7 @@
 
 `core:` 前缀表示游戏原版条目。新增条目不能占用 `core:` 命名空间；要改原版条目，使用 `patch` 或 `replace`。
 
-完整 id 列表可在游戏 **MOD 管理器 → 开发者** 面板直接查看。运行中它也是核对当前游戏版本原生 id 的最可靠入口。
+完整 id 列表可在游戏 **MOD 管理器 → 开发者** 面板查看。
 
 ## 引用形式
 
@@ -65,17 +65,17 @@
 
 `core:APS_D_SENS`、`core:APS_D_SENS_FLAT`、`core:APS_D_LNCH`、`core:APS_D_CTRL`、`core:APS_A_*`、`core:APS_T_*`（共 12 个）。
 
-`aps.base` 缺省取条目自身去掉 `core:` 后的 id，且必须在 `APS.PARTS` 中；写自定义 `aps` 条目时优先显式写 `base`。
+`aps.base` 缺省取条目自身去掉 `core:` 后的 id，且必须在原版 APS 原型列表中；写自定义 `aps` 条目时优先显式写 `base`。
 
 ## 其他常用
 
 | 类型 | 原版 id |
 | --- | --- |
 | `part` | 装饰件 `dec013` … `dec062` 等 |
-| `audio` | `sound_bank` 的 `CLIPS` 键名；引擎动态缓存键不是核心 id |
+| `audio` | 原版 `audio` 条目的音频键名；引擎动态缓存键不是核心 id |
 | `voice` | `en`、`ru`、`de`、`ja`、`zh`、`he`、`es`、`fr` |
-| `research` | 见 `career/research_catalog.gd`；`requires` 只能引用存在的原版科技 |
-| `livery` | 见 `assets/vehicles/camouflage/catalog.json`，`0.80.0` 共 72 个预设；新增 `CAM_F_001`～`CAM_F_012` |
+| `research` | 游戏内原版科技或 **MOD 管理器 → 开发者** 面板；`requires` 只能引用存在的原版科技 |
+| `livery` | **MOD 管理器 → 开发者** 面板；`0.80.0` 共 72 个预设，新增 `CAM_F_001`～`CAM_F_012` |
 
 ## 常见用法示例
 

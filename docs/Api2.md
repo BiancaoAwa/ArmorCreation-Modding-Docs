@@ -12,7 +12,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
   "api_version": 2,
   "schema_version": 2,
   "capabilities": ["lua", "hud", "observe"],
-  "script": "scripts/main.lua",
+  "script": "scripts/Main.lua",
   "redistribute": false,
   "uses_services": {},
   "uses_events": {}
@@ -95,7 +95,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `power` | `none` / `engine` / `electric`，默认 `none`；`vehicles` 含 `helicopter` 时不能为 `electric` |
 | `period_s` | 0.05~10，默认 0.2 |
 | `components` | 最多 12 个 |
-| `key` | ≤24 字符，且能被 `OS.find_keycode_from_string` 识别 |
+| `key` | ≤24 字符，且是游戏可识别的按键名 |
 | `enabled` | 布尔 |
 | `action` | 字符串 |
 | `sound` | 扩展名必须 `ogg/wav/mp3` |
@@ -104,7 +104,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 
 ### component / service / event
 
-| type | 必需字段 | 规则 |
+| type | 字段 | 规则 |
 | --- | --- | --- |
 | `component` | `version`、`handler`、`fields` | `version` 三段版本；`handler` 满足 `^[A-Za-z_][A-Za-z0-9_]{0,48}$`；`fields` ≤24 个字段定义；可选 `requires`（权限数组） |
 | `service` | `version`、`handler`、`fields` | 同上，不需要 `requires` |
@@ -134,7 +134,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 
 ## Lua 运行时
 
-运行环境是原生 `ArmorLua`（GDExtension，内置 Lua）。加载时 `prepare(source, true)` 编译脚本，调用一次 `register`，之后按需为设备/组件创建独立 VM。
+脚本在游戏内置 Lua 运行时中执行。加载时编译脚本并调用一次 `register`，之后按需为设备/组件创建独立 VM。
 
 ### 必须定义的函数
 
@@ -212,13 +212,13 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
   "api_version": 2,
   "schema_version": 2,
   "capabilities": ["lua", "hud", "observe"],
-  "script": "scripts/main.lua",
+  "script": "scripts/Main.lua",
   "redistribute": false,
   "dependencies": { "official.base_lib": ">=1.0.0" }
 }
 ```
 
-`content/device.json`：
+`content/Device.json`：
 
 ```json
 {
@@ -228,7 +228,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
   "data": {
     "name": "激光测距仪",
     "category": "观瞄",
-    "model": "models/scope.glb",
+    "model": "Models/Scope.glb",
     "size_m": [0.15, 0.12, 0.2],
     "mass_kg": 3.5,
     "vehicles": ["tank"],
@@ -240,7 +240,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 }
 ```
 
-`scripts/main.lua`：
+`scripts/Main.lua`：
 
 ```lua
 function register(ctx)
@@ -256,7 +256,7 @@ function device(ctx)
 end
 ```
 
-`models/scope.glb` 必须是包内真实存在且通过校验的模型文件；示例路径仅作占位。
+`Models/Scope.glb` 必须是包内真实存在且通过校验的模型文件；示例路径仅作占位。
 
 ## 预算与运行时限制
 
@@ -277,5 +277,3 @@ end
 - 只有启用并重启后脚本才会执行。
 - 安全启动（`-- --safe-mods` 或 `profiles.json` 的 `"safe_scripts": true`）会跳过所有第三方脚本并让该包加载失败，原因写入 errors（“安全启动已跳过脚本，原组合不变”）。
 - 带 Lua 脚本的包或带活动设备组件的包不能联机：会报“功能脚本仅支持离线模式，请停用并重启后联机”或“活动设备组件仅支持离线模式，请停用并重启后联机”。
-
-完整契约与返回字段以游戏 `res://mods/contract.gd`、`res://mods/runtime.gd` 为准。

@@ -1,6 +1,6 @@
 # 完整实战：从零做一个可配置装甲包
 
-本页用一个完整的 API 1 模组 `biancao.armorpack` 串起清单、材料、复合装甲、附加板、配置项、文档、校验、打包、安装与升级。
+用一个完整的 API 1 模组 `biancao.armorpack` 串起清单、材料、复合装甲、附加板、配置项、文档、校验、打包、安装与升级。
 
 ## 目标
 
@@ -20,9 +20,9 @@ biancao.armorpack/
 ├─ mod\
 │  ├─ mod.json
 │  └─ content\
-│     ├─ armor.json
-│     ├─ composites.json
-│     └─ plates.json
+│     ├─ Armor.json
+│     ├─ Composites.json
+│     └─ Plates.json
 ├─ dist\
 ├─ biancao.armorpack-0.1.0-README.md
 └─ biancao.armorpack-0.1.0-CHANGELOG.md
@@ -65,7 +65,7 @@ biancao.armorpack/
 
 ## 3. 写护甲材料
 
-`content/armor.json`：
+`content/Armor.json`：
 
 ```json
 [
@@ -106,7 +106,7 @@ biancao.armorpack/
 
 ## 4. 写复合装甲与附加板
 
-`content/composites.json`：
+`content/Composites.json`：
 
 ```json
 {
@@ -126,7 +126,7 @@ biancao.armorpack/
 }
 ```
 
-`content/plates.json`：
+`content/Plates.json`：
 
 ```json
 {
@@ -206,8 +206,8 @@ python modkit.py pack  biancao.armorpack\mod --out biancao.armorpack\dist
 假设新增一种材料并修改复合层：
 
 1. 在 `mod.json` 把 `version` 改为 `0.2.0`。
-2. 在 `content/armor.json` 增加新条目，比如 `biancao.armorpack:new_alloy`。
-3. 修改 `content/composites.json` 的层，或新增第二套复合装甲。
+2. 在 `content/Armor.json` 增加新条目，比如 `biancao.armorpack:new_alloy`。
+3. 修改 `content/Composites.json` 的层，或新增第二套复合装甲。
 4. 更新 `biancao.armorpack-0.2.0-CHANGELOG.md`。
 5. 重新 `check`、`pack`，在旧存档环境导入升级，确认旧内容仍可读。
 6. 发布新 `.aemod`，更新发布仓库 README 的版本号与下载文件名。

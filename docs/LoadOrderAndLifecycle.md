@@ -1,17 +1,17 @@
 # 加载、安装与生命周期
 
-本页说明游戏从启动到进入战斗、从导入包到升级回滚的完整流程，便于排查“为什么没加载 / 为什么没生效 / 为什么存档缺件”。
+从启动、导入到升级、存档保护的流程。
 
-## 一、启动加载顺序
+## 一、启动加载
 
-1. 读取 `mods/profiles.json`，取 `enabled` 列表；列表顺序就是初始加载顺序。
-2. 加载官方内置包：`official.base_lib`、`official.config_ui`、`official.compat_pack`（位于 `res://mods/official/`，不占 `installed`）。
-3. 读取 `installed/<id>/mod.json`，校验清单字段、`game_version`、API/schema 成对关系。
-4. 解析 `dependencies`、`optional_dependencies`、`load_before`、`load_after`、`incompatible`；计算最终顺序，成环报“循环依赖或排序冲突”。
-5. 递归扫描每个包的 `content/**/*.json` 与 `patches/**/*.json`，按路径排序；每个文件支持单对象或数组。
-6. 逐条执行 `add/patch/replace/remove`，并做字段、资源、引用与命名空间校验。
-7. 对 API 2 包检查 `capabilities`/`script` 成对关系，编译 Lua，调用 `register(ctx)`。
-8. 通过校验后进入游戏；失败包的错误写入诊断，具体原因在 **MOD 管理器 → 开发者** 的 `errors` 中查看。
+- 读取 `mods/profiles.json` 的 `enabled` 列表，顺序为初始加载顺序。
+- 官方内置包 `official.base_lib`、`official.config_ui`、`official.compat_pack` 是游戏自带的，不占 `installed`。
+- 读取 `installed/<id>/mod.json`，校验清单字段、`game_version`、API/schema 成对关系。
+- 解析 `dependencies`、`optional_dependencies`、`load_before`、`load_after`、`incompatible`，计算最终顺序；成环报“循环依赖或排序冲突”。
+- 递归扫描每个包的 `content/**/*.json` 与 `patches/**/*.json`，按路径排序；每个文件支持单对象或数组。
+- 逐条执行 `add/patch/replace/remove`，并做字段、资源、引用与命名空间校验。
+- 对 API 2 包检查 `capabilities`/`script` 成对关系，编译 Lua，调用 `register(ctx)`。
+- 校验通过的包进入游戏；失败错误在 **MOD 管理器 → 开发者** 的 `errors` 中查看。
 
 `-- --mod-report` 会在 `mods/diagnostics.json` 写出 `active/errors/safe/scripts/kinds/stats`；`-- --safe-mods` 或 `"safe_scripts": true` 跳过第三方脚本。
 
@@ -27,10 +27,10 @@
 ### 导入/安装流程
 
 1. 选择 `.aemod`、`.aemodpack`、`.zip` 或 `.aemod.1`。
-2. 预检（`bundle.inspect`）：不修改安装目录，先校验包体限制、路径、JSON、依赖与版本。
-3. 确认安装（`commit`）：先解压到 `mods/stage-*`，校验通过后移入 `installed/<id>/`。
-4. 旧版本会备份；事务日志 `pending-install.json` 记录中间状态。
-5. 如果安装过程崩溃，下次启动由 `bundle.recover` 恢复。
+2. 预检：不修改安装目录，先校验包体限制、路径、JSON、依赖与版本。
+3. 确认安装：先解压到临时目录，校验通过后移入 `installed/<id>/`。
+4. 旧版本会备份。
+5. 如果安装过程崩溃，下次启动会自动恢复。
 6. 安装完成后不会自动勾选启用；需要到 MOD 管理器启用并重启。
 
 ### 升级注意
@@ -78,7 +78,7 @@
 
 ## 六、Lua 与设备的生命周期
 
-1. 加载时 `prepare(source, true)` 编译脚本，调用一次 `register(ctx)`；必须返回空表。
+1. 加载时编译脚本并调用一次 `register(ctx)`；必须返回空表。
 2. 设备就绪时依次触发 `create` → `install` → `restore` → `battle_start`。
 3. 运行期间按设备 `period_s` 调度 `tick`；在线状态变化触发 `enable`/`disable`。
 4. 玩家按下按键/HUD 按钮触发 `input`：先切换 `enabled`，再计算在线状态并触发 `input`。

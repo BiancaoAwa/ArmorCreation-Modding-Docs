@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `api_version` / `schema_version` | 均为 `1` | 均为 `2` |
 | 能力 | 只能改数据：新增、覆盖、删除、修改条目 | 数据条目 + `device`、`launcher`、独立 `missile`、`component`、`service`、`event` + 可选 Lua |
-| 清单额外字段 | 无 | `capabilities`、`script`、`redistribute`、`uses_services`、`uses_events` |
+| API 2 专用清单字段 | 不可使用 | `capabilities`、`script`、`redistribute`、`uses_services`、`uses_events` |
 | 脚本 | 不允许 | 声明 `capabilities` 含 `lua` 时必须有 `scripts/*.lua` |
 | 联机 | 可以 | 含 Lua 脚本或活动设备组件时仅离线；无脚本、无活动设备组件的 API 2 数据包可联机 |
 | 适用场景 | 装甲材料、复合装甲、附加板、枪械、发动机、地图、涂装等纯数据扩展 | 自定义设备、观瞄/传感器、脚本逻辑、独立弹种、发射架、服务与事件 |
@@ -23,15 +23,15 @@
 │  ├─ mod.json                   # 清单，必需
 │  ├─ content\**\*.json          # 数据条目，可放多个文件
 │  ├─ patches\**\*.json          # 补丁条目，与 content 一起按路径排序加载
-│  ├─ scripts\main.lua           # 仅 API 2 + lua
-│  ├─ preview.png                # 清单里 preview 指向的预览图
-│  └─ models\ / textures\ 等资源
+│  ├─ scripts\Main.lua           # 仅 API 2 + lua
+│  ├─ Preview.png                # 清单里 preview 指向的预览图
+│  └─ Models\ / Textures\ 等资源
 ├─ storage\<owner>\<hash>.json   # 脚本持久化数据（persist）
 ├─ drafts\                       # 缺件设计草稿，游戏自动生成，不属于模组包
 └─ diagnostics.json              # 启动参数 -- --mod-report 时输出
 ```
 
-- 官方内置包 `official.base_lib`、`official.config_ui`、`official.compat_pack` 位于游戏 `res://mods/official/`，不占 `installed`。
+- 官方内置包 `official.base_lib`、`official.config_ui`、`official.compat_pack` 是游戏自带的，不占 `installed`。
 - 路径、文件名只使用英文和数字，避免空格、中文与 Windows 保留名。
 - `content/` 与 `patches/` 都会递归扫描，按路径排序加载；文件名本身不决定类型，`type` 字段才决定条目类别。
 
@@ -43,7 +43,7 @@
 biancao.example/
 ├─ mod.json
 └─ content\
-   └─ armor.json
+   └─ Armor.json
 ```
 
 ### 1. 写 `mod.json`
@@ -67,7 +67,7 @@ biancao.example/
 - `api_version` 与 `schema_version` 必须同时为 `1`。
 - `game_version` 只写最低兼容下界，不写上界。
 
-### 2. 写 `content/armor.json`
+### 2. 写 `content/Armor.json`
 
 ```json
 {
@@ -89,7 +89,7 @@ biancao.example/
 - `base` 只接受 `core:` 原版护甲模板；这里继承 `core:rolled`（均质轧制装甲钢）。
 - `protection` 三个数字依次为动能（AP/APDS/APFSDS）、破甲（HEAT）、高爆（HE/HESH）系数；原版轧制钢基准为 `1.00 / 1.00 / 1.00`。
 - `density_kg_m3` 只影响装甲质量；`durability` 是结构耐久系数，反映抗多发表现。
-- 未写的字段可由 `base` 的原版模板补齐；写了 `fields.json` 之外的字段会直接报错。
+- 未写的字段可由 `base` 的原版模板补齐；写了字段表之外的字段会直接报错。
 
 ### 3. 校验与打包
 
@@ -124,7 +124,9 @@ python modkit.py pack  biancao.example\mod --out biancao.example\dist
 4. 执行 `add/patch/replace/remove`，做字段、资源与引用校验。
 5. 通过后进入游戏；有错误的包会在开发者面板列出原因。
 
-## 最小 API 2 包的区别
+## 最小 API 2 包
+
+只加数据的 API 2 包可以不声明脚本：
 
 ```json
 {
@@ -133,23 +135,22 @@ python modkit.py pack  biancao.example\mod --out biancao.example\dist
   "version": "0.1.0",
   "api_version": 2,
   "schema_version": 2,
-  "capabilities": ["hud", "observe"],
-  "script": "scripts/main.lua",
   "redistribute": false,
   "game_version": ">=0.71.0"
 }
 ```
 
-- 如果只是加数据、不加脚本，`capabilities` 可以省略，或只写数据条目用到的权限；无脚本、无活动设备组件的 API 2 数据包仍可联机。
-- `script` 与 `lua` 权限必须同时出现或同时不出现。
-- 详细规则见 [API 2 与 Lua](api-2.md)。
+- 只加数据时不需要 `capabilities` 与 `script`；无脚本、无活动设备组件的 API 2 数据包可联机。
+- 需要 Lua 时，`capabilities` 必须包含 `lua`，同时 `script` 指向 `scripts/*.lua`；两者必须同时出现或同时不出现。
+- 需要设备/组件/服务/事件时，按 `Api2.md` 补齐权限与条目。
+- 详细规则见 [API 2 与 Lua](Api2.md)。
 
 ## 下一步
 
-- 跟一遍完整项目：[完整实战](walkthrough.md)
-- 查清单全部字段：[mod.json 清单](manifest.md)
-- 查条目操作与跨包规则：[内容条目](content.md)
-- 做材料、复合装甲与附加板：[护甲、复合装甲与附加板](armor-composite-plate.md)
-- 直接套用常见做法：[常见做法](recipes.md)
-- 查全部字段：[条目类型与字段速查](reference-fields.md)
-- 做地图或视觉/音频内容：[地图与布局](map-authoring.md)、[视觉、音频与本地内容](visuals-audio-locale.md)
+- 跟一遍完整项目：[完整实战](Walkthrough.md)
+- 查清单全部字段：[mod.json 清单](Manifest.md)
+- 查条目操作与跨包规则：[内容条目](Content.md)
+- 做材料、复合装甲与附加板：[护甲、复合装甲与附加板](ArmorCompositePlate.md)
+- 直接套用常见做法：[常见做法](Recipes.md)
+- 查全部字段：[条目类型与字段速查](ReferenceFields.md)
+- 做地图或视觉/音频内容：[地图与布局](MapAuthoring.md)、[视觉、音频与本地内容](VisualsAudioLocale.md)

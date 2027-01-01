@@ -1,7 +1,7 @@
 # 常见问题
 
 **模组启用了但进游戏没有效果？**
-先确认已完全退出并重启；再看 **MOD 管理器 → 开发者** 的 `errors`。常见原因是 `id` 与目录名不一致、`game_version` 不满足、依赖未启用、条目 id 越权、资源缺失或字段无效。
+先确认已完全退出并重启；再看 **MOD 管理器 → 开发者** 的 `errors`。常见原因是 `id` 与目录名不一致、`game_version` 不满足、依赖缺失或版本不满足、条目 id 越权、资源缺失或字段无效。
 
 **只加材料和复合装甲，需要 API 2 吗？**
 不需要。纯数据用 API 1（`api_version` 与 `schema_version` 都填 `1`）即可；只有需要设备、发射架、独立弹种、组件、服务、事件或 Lua 时才用 API 2。
@@ -61,13 +61,13 @@
 模型必须是包内 `glb/gltf`，实际存在；API 2 加载时会检查为 PackedScene、含 1~256 个非空 `MeshInstance3D`；glTF 外部 `uri` 要内嵌 `data:`，`extensionsUsed` 只能包含允许的扩展。
 
 **怎么查看当前版本的全部 `core:` id？**
-游戏 **MOD 管理器 → 开发者** 面板会显示完整 `core:` 列表；本仓库的[原版 core id 速查](core-ids.md)只列常用项。
+游戏 **MOD 管理器 → 开发者** 面板会显示完整 `core:` 列表；常用项见[原版 core id 速查](CoreIds.md)。
 
 **加载顺序成环怎么办？**
 检查 `dependencies`、`load_before`、`load_after`，确保没有 A 等 B、B 等 A 的环。相互独立的包不要硬写顺序约束。
 
 **怎么打包、怎么发布？**
-用 ModKit：先 `python modkit.py check <mod目录>`，再 `python modkit.py pack <mod目录> --out dist/`，生成 `<id>-<version>.aemod`。发布结构和检查清单见[打包与发布](tools-and-release.md)。
+用 ModKit：先 `python modkit.py check <mod目录>`，再 `python modkit.py pack <mod目录> --out dist/`，生成 `<id>-<version>.aemod`。发布结构和检查清单见[打包与发布](ToolsAndRelease.md)。
 
 **旧存档里出现缺件或受保护草稿怎么办？**
 存档记录了模组依赖链。重新启用原来的模组即可恢复；确实不需要时用“移除缺件并另存”。发布后尽量不要改已有条目的 `id`。

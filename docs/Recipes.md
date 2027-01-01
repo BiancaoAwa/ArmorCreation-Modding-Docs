@@ -21,7 +21,7 @@
 }
 ```
 
-`content/armor.json`：
+`content/Armor.json`：
 
 ```json
 {
@@ -39,7 +39,7 @@
 }
 ```
 
-`content/composite.json`：
+`content/Composite.json`：
 
 ```json
 {
@@ -58,7 +58,7 @@
 }
 ```
 
-`content/plate.json`：
+`content/Plate.json`：
 
 ```json
 {
@@ -94,7 +94,7 @@
 }
 ```
 
-`content/composite.json`：
+`content/Composite.json`：
 
 ```json
 {
@@ -117,7 +117,7 @@
 
 ## 3. 超过 150 mm 的复合结构
 
-`content/composite.json`：
+`content/Composite.json`：
 
 ```json
 {
@@ -155,7 +155,7 @@
 }
 ```
 
-`thickness_mm: 150` 是上限；超过会报“装甲板超出车间尺寸”。自定义模型可加 `"model": "models/plate.glb"`，但文件必须存在。
+`thickness_mm: 150` 是上限；超过会报“装甲板超出车间尺寸”。自定义模型可加 `"model": "Models/Plate.glb"`，但文件必须存在。
 
 ## 5. 给原版或多个材料做全局补齐
 
@@ -188,7 +188,7 @@
 }
 ```
 
-`content/patch.json`：
+`content/Patch.json`：
 
 ```json
 {
@@ -205,10 +205,10 @@
 
 ## 7. 最小 API 2 测距仪
 
-完整示例见 [API 2 与 Lua](api-2.md) 的“最小 Lua 示例”。关键点：
+完整示例见 [API 2 与 Lua](Api2.md) 的“最小 Lua 示例”。关键点：
 
 - `api_version` 与 `schema_version` 都是 `2`；
 - `capabilities` 包含 `lua`、`hud`、`observe`；
-- `script` 指向 `scripts/main.lua`；
+- `script` 指向 `scripts/Main.lua`；
 - 设备条目 `id` 属于本包命名空间；
 - `model` 必须是真实存在的包内 `glb/gltf`。

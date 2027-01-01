@@ -12,7 +12,7 @@
 | 条目 | entry | `content/` 或 `patches/` 中带 `type`、`id`、`op`、`data` 的对象 |
 | 原版条目 | core entry | `id` 以 `core:` 开头的游戏内置条目 |
 | 操作 | op | 对条目的操作：`add`、`patch`、`replace`、`remove` |
-| 继承模板 | base | 新条目复制的原版 `core:` 对象，通常只用于新条目初始化 |
+| 继承模板 | base | 新条目继承的原版 `core:` 条目，用于补齐未写字段 |
 | 官方模板 | template | 官方库 `official.base_lib` 提供的可复用模板，通过条目 `template` 字段引用 |
 | 补丁 | patch | 在原对象上合并字段的 `op`，不丢弃未写字段 |
 | 硬依赖 | dependencies | 必须安装并满足版本的依赖，同时授予跨包修改权限 |
@@ -26,10 +26,10 @@
 | 上下文 | ctx | Lua 函数收到的环境表，包含事件、设备状态、参数与权限附带字段 |
 | 标量表 | scalar table | 只含有限数、布尔、短字符串的扁平表；用于 `state`、`save`、`output` |
 | 持久化 | persist | 脚本通过 `save`/`saved` 跨会话保存的数据 |
-| 虚拟机 | VM | `ArmorLua` 为脚本/组件创建的执行实例 |
+| 虚拟机 | VM | 游戏内置 Lua 运行时为脚本/组件创建的执行实例 |
 | 周期 | tick | 设备按 `period_s` 触发的周期事件 |
 | 安全启动 | safe mode | `-- --safe-mods` 或 `safe_scripts: true`，跳过第三方脚本 |
-| 本地内容 | LOCAL | 可引用 `sync: false` 配置的内容类别；见[视觉、音频与本地内容](visuals-audio-locale.md) |
+| 本地内容 | LOCAL | 可引用 `sync: false` 配置的内容类别；见[视觉、音频与本地内容](VisualsAudioLocale.md) |
 | 同步配置 | sync | `settings[].sync` 为 `true` 时参与联机同步与内容哈希 |
 | 同步内容哈希 | content hash | 联机时覆盖非本地内容、资源、脚本、`mod.json` 与同步配置的指纹 |
 | 受保护草稿 | protected draft | 停用含模组设备的包后，存档中保留的缺件设计 |
@@ -39,8 +39,7 @@
 | HEAT | High-Explosive Anti-Tank | 破甲弹；`protection` 第二轴 |
 | HE / HESH | High-Explosive / HESH | 高爆/碎甲弹；`protection` 第三轴 |
 | APS | Active Protection System | 主动防御系统，对应 `aps` 条目 |
-| BE | Blast Efficiency | 爆炸效率/抗爆效率一类陶瓷评价术语，不是游戏字段 |
 | NERA | Non-Explosive Reactive Armor | 非爆炸反应装甲；AC 中用 `composite` 多层结构表达，没有独立类型 |
-| ERA | Explosive Reactive Armor | 爆炸反应装甲；`fields.json` 没有独立 ERA 类型，只能使用已有类型与资源表达 |
+| ERA | Explosive Reactive Armor | 爆炸反应装甲；游戏没有独立 ERA 类型，只能使用已有类型与资源表达 |
 
-字段名、类型名与报错文本保留英文原名，便于直接对照游戏与 `fields.json`。
+字段名、类型名与报错文本保留英文原名，便于直接对照游戏。

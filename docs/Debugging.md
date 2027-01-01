@@ -1,6 +1,6 @@
 # 调试与常见错误
 
-启动、安装、组合与存档生命周期见[加载、安装与生命周期](load-order-and-lifecycle.md)。
+启动、安装、组合与存档生命周期见[加载、安装与生命周期](LoadOrderAndLifecycle.md)。
 
 ## 诊断入口
 
@@ -41,7 +41,7 @@
 | `enabled` | 启用的模组 id 数组，顺序即加载顺序 |
 | `safe_scripts` | `true` 时跳过第三方脚本 |
 | `profiles` | 命名组合：`{"组合名": ["id", ...]}`；可在 MOD 管理器 → 组合保存、切换、重命名、删除 |
-| `bindings` | 设备快捷键覆盖：`{"<设备条目id>": "键名"}`；覆盖 `device.key`，须能被 `OS.find_keycode_from_string` 识别且不能与战斗/界面/通用动作冲突 |
+| `bindings` | 设备快捷键覆盖：`{"<设备条目id>": "键名"}`；覆盖 `device.key`，须是游戏可识别的按键名，且不能与战斗/界面/通用动作冲突 |
 | `device_layout` | 设备 HUD 面板位置：`{"x": 0~1, "y": 0~1}`；留空用默认右侧位置 |
 
 - 改包、换包、切换启用组合、修改配置、修改快捷键后都要重启。
@@ -59,7 +59,7 @@
 | `未找到目标` | `patch`/`replace` 的条目未加载或 id 写错 | 检查 id 与加载顺序 |
 | `未声明依赖` | 修改或引用了未写入 `dependencies` 的包 | 在 `dependencies` 声明目标包与版本 |
 | `资源缺失` | 模型、贴图、声音、预览图或 `layout` 不在包内 | 补文件并使用包内相对路径 |
-| `字段无效 xxx` | 字段不在 `fields.json`，或类型/范围错误 | 对照[字段速查](reference-fields.md)修正 |
+| `字段无效 xxx` | 字段不在字段表，或类型/范围错误 | 对照[字段速查](ReferenceFields.md)修正 |
 | `缺少 data.xxx` | 必填字段没写，或 `base` 模板无法补齐 | 补齐字段 |
 | `需要权限 xxx` / `拒绝权限 xxx` | Lua 返回了未声明权限的键，或使用未授权的内置组件 | 补 `capabilities`，或移除越权返回/组件 |
 | `未声明 emit` | `emit` 的事件没有在 `uses_events` 声明 | 补 `uses_events` 或去掉广播 |
@@ -67,8 +67,8 @@
 | `地图缺少 layout` / `地图布局应为 JSON` | `map.layout` 缺失或不是 `.json` | 补齐字段并检查格式 |
 | `地图资源超出预算 xxx` | 地图资源超过大小/数量限制 | 精简资源或拆分 |
 | `坐标不在地图内 xxx` / `地图边长范围 50–4096 m` | 布局坐标或 `size_m` 越界 | 修正 `map.layout` |
-| `主动防御需要原型 base` | `aps.base` 不在 `APS.PARTS` | 使用正确的原版 `core:` 原型 |
-| `配置项需要 official.config_ui` | 写了 `settings`，但未启用/未依赖官方配置界面 | 启用 `official.config_ui` 或移除 `settings` |
+| `主动防御需要原型 base` | `aps.base` 不在原版 APS 原型列表中 | 使用正确的原版 `core:` 原型 |
+| `配置项需要 official.config_ui` | 写了 `settings`，但未启用 `official.config_ui` | 启用 `official.config_ui` 或移除 `settings` |
 
 ## 文件与包体限制
 
@@ -77,7 +77,7 @@
 - 单文件 ≤40 MiB；单个 `.json` ≤4 MiB；整包解压合计 ≤128 MiB；zip 条目 ≤2048。
 - 一次最多导入 64 个包，解压合计 ≤192 MiB。
 - 所有 JSON 必须是 UTF-8 无 BOM 且可解析；Lua ≤65536 字节，UTF-8、无 NUL、无 BOM，且能被内置 Lua 编译。
-- zip 不接受加密、重复路径、链接目录、非法路径或超预算条目；安装前先解压到 `mods/stage-*`，校验通过后才移入 `installed/<id>/`。
+- zip 不接受加密、重复路径、链接目录、非法路径或超预算条目；安装前先解压到临时目录，校验通过后才移入 `installed/<id>/`。
 - `-- --mod-report` 输出的 `diagnostics.json` 是可覆盖的诊断文件，不是模组包内容。
 
 ## 按症状排查
@@ -92,7 +92,7 @@
 ### 能看到包但无法启用/启用后消失
 
 - `game_version` 是否满足当前版本；
-- `dependencies` 是否全部安装且启用、版本满足；
+- `dependencies` 是否全部安装、版本满足；
 - `incompatible` 是否与其他已启用包冲突；
 - 与 `load_before`/`load_after` 是否成环；
 - `settings` 是否需要 `official.config_ui`。

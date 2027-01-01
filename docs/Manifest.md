@@ -79,11 +79,11 @@
 }
 ```
 
-- `dependencies` 中的包必须全部安装、启用且版本满足，否则阻止加载。
+- `dependencies` 中的包必须全部安装且版本满足，否则阻止加载。
 - `optional_dependencies` 只在已安装时检查版本；未安装不报错。
 - API 2 的版本值必须是合法版本规则（`*`、比较式或 `^`）；API 1 只要求字符串。
 - 跨包修改或引用其他包的条目，目标必须在 `dependencies` 中声明；`optional_dependencies` 不算修改授权。
-- 引用官方模板或 `official.config_ui` 时，也要按需要声明 `official.base_lib`、`official.config_ui`。
+- 引用官方模板 `official.base_lib` 时，要在 `dependencies` 中声明 `official.base_lib`。
 
 ### load_before 与 load_after
 
@@ -113,7 +113,7 @@
 ```json
 {
   "assets_redirects": {
-    "res://assets/sounds/engine_diesel.ogg": "audio/engine_diesel.ogg"
+    "res://assets/sounds/engine_diesel.ogg": "Audio/EngineDiesel.ogg"
   }
 }
 ```
@@ -126,7 +126,7 @@
 
 ```json
 {
-  "preview": "preview.png"
+  "preview": "Preview.png"
 }
 ```
 
@@ -183,7 +183,7 @@
   "api_version": 2,
   "schema_version": 2,
   "capabilities": ["lua", "hud", "observe", "input"],
-  "script": "scripts/main.lua",
+  "script": "scripts/Main.lua",
   "redistribute": false,
   "uses_services": {},
   "uses_events": {}
@@ -226,6 +226,6 @@
 | `mod.json 需要 API / Schema 1 或 2，版本必须一致` | 两者不等或不是 1/2 |
 | `循环依赖或排序冲突` | `dependencies`、`load_before`、`load_after` 成环 |
 | `脚本与 lua 权限必须同时声明` | 只写了 `script` 或只写了 `lua` |
-| `配置项需要 official.config_ui` | 写了 `settings` 但未启用/未依赖官方配置界面包 |
+| `配置项需要 official.config_ui` | 写了 `settings` 但未启用 `official.config_ui` |
 
-完整示例见 `examples/ExampleArmorPack/mod/mod.json`（随本仓库提供）。
+完整示例见 `examples/ExampleArmorPack/mod/mod.json`。

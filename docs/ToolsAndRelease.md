@@ -2,7 +2,7 @@
 
 ## 目录约定
 
-只把运行需要的文件放进 `mod/`；README、CHANGELOG、`dist/`、`AGENTS.md`、`BOARD.md` 和临时文件留在 `mod/` 外。
+只把运行需要的文件放进 `mod/`；README、CHANGELOG、`dist/` 和临时文件留在 `mod/` 外。
 
 ```text
 awa.example/
@@ -53,7 +53,7 @@ mod.json
 content\*.json
 patches\*.json       # 可选
 scripts\*.lua        # 仅 API 2 + Lua
-preview.png 等资源
+Preview.png 等资源
 ```
 
 不能把 `mod/` 目录本身作为 zip 顶层再套一层；`mod.json` 必须在 zip 根目录。打包命令：
@@ -105,8 +105,8 @@ awa.example.aemod
 
 1. 游戏 **MOD 管理器 → 组合 → 导出当前整合包**。
 2. 导入时选择 `.aemod`、`.aemodpack`、`.zip` 或 `.aemod.1`。
-3. 预检（`bundle.inspect`）不改安装目录。
-4. 确认安装（`commit`）；旧版本会备份，事务日志 `pending-install.json` 在崩溃后由下次启动的 `bundle.recover` 恢复。
+3. 预检：不改安装目录。
+4. 确认安装；旧版本会备份，安装过程崩溃时，下次启动会自动恢复。
 5. 安装后**不会自动勾选启用**。单个 `.aemod` 保持当前勾选；`.aemodpack` 会在 `profiles.json.profiles` 追加“导入组合 <时间>”命名组合，需要到组合页手动切换并重启。
 
 ## 版本规则
@@ -130,7 +130,7 @@ ArmorCreation-Mods/
    │  ├─ awa.armor-0.2.1-README.md
    │  ├─ awa.armor-0.2.1-CHANGELOG.md
    │  ├─ LICENSE
-   │  └─ mod\                 # 源码，便于审计与二次打包
+   │  └─ mod\                 # 源码
    └─ awa.example\
       └─ ...
 ```
@@ -145,7 +145,7 @@ README / CHANGELOG 约定：
 
 1. `mod.json`：`id`、`version`、`api_version`、`schema_version`、`game_version` 正确，id 与目录名一致。
 2. 内容：所有新增条目 id 属于本包命名空间；跨包引用已写入 `dependencies`。
-3. 字段：对照[字段速查](reference-fields.md)检查类型、范围、默认值。
+3. 字段：对照[字段速查](ReferenceFields.md)检查类型、范围、默认值。
 4. 资源：模型、贴图、声音、预览图、`layout` 路径与文件都存在且安全。
 5. 校验：`modkit.py check` 通过。
 6. 打包：`modkit.py pack` 生成 `.aemod`，确认 zip 根目录直接是 `mod.json`。

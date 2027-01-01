@@ -11,12 +11,12 @@
   "op": "add",
   "data": {
     "name": "示例战术地图",
-    "layout": "maps/test_field.layout.json",
-    "heightfield": "maps/test_field_height.png",
-    "surface_mask": "maps/test_field_surface.png",
-    "minimap": "maps/test_field_minimap.png",
-    "preview": "maps/test_field_preview.png",
-    "model": "models/prop.glb"
+    "layout": "Maps/TestFieldLayout.json",
+    "heightfield": "Maps/TestFieldHeight.png",
+    "surface_mask": "Maps/TestFieldSurface.png",
+    "minimap": "Maps/TestFieldMinimap.png",
+    "preview": "Maps/TestFieldPreview.png",
+    "model": "Models/Prop.glb"
   }
 }
 ```
@@ -35,7 +35,7 @@
 
 ## layout JSON 完整示例
 
-`maps/test_field.layout.json`：
+`Maps/TestFieldLayout.json`：
 
 ```json
 {
@@ -81,17 +81,17 @@
 | `props` | `[[x,z], ...]`，≤512 个；坐标在地图内；需同时配置 `map.model` 才会生成 |
 
 - 地图坐标范围是 `[-size_m/2, size_m/2]`；`roads` 与 `objective` 不参与该坐标范围校验。
-- `roads` 连接 `nodes` 形成 `AStar3D` 路网；`width` 是该边宽度。
+- `roads` 连接 `nodes` 形成路网；`width` 是该边宽度。
 - `buildings` 每个元素包含 5 个数：`x, z, w, h, d`，不要把 5 个数漏写成 4 个。
 - `props` 每个元素是 `[x,z]` 两个数；没有 `map.model` 时不会生成实例。
-- 地图注册进 `Protocol.MAPS` 与地图选择列表。
+- 地图注册进游戏地图列表，并出现在地图选择界面。
 
 ## 资源准备
 
 - `heightfield`：允许 `png/jpg/webp`；红色通道乘以 `relief_m` 作为地形高度。`relief_m` 为 0 时地形高度不变化。
 - `surface_mask`：作为地形贴图使用，建议与布局尺寸一致。
 - `minimap`、`preview`：用于界面展示的图片。
-- `model`：`props` 的实例模型；API 2 模型加载规则同样适用：`glb/gltf`、PackedScene、1~256 个非空 `MeshInstance3D`、外部 `uri` 内嵌 `data:`。
+- `model`：`props` 的实例模型；须为包内真实存在的 `glb/gltf`，并按模型资源规则通过校验。
 - 资源字段都是包内相对路径；不要写绝对路径、`..` 或包外路径。
 
 ## 常见错误
