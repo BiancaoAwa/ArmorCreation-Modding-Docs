@@ -22,7 +22,6 @@ SITE_TITLE = "装甲工程师模组开发文档"
 SITE_DESC = "面向《装甲工程师》（ArmorCreation）模组作者与 AI Agent 的中文文档，对应游戏 0.81.0。"
 SITE_URL = "https://biancaoawa.github.io/ArmorCreation-Modding-Docs"
 REPO_URL = "https://github.com/BiancaoAwa/ArmorCreation-Modding-Docs"
-RELEASE_URL = "https://github.com/BiancaoAwa/ArmorCreation-Mods"
 
 NAV_GROUPS = [
     (
@@ -288,7 +287,6 @@ def shell(
             '</div>'
             '<div class="wiki-tab-group wiki-tab-right">'
             f'<a class="wiki-tab" href="{root}docs/GettingStarted.html">快速开始</a>'
-            f'<a class="wiki-tab" href="{RELEASE_URL}" target="_blank" rel="noopener">模组发布页</a>'
             '</div></nav>'
         )
         article_html = f'<div class="wiki-home">{body}</div>'
@@ -361,7 +359,7 @@ def shell(
   <div class="layout">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">{nav}</div>
-      <div class="sidebar-foot"><a href="{RELEASE_URL}" target="_blank" rel="noopener">模组发布页</a><span>CC BY-SA 4.0</span></div>
+      <div class="sidebar-foot"><span>CC BY-SA 4.0</span></div>
     </aside>
     <button class="sidebar-backdrop" type="button" aria-label="关闭文档导航"></button>
     <main class="main" id="content">
@@ -371,7 +369,7 @@ def shell(
         {pager}
         <footer class="footer">
           <span>《装甲工程师》（ArmorCreation）模组开发文档 · 游戏 0.81.0</span>
-          <span><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="{RELEASE_URL}" target="_blank" rel="noopener">模组发布页</a> · CC BY-SA 4.0</span>
+          <span><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a> · CC BY-SA 4.0</span>
         </footer>
       </div>
     </main>

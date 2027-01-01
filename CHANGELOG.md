@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- 移除站点导航、侧栏与页脚的外部模组发布页入口，以及 README 中对应的发布仓库链接；发布仓库目录示例改为通用名称，文档站只保留文档仓库、作者与许可信息。
 - 将 `0.81.0` 当前支持内容与旧版弃用内容合并进各主题分块：在[条目类型与字段速查](docs/ReferenceFields.md)新增“支持状态速查”（当前支持、编辑器预设、LOCAL、部分支持、仅官方、非模组 type）；在[动力、传动与机动逻辑](docs/MobilityPowertrain.md)补充旧蓝图发动机、旧版四挡/基础传动、旧式变速箱、旧版散热器与经典悬挂/轮型；在[武器、装填与火控逻辑](docs/WeaponFireControl.md)补充旧版自动装弹机与旧版兵工厂弹药兼容；在[护甲、复合装甲与附加板](docs/ArmorCompositePlate.md)补充旧版分层/间隙装甲；在[兼容性与版本边界](docs/Compatibility.md)汇总旧版载具结构（轮罩、固定顶盖观察塔、旧开口）、旧车辆 JSON、旧版早期测试舰船档案、旧生涯存档与已移除的 `drive_shaft`/`power_id`。
 - 同步更新[术语表](docs/Glossary.md)“旧版与支持状态”术语、[常见问题](docs/Faq.md)、[文档目录](docs/Directory.md)、[车辆蓝图与设计码](docs/BlueprintSharing.md)、[视觉、音频与本地内容](docs/VisualsAudioLocale.md)与 README，移除独立的旧版总表页面并将入口改回各主题页。
 - 新增[动力、传动与机动逻辑](docs/MobilityPowertrain.md)：解析六类发动机族与尺寸/功率/排量/增压公式、多机 0.56 权重与备用机、启动/散热/过热/油耗、油箱容量与续航、五种变速箱与齿比/主减速比/换挡、牵引与爬坡诊断、转向机构、悬挂目录与静沉分析、履带/轮胎与接地压力。

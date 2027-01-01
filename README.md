@@ -81,9 +81,8 @@ python modkit.py check examples\ExampleConfigArmorPack\mod
 - 复合装甲 `composite` 作为车间方案时同样受 `150 mm` 总厚上限约束（`2×shell_mm + Σ层厚`）；附加板 `plate` 单板厚度上限 `150 mm`。更厚的整体结构防护用基础结构装甲（`8~300 mm`）或模块化装甲。
 - 改包、换包或切换启用组合后，必须完全退出并重启游戏。
 
-## 相关仓库
+## 作者
 
-- 模组发布与下载：[BiancaoAwa/ArmorCreation-Mods](https://github.com/BiancaoAwa/ArmorCreation-Mods)
 - 作者：[Biancao Awa](https://afdian.com/a/bc_awa)
 
 ## 许可

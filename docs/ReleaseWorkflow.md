@@ -106,7 +106,7 @@ README 建议面向玩家，不写内部过程、设计依据、资料来源或�
 模组发布仓库可以按模组 id 分目录，如下只是结构示例：
 
 ```text
-ArmorCreation-Mods/
+ExampleModRelease/
 ├─ README.md
 └─ mods\
    ├─ other.armor\
