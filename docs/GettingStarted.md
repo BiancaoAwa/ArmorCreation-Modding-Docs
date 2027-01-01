@@ -90,7 +90,7 @@ example.pack/
 - `id` 的冒号前必须是本包 `id`，新增条目不能写进 `core:` 或别人的命名空间。
 - `base` 只接受 `core:` 原版护甲模板；这里继承 `core:rolled`（均质轧制装甲钢）。
 - `protection` 三个数字依次为动能（AP/APDS/APFSDS）、破甲（HEAT）、高爆（HE/HESH）系数；原版轧制钢基准为 `1.00 / 1.00 / 1.00`。
-- `density_kg_m3` 只影响装甲质量；`durability` 是结构耐久系数，反映抗多发表现。
+- `density_kg_m3` 只影响装甲质量；`durability` 是结构耐久系数，影响复合层/模块化内层受击后的结构血量损失速度，不改变单发穿透判定（详见[装甲与弹道结算逻辑](ArmorBallistics.md)）。
 - 未写的字段可由 `base` 的原版模板补齐；写了字段表之外的字段会直接报错。
 
 ### 3. 校验与打包

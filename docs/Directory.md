@@ -17,7 +17,8 @@
 2. [完整实战](Walkthrough.md)：从零做一个带配置项的装甲包。
 3. [mod.json 清单](Manifest.md) 与[内容条目](Content.md)：理解清单字段、条目操作与命名空间。
 4. [护甲、复合装甲与附加板](ArmorCompositePlate.md)：掌握最常用的三类数据条目。
-5. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
+5. [装甲与弹道结算逻辑](ArmorBallistics.md)：理解穿深、等效厚度、跳弹、复合层、磨损与材料系数如何参与结算。
+6. [打包格式与包体规则](PackagingRules.md)、[发布流程与模板](ReleaseWorkflow.md) 与[调试与常见错误](Debugging.md)：校验、打包、安装和排查。
 
 ### 路径 B：数据包进阶与跨模组协作
 
@@ -79,7 +80,8 @@
 | 文档 | 内容 |
 | --- | --- |
 | [护甲、复合装甲与附加板](ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
-| [常见做法](Recipes.md) | 新增材料、引用外部材料、厚复合结构、附加板、跨包补丁、模板与可调配置 |
+| [装甲与弹道结算逻辑](ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
+| [常见做法](Recipes.md) | 新增材料、引用外部材料、150 mm 上限复合结构、附加板、跨包补丁、模板与可调配置 |
 | [地图与布局](MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则与排错 |
 | [视觉、音频与本地内容](VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 规则 |
 | [资源与模型规范](AssetsAndResources.md) | 资源路径规则、图片/音频/模型限制、`assets_redirects` 与同步边界 |
@@ -128,7 +130,8 @@
 | 我想…… | 先读 | 再查 |
 | --- | --- | --- |
 | 做一个最小模组 | [快速开始](GettingStarted.md) | [Manifest](Manifest.md)、[Content](Content.md) |
-| 新增装甲材料或复合装甲 | [护甲、复合装甲与附加板](ArmorCompositePlate.md) | [Recipes](Recipes.md)、[CoreIds](CoreIds.md) |
+| 新增装甲材料或复合装甲 | [护甲、复合装甲与附加板](ArmorCompositePlate.md) | [装甲与弹道结算逻辑](ArmorBallistics.md)、[Recipes](Recipes.md)、[CoreIds](CoreIds.md) |
+| 调装甲数值或解释击穿、跳弹、磨损现象 | [装甲与弹道结算逻辑](ArmorBallistics.md) | [护甲、复合装甲与附加板](ArmorCompositePlate.md)、[Recipes](Recipes.md) |
 | 让数值随配置项变化 | [Manifest](Manifest.md) 的 `settings` | [Content](Content.md) 的配置值替换、[Recipes](Recipes.md) |
 | 跨模组引用或修改条目 | [Content](Content.md) 的跨包权限 | [Recipes](Recipes.md)、[LoadOrderAndLifecycle](LoadOrderAndLifecycle.md) |
 | 替换原版贴图或音效 | [Manifest](Manifest.md) 的 `assets_redirects` | [AssetsAndResources](AssetsAndResources.md)、[VisualsAudioLocale](VisualsAudioLocale.md) |

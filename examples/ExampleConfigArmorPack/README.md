@@ -4,7 +4,7 @@
 
 - `mod.json`：声明 `durability_mul` 配置项（number，0.5~2.0，默认 1.0）
 - `content/Armor.json`：两种护甲材料，其中双相钢的 `durability` 读取 `durability_mul`
-- `content/Composites.json`：170 mm 多层复合装甲
+- `content/Composites.json`：150 mm 多层复合装甲
 - `content/Plates.json`：25 mm 附加板
 
 校验：

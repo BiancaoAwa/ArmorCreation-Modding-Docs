@@ -89,7 +89,7 @@ API 1 的 `missile` 写其余字段一律报“需要 API 2”；API 2 的 `devi
 ### 护甲与板件
 
 - `armor`：`protection` 每项 ≥0；`density_kg_m3`、`durability` 为有限非负数；`base` 必须是原版护甲 id。
-- `composite`：`layers` 不能为空；每层必须是 `{material: 字符串, thickness_mm: >0}`；`material` 必须写 `core:` 原版材料或完整模组材料 id，无前缀核心 id 会报“缺少材料”；模组复合装甲没有 150 mm 总厚上限；`shell_mm` 只要求 ≥0 有限数。
+- `composite`：`layers` 不能为空；每层必须是 `{material: 字符串, thickness_mm: >0}`；`material` 必须写 `core:` 原版材料或完整模组材料 id，无前缀核心 id 会报“缺少材料”；`shell_mm` 只要求 ≥0 有限数。内容加载校验较宽松，但作为车间可用方案必须满足：层数 `1~12`、每层 `≥2 mm`、`shell_mm` 为 `0` 或 `2~32 mm`、总厚 `2×shell_mm + Σ层厚 ≤150 mm`、方案名不超过 48 字符；`shell_mm` 是两侧各一层同厚轧制钢的单片厚度，计入总厚、质量与防护。
 - `plate`：`width_m ≤7.1`、`height_m ≤3.9`、`thickness_mm ≤150`；默认宽 1、高 1、厚 30；超出报“装甲板超出车间尺寸”。
 - `part`：`size_m` 每维必须 `>0`；`base` 必须是对应类型的 `core:` 原版 id。省略 `base` 时数据回退 `crate`；`model` 字段在 `0.81.0` 只做格式与资源校验，运行时不用于替换装饰件模型。
 - 缺省回退：省略 `base` 的 `armor`、`engine`、`suspension`、`machine_gun` 分别沿用 `rolled`、`v_gas`、`S06`、`mg_0` 的数据；如果本意是新建独立参数，建议显式写 `base`，避免静默继承。

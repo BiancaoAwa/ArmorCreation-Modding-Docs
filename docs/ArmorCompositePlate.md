@@ -5,7 +5,7 @@
 | type | 用途 | 关键字段 | 厚度上限 |
 | --- | --- | --- | --- |
 | `armor` | 单种装甲材料 | `base`、`density_kg_m3`、`protection`、`durability` | 无 |
-| `composite` | 多层复合装甲 | `shell_mm`、`layers[].material`、`layers[].thickness_mm` | 模组校验无总厚上限 |
+| `composite` | 多层复合装甲 | `shell_mm`、`layers[].material`、`layers[].thickness_mm` | 车间方案总厚 `2×shell_mm + Σ层厚 ≤150 mm` |
 | `plate` | 披挂/附加装甲板 | `width_m`、`height_m`、`thickness_mm` | 单板 `thickness_mm ≤150` |
 
 ## 护甲材料 armor
@@ -33,7 +33,7 @@
 | `color` | HTML 颜色 | 装甲材料显示色 |
 | `density_kg_m3` | ≥0 有限数 | 密度，影响装甲质量 |
 | `protection` | 3 个 ≥0 数字 | 依次为动能（AP/APDS/APFSDS）、破甲（HEAT）、高爆（HE/HESH）系数 |
-| `durability` | ≥0 有限数 | 结构耐久系数，影响抗多发表现 |
+| `durability` | ≥0 有限数 | 结构耐久系数，影响复合层/模块化内层受击后的结构血量损失速度；越高损失越慢 |
 
 ### 原版护甲模板
 
@@ -54,7 +54,7 @@
 - `protection` 是三个方向的防护系数，分别对应三类威胁，不要只写一个综合值。
 - `protection` 是游戏防护模型的相对系数，不是“等效 RHA 毫米数”；不同材料的实际击穿表现还受厚度、入射角与命中部位影响。调参时请以游戏内测试为准，不要把系数直接换算成穿深。
 - `density_kg_m3` 只影响装甲质量；它不参与防护系数计算。
-- `durability` 是结构耐久系数，不是厚度；抗多发差的材料可以降低该值。
+- `durability` 是结构耐久系数，不是厚度；它不是穿透系数，而是影响复合层/模块化内层被命中后血量下降的快慢。车体 11 个基础结构面当前不读取材料耐久，完整结算规则见[装甲与弹道结算逻辑](ArmorBallistics.md)。
 - `base` 决定继承的原版模板；新条目建议选最接近的原版模板，再覆盖字段。
 - 数值字段接受小数；`density_kg_m3`、`durability` 与 `protection` 每项都必须通过 `num`/`vec` 校验，为有限非负数。
 
@@ -95,10 +95,10 @@
     "name": "示例重型复合装甲",
     "shell_mm": 0,
     "layers": [
-      { "material": "core:hard", "thickness_mm": 35 },
-      { "material": "core:ceramic", "thickness_mm": 65 },
-      { "material": "core:air", "thickness_mm": 25 },
-      { "material": "core:rolled", "thickness_mm": 45 }
+      { "material": "core:hard", "thickness_mm": 30 },
+      { "material": "core:ceramic", "thickness_mm": 55 },
+      { "material": "core:air", "thickness_mm": 15 },
+      { "material": "core:rolled", "thickness_mm": 35 }
     ]
   }
 }
@@ -106,19 +106,18 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `name` | 非空字符串 | 显示名 |
-| `shell_mm` | ≥0 有限数 | 外壳厚度，可填 `0` |
-| `layers` | 至少 1 层 | 每层 `{ "material": 字符串, "thickness_mm": >0 }` |
+| `name` | 非空字符串 | 显示名；作为车间方案名时不超过 48 个字符 |
+| `shell_mm` | ≥0 有限数 | 两侧外壳钢板的单片厚度，可填 `0`；可用方案为 `0` 或 `2~32 mm` |
+| `layers` | 至少 1 层，至多 12 层 | 每层 `{ "material": 字符串, "thickness_mm": >0 }`；可用方案每层需 `≥2 mm` |
 
 校验规则：
 
 - `material` 必须写 `core:` 原版材料，或已加载模组的完整材料 id（例如 `other.armor:steel_panel`）；无前缀核心 id（如 `ceramic`）会被判为缺少材料。
 - 引用模组材料时，对应模组必须已启用且在本包之前加载；建议在 `dependencies` 中声明，以确保加载顺序稳定。
-- `layers` 不能为空；每层 `thickness_mm` 必须 `>0`，可以写小数。
-- 模组复合装甲校验**没有 150 mm 总厚上限**；上例总厚 `35 + 65 + 25 + 45 = 170 mm` 是合法的复合结构。
-- `shell_mm` 只是外壳厚度字段，不是外壳材料；外壳材料/附加层用 `layers` 表达。`shell_mm` 只要求是 ≥0 的有限数，可以填 `0` 或小数（例如 `12.5`）。
-- 层顺序按现实结构从外到内填写：面板、陶瓷、层间/间隙、背板。
-- 复合装甲引用的是材料条目本身，材料条目的防护系数、密度和耐久仍按其定义生效。
+- 模组内容加载只检查 `layers` 非空、每层 `material` 为字符串且 `thickness_mm > 0`；但方案放进车间并写入车辆设计时还要通过完整的有效性检查：层数 `1~12`、每层 `≥2 mm`、`shell_mm` 为 `0` 或 `2~32 mm`、总厚度 `2×shell_mm + Σ层厚 ≤150 mm`、方案名不超过 48 字符。内容校验通过但超出这些范围的 `composite`，在车间布置后可能无法作为合法车辆保存或进入试车。
+- `shell_mm` 不是“只记录、不参与计算”的字段：游戏会按 `shell_mm` 在 `layers` 最前和最后各加一层同厚的 `rolled` 轧制钢外壳，同时计入总厚度、质量与防护。总厚度按 `2×shell_mm + Σlayers.thickness_mm` 计算。
+- 层顺序按现实结构从外到内填写：面板、陶瓷、层间/间隙、背板；`air` 层不提供防护与质量，只占据层序和总厚度，在实体层之间形成空隙。
+- 复合装甲引用的是材料条目本身，材料条目的防护系数、密度和耐久按其定义生效；选材数值对照见[装甲与弹道结算逻辑](ArmorBallistics.md)。
 
 ### 复合层选材参考
 
@@ -142,18 +141,18 @@
   "op": "add",
   "data": {
     "name": "带外壳的复合结构",
-    "shell_mm": 12.5,
+    "shell_mm": 8,
     "layers": [
-      { "material": "core:hard", "thickness_mm": 22.5 },
-      { "material": "core:ceramic", "thickness_mm": 62 },
+      { "material": "core:hard", "thickness_mm": 18 },
+      { "material": "core:ceramic", "thickness_mm": 48 },
       { "material": "core:elastic", "thickness_mm": 8 },
-      { "material": "core:rolled", "thickness_mm": 38 }
+      { "material": "core:rolled", "thickness_mm": 32 }
     ]
   }
 }
 ```
 
-总厚计算：`22.5 + 62 + 8 + 38 = 130.5 mm`；`shell_mm` 单独记录外壳厚度，不参与 `layers` 的层厚求和，也不受 150 mm 附加板上限限制。
+总厚计算：`2×8 + 18 + 48 + 8 + 32 = 122 mm`。`shell_mm` 是两侧钢板各自的厚度，因此合计为 `16 mm`；这 `16 mm` 同样计入车间方案的 `150 mm` 总厚上限，不能把 `shell_mm` 当成不计入总厚的附加项。
 
 ### 排错速查
 
@@ -161,7 +160,7 @@
 | --- | --- |
 | 报“缺少材料” | `layers[].material` 是否拼错、是否漏写 `core:`、目标模组是否启用并在 `dependencies` 中声明 |
 | 报“字段无效” | 是否把 `thickness_mm` 写进了 `shell_mm`、是否出现字段表之外的键 |
-| 报“装甲板超出车间尺寸” | 如果是 `composite` 不会触发；检查是不是误写成了 `plate`，或 `plate` 的宽高厚超限 |
+| 车间提示“方案须保留实体装甲，每层至少 2 mm，总厚度至多 150 mm” | 层数是否超过 12、某层是否小于 2 mm、`shell_mm` 是否落在 `0` 或 `2~32 mm` 之外，或 `2×shell_mm + Σ层厚` 超过 150 mm |
 | 层顺序不对导致测试结果反直觉 | 逐层核对是否按“外→内”排列；不要把背板写在最外层 |
 
 ### 引用其他模组的材料
@@ -221,7 +220,7 @@
 
 - 超出范围报“装甲板超出车间尺寸”。
 - `model` 可省略；使用自定义模型时，文件必须在包内且扩展名为 `glb`/`gltf`。
-- `plate` 是附加板件，不是复合装甲层。需要超过 150 mm 的结构时，改用 `composite`。
+- `plate` 是附加板件，不是复合装甲层。需要超过 150 mm 的结构厚度时，改用基础结构装甲（原版允许 `8~300 mm`）或模块化装甲；`composite` 条目在车间方案中同样受 `≤150 mm` 上限约束。
 
 ## composite 与 plate 怎么选
 
@@ -230,5 +229,6 @@
 | 单种新材料 | `armor` |
 | 多种材料按层叠加、含陶瓷/间隙/背板 | `composite` |
 | 车间里披挂的整块附加板，厚度 ≤150 mm | `plate` |
-| 超过 150 mm 的复合结构 | `composite` |
+| 需要 150 mm 以内的多层复合结构 | `composite`（两侧外壳计入总厚） |
+| 需要超过 150 mm 的整体结构装甲 | 基础结构装甲（`8~300 mm`）或模块化装甲，不是 `composite` 条目 |
 | 只想复用已有材料做一层 | 写进 `composite.layers`，不要复制成一个新 `armor` |

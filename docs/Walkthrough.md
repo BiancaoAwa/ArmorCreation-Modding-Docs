@@ -9,7 +9,7 @@
 - API：`1` / schema：`1`
 - 内容：
   - 两种材料：`duplex_steel`（钢）、`cermet`（金属陶瓷）
-  - 一套 170 mm 复合装甲 `heavy_array`
+  - 一套 150 mm 复合装甲 `heavy_array`
   - 一块 25 mm 附加板 `duplex_plate`
   - 配置项 `durability_mul`：调整 `duplex_steel` 的耐久系数
 
@@ -117,10 +117,10 @@ example.armorpack/
     "name": "示例重型复合装甲",
     "shell_mm": 0,
     "layers": [
-      { "material": "example.armorpack:duplex_steel", "thickness_mm": 35 },
-      { "material": "core:ceramic", "thickness_mm": 65 },
-      { "material": "core:air", "thickness_mm": 25 },
-      { "material": "example.armorpack:duplex_steel", "thickness_mm": 45 }
+      { "material": "example.armorpack:duplex_steel", "thickness_mm": 30 },
+      { "material": "core:ceramic", "thickness_mm": 60 },
+      { "material": "core:air", "thickness_mm": 20 },
+      { "material": "example.armorpack:duplex_steel", "thickness_mm": 40 }
     ]
   }
 }
@@ -144,7 +144,7 @@ example.armorpack/
 
 说明：
 
-- 复合层总厚 `35 + 65 + 25 + 45 = 170 mm`，属于 `composite`，不受 `plate` 的 150 mm 单板限制。
+- 复合层总厚 `30 + 60 + 20 + 40 = 150 mm`，正好是车间可用复合方案的上限；层数 4（≤12）、每层 ≥2 mm、`shell_mm = 0`，可以合法保存与试车。超过 150 mm 的整体结构应改用基础结构装甲（`8~300 mm`）或模块化装甲，而不是加厚 `composite`。
 - 同包材料可直接在 `layers[].material` 中引用。
 - 附加板宽 1.8 ≤7.1、高 1.4 ≤3.9、厚 25 ≤150。
 
@@ -163,7 +163,7 @@ example.armorpack/
 ## 内容
 
 - 两种装甲材料：双相钢、金属陶瓷
-- 一套 170 mm 复合装甲
+- 一套 150 mm 复合装甲
 - 一块 25 mm 附加板
 - 配置项：双相钢耐久倍率 `durability_mul`（0.5~2.0，默认 1.0）
 ```
@@ -176,7 +176,7 @@ example.armorpack/
 ## 0.1.0
 
 - **新增** 两种装甲材料
-- **新增** 一套 170 mm 复合装甲
+- **新增** 一套 150 mm 复合装甲
 - **新增** 一块 25 mm 附加板
 - **新增** 双相钢耐久配置项
 ```

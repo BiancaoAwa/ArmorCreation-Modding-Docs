@@ -28,7 +28,8 @@
 ## 尺寸与结构上限
 
 - `plate` 仍限 `width_m ≤7.1`、`height_m ≤3.9`、`thickness_mm ≤150`。
-- `composite.layers` 每层只要求 `thickness_mm >0`，模组条目校验没有总厚上限。
+- `composite` 模组内容加载只要求 `layers` 非空且每层 `thickness_mm >0`；但作为车间方案保存时还受 `1~12` 层、每层 `≥2 mm`、`shell_mm` 为 `0` 或 `2~32 mm`、总厚 `2×shell_mm + Σ层厚 ≤150 mm` 约束。
+- 基础结构装甲面允许 `8~300 mm`；模块化装甲外壳 `4~280 mm`。
 - `crew_look.binding_version` 只支持 `1` 或 `2`。
 - 文件、包体与导入限制见[打包格式与包体规则](PackagingRules.md)。
 

@@ -60,9 +60,9 @@
 | 护甲材料 | armor | 单种装甲材料条目，字段含 `base`、`density_kg_m3`、`protection`、`durability` |
 | 防护向量 | protection | `[动能, 破甲, 高爆]` 三轴防护系数；原版轧制钢为 `1.00/1.00/1.00` |
 | 材料密度 | density_kg_m3 | 单位为 kg/m³；只影响装甲质量，不参与防护系数计算 |
-| 结构耐久 | durability | 抗多发表现系数，不是厚度 |
+| 结构耐久 | durability | 复合装甲/模块化内层受击后结构血量损失公式的系数；越高掉血越慢，不是穿透系数 |
 | 复合装甲 | composite | 多层结构条目，由 `shell_mm` 与 `layers[].material` / `thickness_mm` 组成 |
-| 外壳厚度 | shell_mm | 复合装甲的外壳厚度字段；不是外壳材料，不参与层厚求和 |
+| 外壳厚度 | shell_mm | 复合装甲两侧各一层同厚轧制钢外壳的单片厚度；总厚 = `2×shell_mm + Σ层厚` |
 | 复合层 | layer | `composite.layers` 中的一层，含 `material` 与 `thickness_mm` |
 | 附加板 | plate | 车间披挂板件条目，宽 ≤7.1 m、高 ≤3.9 m、厚 ≤150 mm |
 | RHA | Rolled Homogeneous Armor | 均质轧制装甲钢，原版 `core:rolled`，防护基准 1.00/1.00/1.00 |
@@ -70,8 +70,12 @@
 | KE | Kinetic Energy | 动能弹；`protection` 第一轴 |
 | HEAT | High-Explosive Anti-Tank | 破甲弹；`protection` 第二轴 |
 | HE / HESH | High-Explosive / HESH | 高爆/碎甲弹；`protection` 第三轴 |
+| 等效厚度 | effective thickness | 命中时用于和剩余穿深比较的装甲厚度，包含倾角、转正、接缝、过匹配、复合层路径等修正 |
+| 跳弹窗口 | bounce window | 判定跳弹或 HEAT 高倾角失效的倾角阈值，作用在 `1−cosθ` 上而不是角度上 |
+| 转正 | normalization | 弹种对倾角的修正系数；正数减轻斜置等效厚度，负数加重 |
+| 过匹配 | overmatch / thin cover | 大口径弹打薄板时降低跳弹概率并减轻角度惩罚的修正，按口径/厚度比 `1.5~4.3` 过渡 |
 | NERA | Non-Explosive Reactive Armor | 非爆炸反应装甲；AC 中用 `composite` 多层结构表达，没有独立类型 |
-| ERA | Explosive Reactive Armor | 爆炸反应装甲；游戏没有独立 ERA 类型，只能使用已有类型与资源表达 |
+| ERA | Explosive Reactive Armor | 爆炸反应装甲；游戏内置 7 种原版模块（Kontakt-1/5、Relikt、ARAT I/II、Nozh、FY-5），模组没有独立 ERA 内容类型 |
 | APS | Active Protection System | 主动防御系统，对应 `aps` 条目 |
 
 ## API 2、Lua 与设备

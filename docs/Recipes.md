@@ -115,29 +115,29 @@
 
 要点：目标模组必须已安装并启用；`dependencies` 版本要满足目标包实际版本；缺任一条件时报“缺少材料”或依赖错误。
 
-## 3. 超过 150 mm 的复合结构
+## 3. 做到 150 mm 上限的复合结构
 
 `content/Composites.json`：
 
 ```json
 {
   "type": "composite",
-  "id": "example.pack:thick_array",
+  "id": "example.pack:max_array",
   "op": "add",
   "data": {
-    "name": "厚复合结构",
+    "name": "满额复合结构",
     "shell_mm": 0,
     "layers": [
-      { "material": "core:hard", "thickness_mm": 40 },
-      { "material": "core:ceramic", "thickness_mm": 80 },
-      { "material": "core:air", "thickness_mm": 20 },
-      { "material": "core:rolled", "thickness_mm": 60 }
+      { "material": "core:hard", "thickness_mm": 35 },
+      { "material": "core:ceramic", "thickness_mm": 65 },
+      { "material": "core:air", "thickness_mm": 15 },
+      { "material": "core:rolled", "thickness_mm": 35 }
     ]
   }
 }
 ```
 
-总厚 `40 + 80 + 20 + 60 = 200 mm`。`composite` 的模组校验没有总厚上限；只有 `plate` 限 150 mm。
+总厚 `35 + 65 + 15 + 35 = 150 mm`，正好是车间可用复合方案的上限：层数 `1~12`、每层 `≥2 mm`、`shell_mm` 为 `0` 或 `2~32 mm`、总厚 `2×shell_mm + Σ层厚 ≤150 mm`。内容加载时的校验较宽松，但超过这些范围的方案在车间布置后无法作为合法设计保存或进入试车；需要超过 150 mm 的整体结构时，应改用基础结构装甲（`8~300 mm`）或模块化装甲，而不是继续加厚 `composite`。
 
 ## 4. 做一个 150 mm 附加板
 
@@ -288,7 +288,7 @@
 
 ## 10. 复合层使用小数厚度与外壳厚度
 
-厚度允许小数，`shell_mm` 也可以是非零小数；`composite` 仍不受附加板 150 mm 上限约束：
+厚度允许小数，`shell_mm` 也可以是非零小数，但两侧外壳仍计入总厚度；整个方案必须满足 `2×shell_mm + Σ层厚 ≤150 mm`、每层 `≥2 mm`、层数 `1~12`、`shell_mm` 为 `0` 或 `2~32 mm`：
 
 ```json
 {
@@ -307,7 +307,7 @@
 }
 ```
 
-要点：`shell_mm` 是外壳厚度字段，不是新材料；每层 `thickness_mm` 必须 `>0`；`layers` 不能为空。
+要点：示例总厚为 `2×12.5 + 27.5 + 47.5 + 32.5 = 132.5 mm`，符合 150 mm 上限。`shell_mm` 是两侧各一层同厚轧制钢的**单片**厚度，不是新材料，也不是不计入总厚的附加项；每层 `thickness_mm` 必须 `≥2 mm`，`layers` 必须有 1~12 层。
 
 ## 11. 用 `settings` 做可调材料
 

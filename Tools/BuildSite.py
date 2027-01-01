@@ -45,7 +45,8 @@ NAV_GROUPS = [
         "内容专题",
         [
             ("ArmorCompositePlate", "护甲、复合装甲与附加板", "armor、composite、plate 的字段、数值口径与示例。"),
-            ("Recipes", "常见做法", "新增材料、引用外部材料、厚复合结构、附加板、跨模组补丁与配置。"),
+            ("ArmorBallistics", "装甲与弹道结算逻辑", "穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则。"),
+            ("Recipes", "常见做法", "新增材料、引用外部材料、150 mm 上限复合结构、附加板、跨模组补丁与配置。"),
             ("MapAuthoring", "地图与布局", "map 条目、布局 JSON、资源要求、坐标规则与排错。"),
             ("VisualsAudioLocale", "视觉、音频与本地内容", "theme、audio、music、voice、crew_look、crew_head、livery 与 LOCAL。"),
             ("AssetsAndResources", "资源与模型规范", "路径安全、图片、音频、glTF/GLB 限制、assets_redirects 与同步。"),

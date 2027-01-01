@@ -23,6 +23,7 @@
 | 清单与内容规范 | [内容条目](docs/Content.md) | `content/` 与 `patches/`、`add/patch/replace/remove`、命名空间、继承与实际作用 |
 | 清单与内容规范 | [条目类型与字段速查](docs/ReferenceFields.md) | 全部 `type` 的字段类型、通用规则、关键校验与错误定位 |
 | 内容专题 | [护甲、复合装甲与附加板](docs/ArmorCompositePlate.md) | `armor`、`composite`、`plate` 字段、数值口径、示例与选型 |
+| 内容专题 | [装甲与弹道结算逻辑](docs/ArmorBallistics.md) | 穿深预算、等效厚度、转正与跳弹、复合层路径、耐久磨损与反应装甲规则 |
 | 内容专题 | [常见做法](docs/Recipes.md) | 新增材料、引用外部材料、超 150 mm 复合结构、附加板、跨模组补丁与配置 |
 | 内容专题 | [地图与布局](docs/MapAuthoring.md) | `map` 条目、完整布局 JSON、资源要求、坐标规则、本地自检与排错 |
 | 内容专题 | [视觉、音频与本地内容](docs/VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 配置 |
@@ -61,7 +62,7 @@ examples\ExampleArmorPack\
       └─ Plates.json      # 30 mm 附加板
 ```
 
-`examples/ExampleConfigArmorPack/` 对应[完整实战](docs/Walkthrough.md)，额外演示 `settings` 配置项与 170 mm 复合装甲：
+`examples/ExampleConfigArmorPack/` 对应[完整实战](docs/Walkthrough.md)，额外演示 `settings` 配置项与 150 mm 复合装甲：
 
 ```text
 python modkit.py check examples\ExampleArmorPack\mod
@@ -75,7 +76,7 @@ python modkit.py check examples\ExampleConfigArmorPack\mod
 - 新增条目只能使用本包的命名空间：`example.pack:条目名`。
 - 跨包修改或引用只允许 `core:`、自己或 `dependencies` 中声明的包；`optional_dependencies` 不算修改授权。
 - `game_version` 只写下界，例如 `>=0.71.0`，不写上界。
-- 复合装甲 `composite` 无模组总厚上限；附加板 `plate` 单板厚度上限 `150 mm`。
+- 复合装甲 `composite` 作为车间方案时同样受 `150 mm` 总厚上限约束（`2×shell_mm + Σ层厚`）；附加板 `plate` 单板厚度上限 `150 mm`。更厚的整体结构防护用基础结构装甲（`8~300 mm`）或模块化装甲。
 - 改包、换包或切换启用组合后，必须完全退出并重启游戏。
 
 ## 相关仓库
