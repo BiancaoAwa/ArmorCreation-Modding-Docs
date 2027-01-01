@@ -7,7 +7,8 @@
 - 本仓库是《装甲工程师》（ArmorCreation，简称 AC）的模组开发文档站，规则基线为游戏 `0.81.1`。
 - `docs/*.md` 是正文唯一来源；`site/` 由 `Tools/BuildSite.py` 生成且被 `.gitignore` 忽略，不要手改或提交 `site/`。
 - `Tools/BuildScriptCatalog.py` 扫描本地反编译目录，用显式规则表生成 `Tools/ScriptCatalog.json`、`docs/Mechanics.md` 与每条反编译脚本的独立空壳页（`docs/*.md`）；分类规则改动后先运行该脚本。
-- `Tools/BuildSite.py` 同时生成 `search-index.json`、`llms.txt` 与 `llms-full.txt`；导航页面来自其中的 `NAV_GROUPS`，脚本空壳页从 `Tools/ScriptCatalog.json` 自动加入构建与搜索索引（不加入侧栏）。
+- `Tools/BuildSite.py` 同时生成 `search-index.json`、`llms.txt` 与 `llms-full.txt`；导航页面来自其中的 `NAV_GROUPS`，脚本空壳页从 `Tools/ScriptCatalog.json` 自动加入构建与搜索索引（不加入侧栏）。搜索索引包含每页的 `keywords` 与 `headings`，页面底部渲染可点击的关键词索引栏。
+- 42 个常规与专题页面的关键词表位于 `Tools/SearchKeywords.json`（键为页面名）；新增或重命名常规页面时必须同步更新该表，脚本条目关键词由 `Tools/BuildScriptCatalog.py` 自动生成。
 - 公开站点：<https://biancaoawa.github.io/ArmorCreation-Modding-Docs/>。
 
 ## 写作与规范
@@ -30,6 +31,7 @@ docs/                 Markdown 正文
 examples/             可直接交给 ModKit check 的示例包
 Tools/BuildScriptCatalog.py  反编译脚本分类、机制树与空壳页生成（需要本地 decompiled_0811）
 Tools/BuildSite.py    构建站点、搜索索引、llms.txt 与 llms-full.txt
+Tools/SearchKeywords.json    常规与专题页面的关键词索引配置
 Tools/UnpackGame.py   只读提取 ArmorCreation.pck（0.81.0+）或 ArmorCreation.exe 内嵌 PCK（≤0.80.0）
 Tools/DecodeGameScripts.py  解码 *.gddec.bin 令牌缓冲为伪源码
 Tools/SiteAssets/     站点 CSS、JS、图标

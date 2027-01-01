@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 摘要入口 | `/llms.txt` | 站点标题、版本、文档分组、逐页标题/描述/链接，以及机器可读文件列表 |
 | 全量正文 | `/llms-full.txt` | 按导航顺序拼接的全部文档 Markdown 原文，每页前带 `docs/<Name>.md | 分组 | 标题` 来源注释 |
-| 搜索索引 | `/search-index.json` | 每页的 `title`、`group`、`url` 与纯文本 `text` 字段 |
+| 搜索索引 | `/search-index.json` | 每页的 `title`、`group`、`url`、`keywords`、`headings` 与纯文本 `text` 字段 |
 | Agent 维护说明 | 仓库根目录 `AGENTS.md` | 文档仓库写作规范、构建验证方式与拆包边界 |
 
 对应链接：
@@ -29,6 +29,8 @@
 | `title` | string | 页面标题，对应导航标题 |
 | `group` | string | 页面所属导航分组名 |
 | `url` | string | 相对站点根目录的页面路径，例如 `docs/ReferenceFields.html` |
+| `keywords` | string[] | 页面关键词索引，供搜索加权与页面底部关键词栏展示 |
+| `headings` | string[] | 页面二级、三级标题列表，供按章节搜索与结果提示 |
 | `text` | string | 由页面 HTML 去标签并压缩空白后的纯文本 |
 
 单条示例：
@@ -38,9 +40,18 @@
   "title": "条目类型与字段速查",
   "group": "模组流程",
   "url": "docs/ReferenceFields.html",
+  "keywords": ["条目类型", "字段速查", "字段类型", "校验", "schema"],
+  "headings": ["条目类型", "字段规则", "校验与错误定位"],
   "text": "本页列出全部条目类型与字段规则……"
 }
 ```
+
+## 关键词索引与搜索
+
+- 42 个常规与专题页面的人工关键词表位于 `Tools/SearchKeywords.json`，页面名对应数组键；文档构建会检查每页是否存在关键词配置。
+- 反编译脚本条目的关键词由 `Tools/BuildScriptCatalog.py` 的 `script_keywords()` 自动生成并写入 `Tools/ScriptCatalog.json`，包含源路径、脚本名、继承类、系统/分类/子分类与预载目标；`Mechanics` 页面额外汇总全部系统与分类名称。
+- 每个页面底部渲染“关键词索引”栏，点击关键词可打开搜索并直接检索；页面 `<head>` 同时输出 `meta keywords`。
+- 站内搜索对多个以空格分隔的词做 AND 匹配，按页面标题、关键词、章节标题与正文加权排序，并在结果中展示命中的关键词与章节。
 
 ## 生成方式与更新时机
 

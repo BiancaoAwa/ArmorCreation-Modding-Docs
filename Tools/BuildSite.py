@@ -248,6 +248,50 @@ if _script_manifest.exists():
             "desc": f"{_entry['source']}（{_entry['system']} / {_entry['category']} / {_entry['subcategory']}）",
         }
 
+_search_keywords_path = ROOT / "Tools" / "SearchKeywords.json"
+CURATED_KEYWORDS = (
+    json.loads(_search_keywords_path.read_text(encoding="utf-8"))
+    if _search_keywords_path.exists()
+    else {}
+)
+
+
+def _dedupe_keywords(words: list[str]) -> list[str]:
+    result: list[str] = []
+    seen: set[str] = set()
+    for word in words:
+        word = str(word).strip()
+        key = word.lower()
+        if word and key not in seen:
+            seen.add(key)
+            result.append(word)
+    return result
+
+
+PAGE_KEYWORDS: dict[str, list[str]] = {}
+for _name in PAGES[:BASE_PAGE_COUNT]:
+    if _name not in CURATED_KEYWORDS:
+        raise RuntimeError(f"Missing curated keywords for page: {_name}")
+    PAGE_KEYWORDS[_name] = _dedupe_keywords(list(CURATED_KEYWORDS[_name]))
+
+for _entry in SCRIPT_ENTRIES:
+    _fallback = [
+        _entry["source"],
+        _entry["title"],
+        _entry["system"],
+        _entry["category"],
+        _entry["subcategory"],
+    ]
+    PAGE_KEYWORDS[_entry["page"]] = _dedupe_keywords(_entry.get("keywords") or _fallback)
+
+if SCRIPT_ENTRIES and "Mechanics" in PAGE_KEYWORDS:
+    _mech_words = list(PAGE_KEYWORDS["Mechanics"])
+    for _system in _manifest_data.get("systems", []):
+        _mech_words.append(_system["system"])
+        for _category in _system.get("categories", []):
+            _mech_words.append(_category["category"])
+    PAGE_KEYWORDS["Mechanics"] = _dedupe_keywords(_mech_words)
+
 GROUP_IDS = {group: f"group-{index}" for index, (group, _) in enumerate(NAV_GROUPS)}
 NAV_GROUP_MAP = {group: nodes for group, nodes in NAV_GROUPS}
 
@@ -405,8 +449,14 @@ def shell(
     page_group: str | None = None,
     prev_next: tuple[tuple[str, str], tuple[str, str]] | None = None,
     updated: str | None = None,
+    keywords: list[str] | None = None,
 ) -> str:
     root = "../" if "/" in out_rel else ""
+    keyword_list = list(keywords) if keywords is not None else list(PAGE_KEYWORDS.get(active or "", []))
+    keywords_meta = (
+        f'\n  <meta name="keywords" content="{html.escape(", ".join(keyword_list), quote=True)}">'
+        if keyword_list else ""
+    )
     asset_hash = hashlib.sha256()
     for asset_name in ("site.css", "site.js", "favicon.svg"):
         asset_hash.update((ROOT / "Tools" / "SiteAssets" / asset_name).read_bytes())
@@ -460,6 +510,19 @@ def shell(
                     f'<a href="{name}.html">{html.escape(title)}</a>' for name, title in others
                 )
                 related = f'<div class="wiki-related"><span>相关条目：</span>{related_links}</div>'
+        keywords_box = ""
+        if keyword_list:
+            chips = "".join(
+                f'<button type="button" class="keyword-chip" data-keyword="{html.escape(word, quote=True)}">'
+                f'{html.escape(word)}</button>'
+                for word in keyword_list
+            )
+            keywords_box = (
+                '<div class="wiki-keywords" aria-label="关键词索引">'
+                '<span class="wiki-keywords-label">关键词索引</span>'
+                f'<div class="keyword-chips">{chips}</div>'
+                '<span class="wiki-keywords-hint">点击关键词即可搜索</span></div>'
+            )
         footer_info = (
             f'<div class="wiki-footer-info">最后修订：<time datetime="{html.escape(updated)}">{html.escape(updated)}</time></div>'
             if updated else ""
@@ -468,7 +531,7 @@ def shell(
             '<article class="prose">'
             f'<header class="wiki-title"><h1>{html.escape(page_title)}</h1>'
             '<div class="wiki-site-sub">游戏 0.81.1</div></header>'
-            f'{toc_box}{body}{related}{categories}{footer_info}</article>'
+            f'{toc_box}{body}{related}{keywords_box}{categories}{footer_info}</article>'
         )
     elif is_home:
         wiki_tabs = (
@@ -516,7 +579,7 @@ def shell(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{html.escape(description)}">
+  <meta name="description" content="{html.escape(description)}">{keywords_meta}
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#858177">
   <meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
@@ -569,11 +632,11 @@ def shell(
     <div class="search-panel">
       <div class="search-input-row">
         {icons["search"]}
-        <input id="search-input" type="search" placeholder="搜索文档标题与正文…" autocomplete="off" spellcheck="false">
+        <input id="search-input" type="search" placeholder="搜索标题、关键词、章节与正文…" autocomplete="off" spellcheck="false">
         <button class="search-close" type="button" aria-label="关闭搜索">Esc</button>
       </div>
       <div class="search-results" id="search-results">
-        <p class="search-hint">输入关键词搜索全部文档。</p>
+        <p class="search-hint">输入关键词、脚本名或章节标题搜索全部文档。</p>
       </div>
     </div>
   </div>
@@ -661,6 +724,15 @@ def write_agent_exports(markdown_pages: list[tuple[str, dict, str]]) -> None:
     write_text(OUT / "llms-full.txt", "\n".join(full))
 
 
+def toc_headings(tokens: list[dict]) -> list[str]:
+    result: list[str] = []
+    for token in tokens:
+        if token.get("level") in (2, 3):
+            result.append(token.get("name", ""))
+        result.extend(toc_headings(token.get("children", [])))
+    return [name for name in result if name]
+
+
 def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -706,6 +778,8 @@ def build() -> None:
                 "group": meta["group"],
                 "url": out_rel,
                 "text": plain,
+                "keywords": PAGE_KEYWORDS.get(name, []),
+                "headings": toc_headings(md.toc_tokens),
             }
         )
 
@@ -806,6 +880,7 @@ def build() -> None:
         body=home_body,
         out_rel="index.html",
         active=None,
+        keywords=["装甲工程师", "ArmorCreation", "模组开发", "API 1", "API 2", "Lua", "ModKit", "拆包", "调试"],
     )
     # Home body has its own H1; avoid duplicate page <title> only.
     write_text(OUT / "index.html", home)

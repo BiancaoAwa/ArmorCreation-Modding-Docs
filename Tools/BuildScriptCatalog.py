@@ -723,6 +723,46 @@ def source_facts(path: Path) -> dict:
     }
 
 
+def script_keywords(entry: dict) -> list[str]:
+    """Build a compact, searchable keyword list for one decompiled script page."""
+    source = entry["source"]
+    stem = entry["stem"]
+    basename = stem.rsplit("/", 1)[-1]
+    tokens = [part for part in re.split(r"[^A-Za-z0-9]+", stem) if part]
+    keywords = [
+        source,
+        entry["title"],
+        stem,
+        basename,
+        stem.replace("/", " ").replace("_", " "),
+        basename.replace("_", " "),
+        entry["system"],
+        entry["category"],
+        entry["subcategory"],
+    ]
+    keywords.extend(tokens)
+    facts = entry.get("facts", {})
+    if facts.get("extends"):
+        keywords.append(facts["extends"])
+    if facts.get("class_name"):
+        keywords.append(facts["class_name"])
+    for target in facts.get("preloads", []):
+        target_stem = target.rsplit("/", 1)[-1]
+        if target_stem.endswith(".gd"):
+            target_stem = target_stem[:-3]
+        if target_stem:
+            keywords.append(target_stem)
+    result: list[str] = []
+    seen: set[str] = set()
+    for word in keywords:
+        word = str(word).strip()
+        key = word.lower()
+        if word and key not in seen:
+            seen.add(key)
+            result.append(word)
+    return result
+
+
 def render_stub(entry: dict, facts: dict) -> str:
     lines = [
         f"# {entry['title']}",
@@ -893,6 +933,7 @@ def main() -> None:
     entries = load_entries(args.source)
     for entry in entries:
         entry["facts"] = source_facts(args.source / entry["source"])
+        entry["keywords"] = script_keywords(entry)
 
     tree = ordered_tree(entries)
     systems_summary = []

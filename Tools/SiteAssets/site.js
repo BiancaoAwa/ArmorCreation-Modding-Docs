@@ -119,23 +119,42 @@
     return (start > 0 ? '…' : '') + escapeHtml(before) + '<mark>' + escapeHtml(hit) + '</mark>' + escapeHtml(after) + (end < text.length ? '…' : '');
   }
 
+  function searchTerms(term) {
+    return term.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  }
+
   function renderResults(term) {
-    var q = term.trim().toLowerCase();
-    if (!q) {
-      resultsEl.innerHTML = '<p class="search-hint">输入关键词搜索全部文档。</p>';
+    var tokens = searchTerms(term);
+    if (!tokens.length) {
+      resultsEl.innerHTML = '<p class="search-hint">输入关键词、脚本名或章节标题搜索全部文档。</p>';
       return;
     }
     var matches = index.map(function (item) {
-      var title = item.title.toLowerCase();
-      var text = item.text.toLowerCase();
+      var title = String(item.title || '').toLowerCase();
+      var keywords = (item.keywords || []).map(function (k) { return String(k).toLowerCase(); });
+      var headings = (item.headings || []).map(function (h) { return String(h).toLowerCase(); });
+      var text = String(item.text || '').toLowerCase();
       var score = 0;
-      if (title === q) score += 100;
-      else if (title.indexOf(q) >= 0) score += 50;
-      if (text.indexOf(q) >= 0) score += 10;
-      return { item: item, score: score };
-    }).filter(function (m) { return m.score > 0; })
+      var allMatched = true;
+      var textTerms = [];
+      tokens.forEach(function (token) {
+        var termScore = 0;
+        if (title === token) termScore += 160;
+        else if (title.indexOf(token) >= 0) termScore += 70;
+        if (keywords.indexOf(token) >= 0) termScore += 90;
+        else if (keywords.some(function (k) { return k.indexOf(token) >= 0; })) termScore += 35;
+        if (headings.some(function (h) { return h.indexOf(token) >= 0; })) termScore += 20;
+        if (text.indexOf(token) >= 0) {
+          termScore += 8;
+          textTerms.push(token);
+        }
+        if (termScore === 0) allMatched = false;
+        score += termScore;
+      });
+      return { item: item, score: score, textTerms: textTerms, allMatched: allMatched };
+    }).filter(function (m) { return m.allMatched && m.score > 0; })
       .sort(function (a, b) { return b.score - a.score; })
-      .slice(0, 8);
+      .slice(0, 12);
 
     if (!matches.length) {
       resultsEl.innerHTML = '<p class="search-hint">没有找到与 “' + escapeHtml(term.trim()) + '” 相关的内容。</p>';
@@ -144,21 +163,37 @@
     resultsEl.innerHTML = matches.map(function (m) {
       var item = m.item;
       var url = root + item.url;
+      var snippetTerm = m.textTerms.length ? m.textTerms[0] : tokens[0];
+      var hitKeywords = (item.keywords || []).filter(function (k) {
+        var lower = String(k).toLowerCase();
+        return tokens.some(function (token) { return lower.indexOf(token) >= 0; });
+      }).slice(0, 5);
+      var keywordLine = hitKeywords.length
+        ? '<div class="search-result-keywords">关键词：' + hitKeywords.map(function (k) { return '<span>' + escapeHtml(k) + '</span>'; }).join('') + '</div>'
+        : '';
+      var hitHeadings = (item.headings || []).filter(function (h) {
+        var lower = String(h).toLowerCase();
+        return tokens.some(function (token) { return lower.indexOf(token) >= 0; });
+      }).slice(0, 2);
+      var headingLine = hitHeadings.length
+        ? '<div class="search-result-headings">章节：' + hitHeadings.map(function (h) { return '<span>' + escapeHtml(h) + '</span>'; }).join('') + '</div>'
+        : '';
       return '<a class="search-result" href="' + escapeHtml(url) + '">' +
         '<div class="search-result-top">' + escapeHtml(item.title) + '<span>' + escapeHtml(item.group) + '</span></div>' +
-        '<p>' + snippet(item.text, term.trim()) + '</p></a>';
+        '<p>' + snippet(item.text || '', snippetTerm) + '</p>' + keywordLine + headingLine + '</a>';
     }).join('');
   }
 
-  function openSearch() {
+  function openSearch(initialTerm) {
     if (!modal) return;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    var term = typeof initialTerm === 'string' ? initialTerm : '';
     if (input) {
-      input.value = '';
+      input.value = term;
       setTimeout(function () { input.focus(); }, 10);
     }
-    loadIndex().then(function () { renderResults(''); }).catch(function () {
+    loadIndex().then(function () { renderResults(term); }).catch(function () {
       resultsEl.innerHTML = '<p class="search-hint">搜索索引加载失败。</p>';
     });
   }
@@ -167,7 +202,7 @@
     modal.hidden = true;
     document.body.style.overflow = '';
   }
-  if (searchTrigger) searchTrigger.addEventListener('click', openSearch);
+  if (searchTrigger) searchTrigger.addEventListener('click', function () { openSearch(); });
   if (searchClose) searchClose.addEventListener('click', closeSearch);
   if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeSearch(); });
   if (input) {
@@ -182,6 +217,12 @@
       }, 80);
     });
   }
+  document.querySelectorAll('.keyword-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var keyword = chip.getAttribute('data-keyword') || chip.textContent || '';
+      openSearch(keyword.trim());
+    });
+  });
   document.addEventListener('keydown', function (e) {
     var typing = /INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '');
     if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
