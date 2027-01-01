@@ -2,6 +2,8 @@
 
 《装甲工程师》（ArmorCreation，简称 AC）模组作者文档，对应游戏 `0.80.0`。
 
+在线文档：<https://biancaoa.github.io/ArmorCreation-Modding-Docs/>
+
 覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试；字段与校验以当前游戏版本为准。
 
 ## 文档导航

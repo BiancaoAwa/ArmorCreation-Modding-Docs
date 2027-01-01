@@ -8,3 +8,4 @@
 - 扩充打包发布、诊断入口、报错表、联机矩阵与发布检查清单。
 - 新增[完整实战](docs/Walkthrough.md)、[加载、安装与生命周期](docs/LoadOrderAndLifecycle.md)、[地图与布局](docs/MapAuthoring.md)、[视觉、音频与本地内容](docs/VisualsAudioLocale.md)、[术语表](docs/Glossary.md)。
 - 文档页与示例内容文件统一为 PascalCase，并按 `0.80.0` 接口规范校对全部示例、字段说明与报错口径。
+- 新增 GitHub Pages 文档站点与自动构建发布流程。

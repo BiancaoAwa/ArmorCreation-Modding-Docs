@@ -1,0 +1,420 @@
+#!/usr/bin/env python3
+"""Build the static documentation site for GitHub Pages."""
+
+from __future__ import annotations
+
+import html
+import json
+import posixpath
+import re
+import shutil
+from pathlib import Path
+
+import markdown
+from pygments.formatters import HtmlFormatter
+
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "site"
+SITE_TITLE = "装甲工程师模组开发文档"
+SITE_DESC = "面向《装甲工程师》（ArmorCreation）模组作者的中文文档，对应游戏 0.80.0。"
+REPO_URL = "https://github.com/BiancaoAwa/ArmorCreation-Modding-Docs"
+RELEASE_URL = "https://github.com/BiancaoAwa/ArmorCreation-Mods"
+
+NAV_GROUPS = [
+    (
+        "开始",
+        [
+            ("GettingStarted", "快速开始", "API 1 / API 2 区别、安装目录与最小护甲模组。"),
+            ("Walkthrough", "完整实战", "从零制作带配置项的装甲包：材料、复合层、附加板、发布与升级。"),
+        ],
+    ),
+    (
+        "规范与数据",
+        [
+            ("Manifest", "mod.json 清单", "必填与可选字段、版本规则、依赖、加载顺序、配置项。"),
+            ("Content", "内容条目", "content / patches 扫描、add/patch/replace/remove、命名空间与资源校验。"),
+            ("ReferenceFields", "条目类型与字段速查", "全部 type、字段类型、通用规则与关键校验。"),
+            ("CoreIds", "原版 core id 速查", "护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id。"),
+            ("ArmorCompositePlate", "护甲、复合装甲与附加板", "armor、composite、plate 的字段、数值口径与示例。"),
+            ("Recipes", "常见做法", "新增材料、引用外部材料、厚复合结构、附加板与跨模组补丁。"),
+            ("MapAuthoring", "地图与布局", "map 条目、布局 JSON、资源要求、坐标规则与排错。"),
+            ("VisualsAudioLocale", "视觉、音频与本地内容", "theme、audio、music、voice、crew_look、livery 与 LOCAL 配置。"),
+        ],
+    ),
+    (
+        "API 2 与 Lua",
+        [
+            ("Api2", "API 2 与 Lua", "能力声明、条目契约、内置组件、Lua 运行时、返回值与预算。"),
+        ],
+    ),
+    (
+        "工具与维护",
+        [
+            ("LoadOrderAndLifecycle", "加载、安装与生命周期", "启动加载、安装升级、组合、存档保护与联机切换。"),
+            ("ToolsAndRelease", "打包与发布", "ModKit、.aemod、.aemodpack、版本规则与发布检查清单。"),
+            ("Debugging", "调试与常见错误", "诊断入口、profiles.json、报错对照、文件限制与症状排查。"),
+            ("Compatibility", "兼容性与版本边界", "0.80.0 支持范围、联机矩阵、存档依赖与旧版本适配。"),
+            ("Faq", "常见问题", "加载失败、复合装甲厚度、覆盖原版、配置项、脚本与联机。"),
+            ("Glossary", "术语表", "AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语。"),
+        ],
+    ),
+]
+
+PAGES = []
+PAGE_META = {}
+for group, pages in NAV_GROUPS:
+    for name, title, desc in pages:
+        PAGES.append(name)
+        PAGE_META[name] = {"group": group, "title": title, "desc": desc}
+
+EXTRA_FILES = ["LICENSE"]
+
+
+def read_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def relative_url(target: str, current_out: str) -> str:
+    start = posixpath.dirname(current_out) or "."
+    rel = posixpath.relpath(target, start)
+    return rel
+
+
+def make_markdown() -> markdown.Markdown:
+    return markdown.Markdown(
+        extensions=["tables", "fenced_code", "codehilite", "toc", "sane_lists", "attr_list"],
+        extension_configs={
+            "codehilite": {"css_class": "highlight", "guess_lang": False},
+            "toc": {"permalink": False},
+        },
+    )
+
+
+def convert_markdown(text: str, source_rel: str, out_rel: str, validate: bool = True) -> tuple[str, markdown.Markdown]:
+    md = make_markdown()
+    body = md.convert(text)
+
+    def rewrite(match: re.Match[str]) -> str:
+        href = html.unescape(match.group(1))
+        if href.startswith(("http://", "https://", "mailto:", "#", "data:")):
+            return match.group(0)
+        path, sep, suffix = href.partition("#")
+        query = ""
+        if "?" in path:
+            path, query = path.split("?", 1)
+            query = "?" + query
+        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source_rel), path))
+        if resolved == "README.md":
+            target = "index.html"
+        elif resolved.startswith("docs/") and resolved.endswith(".md"):
+            target = resolved[:-3] + ".html"
+        elif resolved in EXTRA_FILES:
+            target = resolved
+        else:
+            if validate:
+                raise RuntimeError(f"Unresolved link in {source_rel}: {href}")
+            return match.group(0)
+        return f'href="{html.escape(relative_url(target, out_rel) + query + sep + suffix)}"'
+
+    body = re.sub(r'href="([^"]+)"', rewrite, body)
+    body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    return body, md
+
+
+def toc_html(tokens: list[dict]) -> str:
+    def render(items: list[dict]) -> str:
+        if not items:
+            return ""
+        parts = ["<ul>"]
+        for item in items:
+            children = render(item.get("children", [])) if item.get("level", 2) < 4 else ""
+            parts.append(
+                f'<li><a href="#{html.escape(item["id"])}">{html.escape(item["name"])}</a>{children}</li>'
+            )
+        parts.append("</ul>")
+        return "".join(parts)
+
+    items = [t for t in tokens if t.get("level", 2) in (2, 3)]
+    return render(items) if items else ""
+
+
+def nav_html(active: str, root: str) -> str:
+    parts = ['<nav class="site-nav" aria-label="文档导航">']
+    for group, pages in NAV_GROUPS:
+        parts.append('<div class="nav-group">')
+        parts.append(f'<div class="nav-group-title">{html.escape(group)}</div>')
+        parts.append('<ul class="nav-list">')
+        for name, title, _ in pages:
+            cls = "active" if name == active else ""
+            current = ' aria-current="page"' if name == active else ""
+            parts.append(
+                f'<li><a class="{cls}" href="{root}docs/{name}.html"{current}>{html.escape(title)}</a></li>'
+            )
+        parts.append("</ul></div>")
+    parts.append("</nav>")
+    return "".join(parts)
+
+
+HEAD_SCRIPT = """
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('ac-theme');
+    if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+})();
+</script>
+"""
+
+
+def shell(
+    *,
+    title: str,
+    description: str,
+    body: str,
+    out_rel: str,
+    active: str | None,
+    toc: str = "",
+    page_title: str | None = None,
+    page_group: str | None = None,
+    prev_next: tuple[tuple[str, str], tuple[str, str]] | None = None,
+) -> str:
+    root = "../" if "/" in out_rel else ""
+    document_title = f"{title} · {SITE_TITLE}" if title != SITE_TITLE else SITE_TITLE
+    nav = nav_html(active or "", root)
+
+    article_head = ""
+    if page_title:
+        group_label = f'<span class="crumb-group">{html.escape(page_group or "")}</span>' if page_group else ""
+        article_head = (
+            '<div class="page-head">'
+            f'<a class="breadcrumb" href="{root}index.html">文档</a>'
+            f'<span class="crumb-sep">/</span>{group_label}'
+            f'<span class="crumb-current">{html.escape(page_title)}</span>'
+            "</div>"
+        )
+
+    pager = ""
+    if prev_next:
+        prev_item, next_item = prev_next
+        pager_parts = ['<nav class="pager" aria-label="上一篇与下一篇">']
+        if prev_item:
+            pager_parts.append(
+                f'<a class="pager-item prev" href="{prev_item[0]}.html">'
+                f'<span>上一篇</span><strong>{html.escape(prev_item[1])}</strong></a>'
+            )
+        else:
+            pager_parts.append('<span class="pager-item empty"></span>')
+        if next_item:
+            pager_parts.append(
+                f'<a class="pager-item next" href="{next_item[0]}.html">'
+                f'<span>下一篇</span><strong>{html.escape(next_item[1])}</strong></a>'
+            )
+        else:
+            pager_parts.append('<span class="pager-item empty"></span>')
+        pager_parts.append("</nav>")
+        pager = "".join(pager_parts)
+
+    toc_block = ""
+    if toc:
+        toc_block = (
+            '<aside class="toc" aria-label="本页目录">'
+            '<div class="toc-title">本页目录</div>'
+            f'<div class="toc-body">{toc}</div>'
+            "</aside>"
+        )
+
+    icons = {
+        "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+        "search": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+        "sun": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>',
+        "moon": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5Z"/></svg>',
+        "github": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.55 9.55 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
+    }
+
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{html.escape(description)}">
+  <meta name="color-scheme" content="light dark">
+  <title>{html.escape(document_title)}</title>
+  <link rel="stylesheet" href="{root}assets/site.css">
+  <link rel="stylesheet" href="{root}assets/highlight.css">
+  {HEAD_SCRIPT}
+</head>
+<body data-root="{root}"{' class="is-home"' if active is None else ''}>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn nav-toggle" type="button" aria-label="打开文档导航" aria-controls="sidebar" aria-expanded="false">{icons["menu"]}</button>
+      <a class="brand" href="{root}index.html">
+        <span class="brand-mark">AC</span>
+        <span class="brand-text"><strong>装甲工程师</strong><small>MODDING DOCS</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="version-pill">0.80.0</span>
+        <button class="search-trigger" type="button" aria-label="搜索文档">
+          {icons["search"]}<span class="search-label">搜索文档</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" aria-label="切换深色/浅色主题">
+          <span class="icon-sun">{icons["sun"]}</span><span class="icon-moon">{icons["moon"]}</span>
+        </button>
+        <a class="icon-btn github-link" href="{REPO_URL}" target="_blank" rel="noopener" aria-label="GitHub 仓库">{icons["github"]}</a>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">{nav}</div>
+      <div class="sidebar-foot"><a href="{RELEASE_URL}" target="_blank" rel="noopener">模组发布页</a><span>CC BY-SA 4.0</span></div>
+    </aside>
+    <button class="sidebar-backdrop" type="button" aria-label="关闭文档导航"></button>
+    <main class="main" id="content">
+      {article_head}
+      <div class="content-grid{' no-toc' if not toc else ''}">
+        <article class="prose">{body}</article>
+        {toc_block}
+      </div>
+      {pager}
+      <footer class="footer">
+        <span>《装甲工程师》（ArmorCreation）模组开发文档 · 游戏 0.80.0</span>
+        <span><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="{RELEASE_URL}" target="_blank" rel="noopener">模组发布页</a> · CC BY-SA 4.0</span>
+      </footer>
+    </main>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-input-row">
+        {icons["search"]}
+        <input id="search-input" type="search" placeholder="搜索文档标题与正文…" autocomplete="off" spellcheck="false">
+        <button class="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">输入关键词搜索全部文档。</p>
+      </div>
+    </div>
+  </div>
+  <script src="{root}assets/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def strip_html(fragment: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", fragment)
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+def build() -> None:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+
+    search_index = []
+
+    for name in PAGES:
+        meta = PAGE_META[name]
+        source = ROOT / "docs" / f"{name}.md"
+        if not source.exists():
+            raise FileNotFoundError(source)
+        out_rel = f"docs/{name}.html"
+        body, md = convert_markdown(read_text(source), f"docs/{name}.md", out_rel)
+        toc = toc_html(md.toc_tokens)
+        idx = PAGES.index(name)
+        prev_item = (PAGES[idx - 1], PAGE_META[PAGES[idx - 1]]["title"]) if idx > 0 else None
+        next_item = (PAGES[idx + 1], PAGE_META[PAGES[idx + 1]]["title"]) if idx + 1 < len(PAGES) else None
+        page = shell(
+            title=meta["title"],
+            description=meta["desc"],
+            body=body,
+            out_rel=out_rel,
+            active=name,
+            toc=toc,
+            page_title=meta["title"],
+            page_group=meta["group"],
+            prev_next=(prev_item, next_item),
+        )
+        write_text(OUT / out_rel, page)
+        plain = strip_html(body)
+        search_index.append(
+            {
+                "title": meta["title"],
+                "group": meta["group"],
+                "url": out_rel,
+                "text": plain,
+            }
+        )
+
+    readme = read_text(ROOT / "README.md")
+    rest = readme.split("## 示例包", 1)[1]
+    rest_md = "## 示例包" + rest
+    rest_html, _ = convert_markdown(rest_md, "README.md", "index.html")
+
+    groups_html = []
+    for group, pages in NAV_GROUPS:
+        items = "".join(
+            f'<li><a href="docs/{name}.html"><span>{html.escape(title)}</span><small>{html.escape(desc)}</small></a></li>'
+            for name, title, desc in pages
+        )
+        groups_html.append(
+            f'<section class="index-group"><h3>{html.escape(group)}</h3><ul>{items}</ul></section>'
+        )
+
+    home_body = f"""
+<section class="hero">
+  <div class="hero-kicker"><span>ARMORCREATION</span><span>MODDING DOCS</span></div>
+  <h1>装甲工程师模组开发文档</h1>
+  <p class="hero-lead">面向《装甲工程师》（ArmorCreation，简称 AC）模组作者的中文文档，对应游戏 <code>0.80.0</code>。覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试。</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="docs/GettingStarted.html">快速开始</a>
+    <a class="btn" href="docs/Walkthrough.html">完整实战</a>
+    <a class="btn" href="docs/ReferenceFields.html">字段速查</a>
+    <a class="btn" href="docs/Api2.html">API 2 与 Lua</a>
+  </div>
+  <div class="hero-meta">
+    <span><b>0.80.0</b> 当前游戏版本</span>
+    <span><b>API 1 / 2</b> 数据与脚本接口</span>
+    <span><b>17</b> 篇核心文档</span>
+    <span><b>2</b> 套示例包</span>
+  </div>
+</section>
+<section class="home-index">
+  <div class="section-title"><span>INDEX</span><h2>文档索引</h2></div>
+  <div class="index-grid">{''.join(groups_html)}</div>
+</section>
+<div class="home-content prose">{rest_html}</div>
+"""
+    home = shell(
+        title=SITE_TITLE,
+        description=SITE_DESC,
+        body=home_body,
+        out_rel="index.html",
+        active=None,
+    )
+    # Home body has its own H1; avoid duplicate page <title> only.
+    write_text(OUT / "index.html", home)
+
+    # Assets
+    assets_src = ROOT / "Tools" / "SiteAssets"
+    shutil.copytree(assets_src, OUT / "assets")
+    highlight_css = HtmlFormatter(style="friendly").get_style_defs(".highlight")
+    write_text(OUT / "assets" / "highlight.css", highlight_css + "\n")
+
+    for extra in EXTRA_FILES:
+        shutil.copy2(ROOT / extra, OUT / extra)
+
+    write_text(OUT / "search-index.json", json.dumps(search_index, ensure_ascii=False, separators=(",", ":")))
+    write_text(OUT / ".nojekyll", "")
+    print(f"Built {len(PAGES) + 1} pages into {OUT}")
+
+
+if __name__ == "__main__":
+    build()
