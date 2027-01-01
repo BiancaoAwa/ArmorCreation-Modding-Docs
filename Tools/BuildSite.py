@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import posixpath
@@ -191,6 +192,10 @@ def shell(
     prev_next: tuple[tuple[str, str], tuple[str, str]] | None = None,
 ) -> str:
     root = "../" if "/" in out_rel else ""
+    asset_hash = hashlib.sha256()
+    for asset_name in ("site.css", "site.js"):
+        asset_hash.update((ROOT / "Tools" / "SiteAssets" / asset_name).read_bytes())
+    asset_v = asset_hash.hexdigest()[:10]
     document_title = f"{title} · {SITE_TITLE}" if title != SITE_TITLE else SITE_TITLE
     nav = nav_html(active or "", root)
 
@@ -278,8 +283,8 @@ def shell(
   <meta name="description" content="{html.escape(description)}">
   <meta name="color-scheme" content="light dark">
   <title>{html.escape(document_title)}</title>
-  <link rel="stylesheet" href="{root}assets/site.css">
-  <link rel="stylesheet" href="{root}assets/highlight.css">
+  <link rel="stylesheet" href="{root}assets/site.css?v={asset_v}">
+  <link rel="stylesheet" href="{root}assets/highlight.css?v={asset_v}">
   {HEAD_SCRIPT}
 </head>
 <body data-root="{root}"{' class="is-home"' if active is None else ''}>
@@ -333,7 +338,7 @@ def shell(
       </div>
     </div>
   </div>
-  <script src="{root}assets/site.js" defer></script>
+  <script src="{root}assets/site.js?v={asset_v}" defer></script>
 </body>
 </html>
 """
