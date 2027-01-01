@@ -2,6 +2,9 @@
 
 ## 2027-01-01
 
+- 更新文档基线到游戏 `0.81.0`：模组脚本、`fields.json`、官方三包与原版数据文件未变；新增原生动力/传动/行走系统的说明，并明确它们没有新增模组类型或字段。
+- 更新游戏包布局说明：`0.81.0` 起使用独立 `ArmorCreation.pck`，`0.80.0` 及更早版本使用内嵌 PCK 的 `ArmorCreation.exe`；同步更新[手动拆包教程](docs/UnpackManual.md)、[游戏包与脚本格式](docs/GamePackageFormat.md)、[常见问题](docs/Faq.md)与拆包工具说明。
+- 新增[兼容性与版本边界](docs/Compatibility.md)的 `0.80.0 → 0.81.0` 迁移表与独立 PCK 说明，并保留 `0.76.0 → 0.80.0` 历史迁移。
 - 按“客观规则/参考 vs 原理/教程流程”重排 AI Agent 与拆包内容并独立成导航分组“AI Agent 与拆包”：新增[AI Agent 约束与边界](docs/AgentRules.md)、[游戏包与脚本格式](docs/GamePackageFormat.md)、[手动拆包教程](docs/UnpackManual.md)；重写[AI 与拆包查证](docs/AgentUnpack.md)为因果与查证方法、[AI Agent 工作流](docs/AgentWorkflow.md)为纯流程教程、[机器可读入口参考](docs/AgentExports.md)为结构参考、[AI Agent 支持总览](docs/AgentSupport.md)为导航入口。
 - 拆分原[打包与发布](docs/ToolsAndRelease.md)为[打包格式与包体规则](docs/PackagingRules.md)（客观规则）与[发布流程与模板](docs/ReleaseWorkflow.md)（流程建议），保留总览入口并同步全站引用。
 - 拆分 AI Agent 支持内容为四个页面：总览入口[AI Agent 支持](docs/AgentSupport.md)、[AI Agent 工作流](docs/AgentWorkflow.md)、[机器可读入口](docs/AgentExports.md)与[AI Agent 拆包与查证](docs/AgentUnpack.md)；在总览与拆包页明确说明“模型会猜字段、拆包提供本地事实源、Agent 检索后再生成并经 ModKit/游戏验证”的因果关系，并补充证据源对照表、伪源码读法与失败模式。

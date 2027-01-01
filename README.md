@@ -1,10 +1,10 @@
 # 装甲工程师（ArmorCreation）模组开发文档
 
-《装甲工程师》（ArmorCreation，简称 AC）模组作者文档，对应游戏 `0.80.0`。
+《装甲工程师》（ArmorCreation，简称 AC）模组作者文档，对应游戏 `0.81.0`。
 
 在线文档：<https://biancaoawa.github.io/ArmorCreation-Modding-Docs/>
 
-文档站采用维基百科 Vector 风格与响应式布局，主题色为 `#858177`；正文中的字段、示例与排错口径对应游戏 `0.80.0`。
+文档站采用维基百科 Vector 风格与响应式布局，主题色为 `#858177`；正文中的字段、示例与排错口径对应游戏 `0.81.0`。
 
 覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试；字段与校验以当前游戏版本为准。文档站同时面向 AI Agent 提供 `/llms.txt`、`/llms-full.txt`、`/search-index.json` 机器可读入口；AI Agent 与拆包主题独立成组，并按“客观规则/参考”和“流程/教程”分页，入口见[AI Agent 支持总览](docs/AgentSupport.md)。
 
@@ -36,13 +36,13 @@
 | AI Agent 与拆包 | [AI Agent 支持总览](docs/AgentSupport.md) | 页面分工与类型标注、按任务的阅读路径 |
 | AI Agent 与拆包 | [AI Agent 约束与边界](docs/AgentRules.md) | 模组内容边界、权限约束、研究边界、版本与证据规则 |
 | AI Agent 与拆包 | [机器可读入口参考](docs/AgentExports.md) | `llms.txt`、`llms-full.txt`、`search-index.json` 与 `AGENTS.md` 的结构和限制 |
-| AI Agent 与拆包 | [游戏包与脚本格式](docs/GamePackageFormat.md) | PCK 内嵌布局、GDC/GDSC、令牌缓冲与拆包产物布局 |
+| AI Agent 与拆包 | [游戏包与脚本格式](docs/GamePackageFormat.md) | PCK 独立/内嵌布局、GDC/GDSC、令牌缓冲与拆包产物布局 |
 | AI Agent 与拆包 | [AI 与拆包查证](docs/AgentUnpack.md) | AI 为什么需要拆包、证据源对照、查证方法与上下文控制 |
 | AI Agent 与拆包 | [手动拆包教程](docs/UnpackManual.md) | 准备、提取、脚本解码、检索、全资源导出与手工核对步骤 |
 | AI Agent 与拆包 | [AI Agent 工作流](docs/AgentWorkflow.md) | 模组开发闭环、任务模板与常见失败模式 |
 | 参考与排错 | [原版 core id 速查](docs/CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id |
 | 参考与排错 | [调试与常见错误](docs/Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
-| 参考与排错 | [兼容性与版本边界](docs/Compatibility.md) | `0.80.0` 支持范围、联机矩阵、存档依赖、旧版本适配 |
+| 参考与排错 | [兼容性与版本边界](docs/Compatibility.md) | `0.81.0` 支持范围、联机矩阵、存档依赖、旧版本适配 |
 | 参考与排错 | [常见问题](docs/Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |
 | 参考与排错 | [术语表](docs/Glossary.md) | AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语 |
 

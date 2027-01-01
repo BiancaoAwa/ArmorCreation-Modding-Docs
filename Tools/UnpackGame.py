@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Extract files from the PCK embedded in ArmorCreation.exe (read-only research tool).
+"""Extract files from a standalone ArmorCreation.pck (0.81.0+) or the PCK embedded in ArmorCreation.exe (<=0.80.0), read-only.
 
 Usage:
-    python Tools/UnpackGame.py <ArmorCreation.exe> <output_dir> [--all]
+    python Tools/UnpackGame.py <ArmorCreation.pck|ArmorCreation.exe> <output_dir> [--all]
 
 Default: extract reference data files (*.json, *.txt, *.cfg) and decompress
 compiled GDScript (*.gdc) into Godot token buffers (*.gddec.bin).
@@ -195,7 +195,7 @@ def extract(source: Path, output_dir: Path, extract_all: bool = False) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Extract reference data and compiled scripts from ArmorCreation.exe (read-only)."
+        description="Extract reference data and compiled scripts from ArmorCreation.pck or an embedded-PCK ArmorCreation.exe (read-only)."
     )
     parser.add_argument("source", type=Path, help="ArmorCreation.exe or a standalone .pck")
     parser.add_argument("output_dir", type=Path, help="directory for extracted files")

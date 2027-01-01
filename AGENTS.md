@@ -4,7 +4,7 @@
 
 ## 仓库职责
 
-- 本仓库是《装甲工程师》（ArmorCreation，简称 AC）的模组开发文档站，规则基线为游戏 `0.80.0`。
+- 本仓库是《装甲工程师》（ArmorCreation，简称 AC）的模组开发文档站，规则基线为游戏 `0.81.0`。
 - `docs/*.md` 是正文唯一来源；`site/` 由 `Tools/BuildSite.py` 生成且被 `.gitignore` 忽略，不要手改或提交 `site/`。
 - `Tools/BuildSite.py` 同时生成 `search-index.json`、`llms.txt` 与 `llms-full.txt`；页面列表来自其中的 `NAV_GROUPS`。
 - 公开站点：<https://biancaoawa.github.io/ArmorCreation-Modding-Docs/>。
@@ -12,7 +12,7 @@
 ## 写作与规范
 
 - 面向读者的正文使用中文，先给结论再给规则和示例；不写内部推理过程、资料来源说明或待办。
-- 不编造字段、报错文案或校验规则。涉及游戏行为时，以 `0.80.0` 实际接口为准，并与 `docs/ReferenceFields.md`、`docs/Compatibility.md` 保持一致。
+- 不编造字段、报错文案或校验规则。涉及游戏行为时，以 `0.81.0` 实际接口为准，并与 `docs/ReferenceFields.md`、`docs/Compatibility.md` 保持一致。
 - 文档通用化：示例包统一用 `example.*`、`other.*`；`awa.armor` 只作为真实第三方示例，不把任何单一模组写成框架前提。
 - 区分游戏强制规则与作者建议：目录组织、版本位选择、发布和检查流程写为建议；游戏校验与运行期行为写为规则。
 - 文件名与文本文件使用 PascalCase，不加编号或版本前缀；游戏固定文件名（`mod.json`、`profiles.json`、`search-index.json` 等）和固定目录名（`content/`、`patches/`、`scripts/`）保持原样。
@@ -27,7 +27,7 @@
 docs/                 Markdown 正文
 examples/             可直接交给 ModKit check 的示例包
 Tools/BuildSite.py    构建站点、搜索索引、llms.txt 与 llms-full.txt
-Tools/UnpackGame.py   只读提取 ArmorCreation.exe 内嵌 PCK（AI Agent 研究工具）
+Tools/UnpackGame.py   只读提取 ArmorCreation.pck（0.81.0+）或 ArmorCreation.exe 内嵌 PCK（≤0.80.0）
 Tools/DecodeGameScripts.py  解码 *.gddec.bin 令牌缓冲为伪源码
 Tools/SiteAssets/     站点 CSS、JS、图标
 AGENTS.md             本文件
@@ -49,6 +49,6 @@ AGENTS.md             本文件
 ## AI Agent 与拆包边界
 
 - `Tools/UnpackGame.py` 与 `Tools/DecodeGameScripts.py` 只用于本地版本兼容性研究，默认输出放在仓库外的临时目录，不要提交进本仓库。
-- 不得修改用户原始游戏安装目录或 `ArmorCreation.exe`；提取的原版脚本、数据、模型、贴图、音频不得打包进发布的模组或文档仓库。
+- 不得修改用户原始游戏安装目录、`ArmorCreation.exe` 或 `ArmorCreation.pck`；提取的原版脚本、数据、模型、贴图、音频不得打包进发布的模组或文档仓库。
 - 解码出的 `.gd.txt` 是 token 级伪源码，只用于检索字段名、常量和接口逻辑，不保证可编译；不要把它当作官方源码或活动模组内容发布。
 - 面向 AI Agent 的公开说明见 `docs/AgentSupport.md`（总览）、`docs/AgentRules.md`、`docs/AgentExports.md`、`docs/GamePackageFormat.md`、`docs/AgentUnpack.md`、`docs/UnpackManual.md`、`docs/AgentWorkflow.md`；机器可读入口由构建产物提供：`/llms.txt`、`/llms-full.txt`、`/search-index.json`。

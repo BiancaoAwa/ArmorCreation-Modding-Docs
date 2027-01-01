@@ -1,23 +1,27 @@
 # 游戏包与脚本格式
 
-本页记录《装甲工程师》（ArmorCreation，简称 AC）导出包、编译脚本与拆包产物的**客观结构**，用于理解拆包工具读取了什么、产物可信到什么程度。版本基线为游戏 `0.80.0`（Godot `4.8.0`、PCK 格式 4）。具体操作步骤见[手动拆包教程](UnpackManual.md)，AI 如何用这些结构查证见[AI 与拆包查证](AgentUnpack.md)。
+本页记录《装甲工程师》（ArmorCreation，简称 AC）导出包、编译脚本与拆包产物的**客观结构**，用于理解拆包工具读取了什么、产物可信到什么程度。版本基线为游戏 `0.81.0`（Godot `4.8.0`、PCK 格式 4）。具体操作步骤见[手动拆包教程](UnpackManual.md)，AI 如何用这些结构查证见[AI 与拆包查证](AgentUnpack.md)。
 
-## 游戏可执行文件与内嵌 PCK
+## 游戏包布局与 PCK 头
 
-`ArmorCreation.exe` 是 Godot 导出程序，资源 PCK 直接内嵌在可执行文件尾部：
+`0.81.0` 起，游戏把资源放在独立文件 `ArmorCreation.pck` 中：`ArmorCreation.exe`、`ArmorCreation.pck`、`armor_core.windows.x86_64.dll` 保持在同一目录，PCK 位于文件起点，前 4 字节为 `GDPC`，`filebase` 与 `diroff` 都相对 PCK 起点计算。
+
+`0.80.0` 及更早版本把 PCK 直接内嵌在 `ArmorCreation.exe` 尾部：
 
 - 文件最后 4 字节为标记 `GDPC`。
 - 最后 12 字节中的前 8 字节为小端无符号整数 `pck_size`。
 - PCK 起点 = `文件大小 - 12 - pck_size`；起点后是 PCK 头部。
-- PCK 头部为 0x28 字节，按小端解析 8 个字段：
+- `filebase` 与 `diroff` 相对 PCK 起点（即上述计算结果）计算。
+
+两种布局的 PCK 头部相同，为 0x28 字节，按小端解析 8 个字段：
 
 | 顺序 | 类型 | 含义 |
 | --- | --- | --- |
 | 1 | `u32` | 魔数，固定 `0x43504447`（字节为 `GDPC`） |
-| 2 | `u32` | PCK 格式版本（`0.80.0` 为 4） |
-| 3 | `u32` | Godot 主版本（`0.80.0` 为 4） |
-| 4 | `u32` | Godot 次版本（`0.80.0` 为 8） |
-| 5 | `u32` | Godot 修订版本（`0.80.0` 为 0） |
+| 2 | `u32` | PCK 格式版本（`0.81.0` 为 4） |
+| 3 | `u32` | Godot 主版本（`0.81.0` 为 4） |
+| 4 | `u32` | Godot 次版本（`0.81.0` 为 8） |
+| 5 | `u32` | Godot 修订版本（`0.81.0` 为 0） |
 | 6 | `u32` | flags |
 | 7 | `u64` | `filebase`，文件数据区相对 PCK 起点的偏移 |
 | 8 | `u64` | `diroff`，目录区相对 PCK 起点的偏移 |
@@ -69,7 +73,8 @@ PCK 中的 `.gdc` 不是可读源码，而是压缩后的 GDScript 令牌缓冲�
 
 ## 版本与失败判读
 
-- PCK 格式版本、Godot 版本与 token 编码都随游戏升级变化；本页数值只对应 `0.80.0`。
+- PCK 格式版本、Godot 版本与 token 编码都随游戏升级变化；本页数值只对应 `0.81.0`。
+- 拆包工具按输入自动识别独立 `.pck` 与内嵌 PCK：`0.81.0` 应指向 `ArmorCreation.pck`，`0.80.0` 及更早版本指向 `ArmorCreation.exe`。
 - 找不到 `GDPC` 标记或魔数不符：输入不是该游戏的 PCK，或 PCK 布局已变化。
 - `extract-report.json` 中 `failed` 非空：看具体路径与原因（加密、缺少 `GDSC`、zstd 解压长度不符等）；不要忽略失败后继续假设输出完整。
 - 脚本解码报错：可能是 token 编码变化或该文件不是标准 `GDScriptTokenizerBuffer`；先核对游戏版本与对应版本的工具。

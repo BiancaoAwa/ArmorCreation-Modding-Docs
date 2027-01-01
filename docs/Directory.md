@@ -1,6 +1,6 @@
 # 文档目录
 
-本页是《装甲工程师》（ArmorCreation，简称 AC）模组开发文档的总目录，对应游戏 `0.80.0`。文档按“入门 → 规范 → 内容专题 → API 2 → 工具与生命周期 → 参考与排错”组织；页面左侧导航、首页索引与本页保持一致。
+本页是《装甲工程师》（ArmorCreation，简称 AC）模组开发文档的总目录，对应游戏 `0.81.0`。文档按“入门 → 规范 → 内容专题 → API 2 → 工具与生命周期 → 参考与排错”组织；页面左侧导航、首页索引与本页保持一致。
 
 ## 怎么使用本目录
 
@@ -106,7 +106,7 @@
 | [AI Agent 支持总览](AgentSupport.md) | 导航 | 页面分工、类型标注与按任务的阅读路径 |
 | [AI Agent 约束与边界](AgentRules.md) | 规则 | 模组内容边界、权限约束、本地研究边界、版本与证据规则 |
 | [机器可读入口参考](AgentExports.md) | 参考 | `llms.txt`、`llms-full.txt`、`search-index.json` 与 `AGENTS.md` 的结构和限制 |
-| [游戏包与脚本格式](GamePackageFormat.md) | 规则 | PCK 内嵌布局、GDC/GDSC、令牌缓冲与拆包产物布局 |
+| [游戏包与脚本格式](GamePackageFormat.md) | 规则 | PCK 独立/内嵌布局、GDC/GDSC、令牌缓冲与拆包产物布局 |
 | [AI 与拆包查证](AgentUnpack.md) | 说明 | 为什么 AI 需要拆包、证据源对照、查证方法与上下文控制 |
 | [手动拆包教程](UnpackManual.md) | 教程 | 准备、提取、脚本解码、检索、全资源导出与手工核对 |
 | [AI Agent 工作流](AgentWorkflow.md) | 教程 | 模组开发闭环、任务模板与常见失败模式 |
@@ -117,7 +117,7 @@
 | --- | --- |
 | [原版 core id 速查](CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、APS 等常用原版 id |
 | [调试与常见错误](Debugging.md) | 诊断入口、报错对照、按症状排查与测试建议 |
-| [兼容性与版本边界](Compatibility.md) | `0.80.0` 支持范围、联机矩阵、存档依赖、迁移速查 |
+| [兼容性与版本边界](Compatibility.md) | `0.81.0` 支持范围、联机矩阵、存档依赖、迁移速查 |
 | [常见问题](Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |
 | [术语表](Glossary.md) | AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语 |
 
@@ -143,7 +143,7 @@
 
 ## 文档约定
 
-- **版本基线**：所有校验与运行期规则对应游戏 `0.80.0`；旧版本差异见[兼容性与版本边界](Compatibility.md)。
+- **版本基线**：所有校验与运行期规则对应游戏 `0.81.0`；旧版本差异见[兼容性与版本边界](Compatibility.md)。
 - **通用占位**：示例统一使用 `example.*`、`other.*` 作为包 id，`awa.armor` 只作为真实第三方模组示例，文档不绑定任何特定模组。
 - **规则与建议**：游戏校验规则以各规范页与源码口径为准；目录组织、版本号选择、发布流程与更新步骤属于作者建议，可以按项目需要调整。规则页与流程/教程页已尽量分开，典型拆分见[打包格式与包体规则](PackagingRules.md)与[发布流程与模板](ReleaseWorkflow.md)，以及 [AI Agent 约束与边界](AgentRules.md)与[AI Agent 工作流](AgentWorkflow.md)。
 - **文件命名**：文档页、示例内容文件与仓库内文本文件统一使用 PascalCase；游戏固定文件名（`mod.json`、`profiles.json` 等）与固定目录（`content/`、`patches/`、`scripts/`）保持原样。

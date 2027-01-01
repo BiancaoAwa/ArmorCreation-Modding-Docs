@@ -72,13 +72,13 @@
 模型必须是包内 `glb/gltf`，实际存在；API 2 加载时会检查为 PackedScene、含 1~256 个非空 `MeshInstance3D`；glTF 外部 `uri` 要内嵌 `data:`，`extensionsUsed` 只能包含允许的扩展。详见[资源与模型规范](AssetsAndResources.md)。
 
 **为什么 `part` 的 `model` 写了却没有换外观？**
-`0.80.0` 会校验 `part.model` 的格式与资源存在，但安装与渲染不使用它；装饰件外观实际由 `base` 对应的原版模型决定，省略或无效 `base` 时回退 `crate`。要换外观请改用其他支持模型的 `device` 等条目，或等游戏版本更新。
+`0.81.0` 会校验 `part.model` 的格式与资源存在，但安装与渲染不使用它；装饰件外观实际由 `base` 对应的原版模型决定，省略或无效 `base` 时回退 `crate`。要换外观请改用其他支持模型的 `device` 等条目，或等游戏版本更新。
 
 **`voice` 能整包替换一套车组语音吗？**
 不能。一个 `voice` 条目只有一段 `sound` 和一个 `event`（缺省 `battle_ready`）；新增语言以原版中文车组语音包为底，只替换匹配的那个事件，其余事件继续用中文语音；`ja` 日语声库不经过该替换路径。完整规则与 92 个事件见[视觉、音频与本地内容](VisualsAudioLocale.md#voice)。
 
 **为什么 `theme.accent` 只改了一部分界面颜色？**
-`0.80.0` 中 `accent` 只写入部分控件的悬停/按下文字颜色；焦点框、`PrimaryAction` 按钮背景、进度条等仍使用内置 `ACCENT` 常量，不受 `theme` 条目控制。
+`0.81.0` 中 `accent` 只写入部分控件的悬停/按下文字颜色；焦点框、`PrimaryAction` 按钮背景、进度条等仍使用内置 `ACCENT` 常量，不受 `theme` 条目控制。
 
 ## API 2、脚本与设备
 
@@ -147,7 +147,7 @@
 ## 工具与文档
 
 **为什么 `modkit.py check` 通过了，游戏里仍报字段错误？**
-ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；使用前把其 `GAME_VERSION` 常量改成本机 `0.80.0`，并以游戏内开发者面板的 `errors` 与当前版本文档为准。静态检查也无法发现 Lua 运行期错误。
+ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；使用前把其 `GAME_VERSION` 常量改成本机 `0.81.0`，并以游戏内开发者面板的 `errors` 与当前版本文档为准。静态检查也无法发现 Lua 运行期错误。
 
 **怎么查看当前版本的全部 `core:` id？**
 游戏 **MOD 管理器 → 开发者** 面板会显示完整 `core:` 列表；常用项见[原版 core id 速查](CoreIds.md)。
@@ -164,10 +164,10 @@ ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；�
 站点构建会生成 `/llms.txt`（分组摘要与链接）、`/llms-full.txt`（全部文档 Markdown 原文）和 `/search-index.json`（按页搜索索引）；文档仓库根目录还有 `AGENTS.md`。结构与限制见[机器可读入口参考](AgentExports.md)，页面总览见 [AI Agent 支持总览](AgentSupport.md)。
 
 **怎样在本地拆包查字段或原版脚本行为？**
-完整手动步骤见[手动拆包教程](UnpackManual.md)：在本地运行 `python Tools\UnpackGame.py "<游戏安装目录>\ArmorCreation.exe" Research\Extracted` 提取数据与脚本令牌缓冲，再运行 `python Tools\DecodeGameScripts.py Research\Extracted Research\Decoded` 生成伪源码；`--all` 可导出贴图、模型、音频等资源。脚本解压需要 `zstandard`（`requirements-tools.txt`），工具只读原文件、不会修改 exe。为什么 AI 需要这些产物见 [AI 与拆包查证](AgentUnpack.md)，格式原理见[游戏包与脚本格式](GamePackageFormat.md)。
+完整手动步骤见[手动拆包教程](UnpackManual.md)：在本地运行 `python Tools\UnpackGame.py "<游戏安装目录>\ArmorCreation.pck" Research\Extracted`（`0.81.0` 及以后；`0.80.0` 及更早版本改传 `ArmorCreation.exe`）提取数据与脚本令牌缓冲，再运行 `python Tools\DecodeGameScripts.py Research\Extracted Research\Decoded` 生成伪源码；`--all` 可导出贴图、模型、音频等资源。脚本解压需要 `zstandard`（`requirements-tools.txt`），工具只读原文件，不会修改游戏文件。为什么 AI 需要这些产物见 [AI 与拆包查证](AgentUnpack.md)，格式原理见[游戏包与脚本格式](GamePackageFormat.md)。
 
 **拆包得到的 `.gd.txt` 能直接当模组脚本用吗？**
 不能。`.gd.txt` 是 token 级伪源码，只用于检索字段名、常量与接口逻辑，不保证可编译或语义完整；模组脚本只支持 API 2 的 Lua，原版脚本与资源也不得打包进模组或重新发布。详见 [AI 与拆包查证](AgentUnpack.md)。
 
 **AI Agent 生成的模组文件能直接发布吗？**
-不能跳过验证。先确认字段和规则对应 `0.80.0`，并遵守 [AI Agent 约束与边界](AgentRules.md)；运行 `python modkit.py check <mod目录>`，再重启游戏查看 **MOD 管理器 → 开发者** 的 `errors`，脚本与设备还要进游戏实测；发布前按[发布流程与模板](ReleaseWorkflow.md)自检，并确认没有把 `Research/` 等研究产物混进 `mod/`。流程与任务模板见 [AI Agent 工作流](AgentWorkflow.md)。
+不能跳过验证。先确认字段和规则对应 `0.81.0`，并遵守 [AI Agent 约束与边界](AgentRules.md)；运行 `python modkit.py check <mod目录>`，再重启游戏查看 **MOD 管理器 → 开发者** 的 `errors`，脚本与设备还要进游戏实测；发布前按[发布流程与模板](ReleaseWorkflow.md)自检，并确认没有把 `Research/` 等研究产物混进 `mod/`。流程与任务模板见 [AI Agent 工作流](AgentWorkflow.md)。

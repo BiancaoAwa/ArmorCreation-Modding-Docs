@@ -75,7 +75,7 @@
 | `audio` | 原版 `audio` 条目的音频键名；引擎动态缓存键不是核心 id |
 | `voice` | `en`、`ru`、`de`、`ja`、`zh`、`he`、`es`、`fr`；新增语音使用 `包id:键名`，`voice.event` 缺省 `battle_ready` |
 | `research` | 游戏内原版科技或 **MOD 管理器 → 开发者** 面板；`requires` 只能引用存在的原版科技 |
-| `livery` | **MOD 管理器 → 开发者** 面板；`0.80.0` 共 72 个预设，新增 `CAM_F_001`～`CAM_F_012` |
+| `livery` | **MOD 管理器 → 开发者** 面板；`0.81.0` 共 72 个预设，新增 `CAM_F_001`～`CAM_F_012` |
 
 ## 常见用法示例
 
