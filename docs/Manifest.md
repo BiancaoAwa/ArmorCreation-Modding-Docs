@@ -52,6 +52,39 @@
 | `assets_redirects` | 对象 | 替换原版资源：`{ "res://assets/...": "包内相对路径" }` |
 | `settings` | 对象 | 配置项声明 |
 
+## 完整清单示例
+
+下面是一个 API 1 包的可选字段全景；用不到的可整项删除，不要留空占位：
+
+```json
+{
+  "id": "biancao.example",
+  "name": "示例扩展",
+  "authors": ["Biancao Awa"],
+  "version": "0.1.0",
+  "api_version": 1,
+  "schema_version": 1,
+  "category": "示例",
+  "description": "演示 mod.json 的常用可选字段",
+  "changelog": "0.1.0：首次发布",
+  "tags": ["示例", "armor"],
+  "preview": "Preview.png",
+  "game_version": ">=0.71.0",
+  "dependencies": {},
+  "optional_dependencies": {},
+  "incompatible": [],
+  "load_before": [],
+  "load_after": [],
+  "assets_redirects": {},
+  "settings": {}
+}
+```
+
+- `preview` 指向的文件必须存在，且只能是 `png/jpg/webp`；实际包中若没有预览图，请删除 `preview` 字段，不要保留占位路径。
+- `dependencies` 等对象不使用时可以省略，不要写错类型（例如把数组写成字符串）。
+- `assets_redirects` 的 key 固定以 `res://assets/` 开头，value 必须是包内相对路径且扩展名相同。
+- 路径与文件名使用 ASCII 字母、数字、下划线和短横线；自定义文件建议 PascalCase，避免空格与 Windows 保留名。
+
 ### game_version
 
 支持 `>=`、`>`、`<=`、`<`、`=`、`^`，空格表示 AND；`^` 按 semver 兼容规则。

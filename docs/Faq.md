@@ -24,6 +24,15 @@
 **为什么引用别的模组报“未声明依赖”？**
 跨包引用或修改必须在 `dependencies` 写入目标包及版本；`optional_dependencies` 只表示可选，不提供修改权限。要改可选依赖的条目时，把它挪到 `dependencies`。
 
+**`composite` 和 `plate` 怎么选？**
+多种材料按层叠加、含陶瓷/间隙/背板，用 `composite`；车间里披挂的整块附加板且厚度不超过 150 mm，用 `plate`。单种新材料用 `armor`；只想复用已有材料做一层，直接写进 `composite.layers`，不要复制成新的 `armor`。
+
+**为什么 `sync: false` 的配置报“同步内容不可引用本地配置”？**
+只有 LOCAL 类内容（`template`、`voice`、`audio`、`music`、`crew_look`、`crew_head`、`theme`、`livery`、`decal`、`fx`）可以引用 `sync: false` 的本地配置。`armor`、`composite`、`device` 等非 LOCAL 条目请使用 `sync: true`（默认）或直接写值。
+
+**`assets_redirects` 能替换什么？**
+用于把 `res://assets/...` 原版资源路径重定向到包内文件，例如声音或贴图。key 必须是原版资源路径，value 必须是包内相对路径，扩展名必须相同且文件存在；不能用它绕过字段校验。
+
 **`patch`、`replace` 和 `remove` 怎么选？**
 只改少数字段用 `patch`；要整体重写对象用 `replace`（必须提供完整有效字段）；要删除条目用 `remove`，并确认没有其他条目引用它。新增自己的条目用 `add`。
 
@@ -50,6 +59,12 @@
 
 **改完 `mod.json` 或配置为什么不生效？**
 改包、换包、切换启用组合、修改配置后都需要重启游戏。配置当前值在 `mods/configs/<id>.json`。
+
+**为什么文档和示例里的文件用 PascalCase？**
+游戏只校验路径安全与扩展名，不强制文件名风格；本仓库统一使用 PascalCase 作为文本与文件规范，游戏固定文件名（`mod.json`、`profiles.json`、`search-index.json` 等）和固定目录名（`content/`、`patches/`、`scripts/`）保持原样。
+
+**升级模组后旧存档会坏吗？**
+只新增条目通常安全；调整现有数值或新增字段通常仍可读取，但表现可能变化；删除、重命名条目或改变 `type`/`base` 可能导致旧引用缺件。升级时保留旧条目 id，把破坏性改动记录到 CHANGELOG。
 
 **README 和 CHANGELOG 要放进 `mod/` 吗？**
 不要。`mod/` 只放运行需要的 `mod.json`、`content/`、`patches/`、`scripts/` 和资源；README、CHANGELOG、`dist/` 留在包外，随发布仓库一起提供。

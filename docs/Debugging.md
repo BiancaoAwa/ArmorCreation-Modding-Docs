@@ -70,6 +70,45 @@
 | `主动防御需要原型 base` | `aps.base` 不在原版 APS 原型列表中 | 使用正确的原版 `core:` 原型 |
 | `配置项需要 official.config_ui` | 写了 `settings`，但未启用 `official.config_ui` | 启用 `official.config_ui` 或移除 `settings` |
 
+### API 2 / Lua 常见报错
+
+| 报错 | 常见原因 | 处理 |
+| --- | --- | --- |
+| `register 只能返回空表` | `register(ctx)` 返回了非空表 | 只 `return {}` |
+| `继承模式不支持 data.xxx` | 继承弹种写了不允许的字段 | 继承弹种只保留 `base/name/mass_kg/speed_m_s/cost` |
+| `需要权限 xxx` | 使用组件或返回键所需权限未在 `capabilities` 声明 | 补齐权限清单 |
+| `拒绝权限 xxx` | `requires` 或返回键使用了本包未声明权限 | 同步 `capabilities` 与组件定义 |
+| `未声明 emit` | 广播的事件没有在 `uses_events` 声明 | 在 `uses_events` 写入事件 id 与版本 |
+| `功能脚本仅支持离线模式，请停用并重启后联机` | 包内含 Lua 脚本时尝试联机 | 联机前停用脚本包并重启 |
+| `活动设备组件仅支持离线模式，请停用并重启后联机` | 设备含活动组件时尝试联机 | 联机前停用相关包并重启 |
+| `安全启动已跳过脚本，原组合不变` | 启动时带了 `-- --safe-mods` 或 `safe_scripts: true` | 正常启动并重启，或检查脚本错误后再测 |
+
+### 按顺序排查
+
+1. **清单**：`id`、目录名、`api_version`/`schema_version`、`game_version` 是否合法。
+2. **依赖与冲突**：`dependencies`、`optional_dependencies`、`incompatible`、`load_before`/`load_after` 是否满足且无环。
+3. **错误列表**：打开开发者面板看 `errors` 第一条；一个错误可能让整个包不进入目录。
+4. **条目**：检查 `type`、条目 `id` 命名空间、`op` 目标与字段类型。
+5. **资源**：预览图、模型、贴图、声音与 `layout` 是否在包内且扩展名合法。
+6. **脚本**：权限成对、全局函数、返回值键与标量表限制；用安全启动对比。
+7. **存档与联机**：旧条目 id 是否改动、包是否含脚本/活动设备组件。
+
+## 收集诊断文件
+
+需要向他人求助时，先带 `-- --mod-report` 启动一次游戏生成 `diagnostics.json`，再把这些文件复制出来：
+
+```powershell
+$mods = Join-Path $env:APPDATA 'Godot\app_userdata\装甲造物\mods'
+$out = Join-Path ([Environment]::GetFolderPath('Desktop')) 'ArmorCreationDiagnostics'
+New-Item -ItemType Directory -Force -Path $out | Out-Null
+Copy-Item -LiteralPath (Join-Path $mods 'diagnostics.json') -Destination $out -ErrorAction SilentlyContinue
+Copy-Item -LiteralPath (Join-Path $mods 'profiles.json') -Destination $out -ErrorAction SilentlyContinue
+Copy-Item -LiteralPath (Join-Path $mods 'configs') -Destination $out -Recurse -ErrorAction SilentlyContinue
+```
+
+- 分享前检查 `profiles.json`、`configs/` 与日志里是否含不想公开的内容。
+- 不要为了排错手动修改 `diagnostics.json`；它会在下次启动时重写。
+
 ## 文件与包体限制
 
 - 允许扩展名：`json`、`png`、`jpg`、`webp`、`ogg`、`wav`、`mp3`、`glb`、`gltf`；脚本只允许 `scripts/` 下的 `.lua`。

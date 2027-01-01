@@ -38,11 +38,11 @@
 ```json
 {
   "type": "theme",
-  "id": "biancao.example:orange_theme",
+  "id": "biancao.example:stone_theme",
   "op": "add",
   "data": {
-    "name": "示例橙色主题",
-    "accent": "#c96a2b"
+    "name": "示例灰褐主题",
+    "accent": "#858177"
   }
 }
 ```
@@ -50,7 +50,7 @@
 | 字段 | 说明 |
 | --- | --- |
 | `name` | 主题显示名 |
-| `accent` | 强调色值 |
+| `accent` | 强调色值，合法 HTML 颜色串 |
 
 `theme` 属于 LOCAL，可以引用 `sync: false` 的本地配置：
 
@@ -61,8 +61,8 @@
   "settings": {
     "accent": {
       "type": "choice",
-      "default": "#c96a2b",
-      "options": ["#c96a2b", "#2b7ac9"],
+      "default": "#858177",
+      "options": ["#858177", "#3366cc"],
       "label": "主题强调色",
       "sync": false
     }
@@ -75,10 +75,10 @@
 ```json
 {
   "type": "theme",
-  "id": "biancao.example:orange_theme",
+  "id": "biancao.example:stone_theme",
   "op": "add",
   "data": {
-    "name": "示例橙色主题",
+    "name": "示例灰褐主题",
     "accent": { "setting": "accent" }
   }
 }

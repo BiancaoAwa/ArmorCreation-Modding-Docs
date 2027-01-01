@@ -4,6 +4,8 @@
 
 在线文档：<https://biancaoawa.github.io/ArmorCreation-Modding-Docs/>
 
+文档站采用维基百科 Vector 风格与响应式布局，主题色为 `#858177`；正文中的字段、示例与排错口径对应游戏 `0.80.0`。
+
 覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试；字段与校验以当前游戏版本为准。
 
 ## 文档导航

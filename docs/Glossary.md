@@ -12,8 +12,14 @@
 | 条目 | entry | `content/` 或 `patches/` 中带 `type`、`id`、`op`、`data` 的对象 |
 | 原版条目 | core entry | `id` 以 `core:` 开头的游戏内置条目 |
 | 操作 | op | 对条目的操作：`add`、`patch`、`replace`、`remove` |
+| 护甲材料 | armor | 单种装甲材料条目，字段含 `base`、`density_kg_m3`、`protection`、`durability` |
+| 复合装甲 | composite | 多层结构条目，由 `shell_mm` 与 `layers[].material` / `thickness_mm` 组成 |
+| 附加板 | plate | 车间披挂板件条目，宽 ≤7.1 m、高 ≤3.9 m、厚 ≤150 mm |
+| 发射架 | launcher | API 2 的导弹发射装置条目，有 `ports`、`style`、`hosts` 等字段 |
+| 设备 | device | API 2 的可安装装置条目，由内置组件或 Lua 脚本驱动 |
 | 继承模板 | base | 新条目继承的原版 `core:` 条目，用于补齐未写字段 |
 | 官方模板 | template | 官方库 `official.base_lib` 提供的可复用模板，通过条目 `template` 字段引用 |
+| 资源重定向 | assets_redirects | `mod.json` 中把原版 `res://assets/...` 资源替换为包内文件 |
 | 补丁 | patch | 在原对象上合并字段的 `op`，不丢弃未写字段 |
 | 硬依赖 | dependencies | 必须安装并满足版本的依赖，同时授予跨包修改权限 |
 | 可选依赖 | optional_dependencies | 已安装时才检查版本，不强制存在，也不授予修改权限 |
@@ -28,6 +34,7 @@
 | 持久化 | persist | 脚本通过 `save`/`saved` 跨会话保存的数据 |
 | 虚拟机 | VM | 游戏内置 Lua 运行时为脚本/组件创建的执行实例 |
 | 周期 | tick | 设备按 `period_s` 触发的周期事件 |
+| 诊断报告 | diagnostics | `-- --mod-report` 写出的 `diagnostics.json`，包含 `active`、`errors`、`safe`、`scripts`、`kinds`、`stats` |
 | 安全启动 | safe mode | `-- --safe-mods` 或 `safe_scripts: true`，跳过第三方脚本 |
 | 本地内容 | LOCAL | 可引用 `sync: false` 配置的内容类别；见[视觉、音频与本地内容](VisualsAudioLocale.md) |
 | 同步配置 | sync | `settings[].sync` 为 `true` 时参与联机同步与内容哈希 |

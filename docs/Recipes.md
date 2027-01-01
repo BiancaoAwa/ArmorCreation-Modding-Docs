@@ -39,7 +39,7 @@
 }
 ```
 
-`content/Composite.json`：
+`content/Composites.json`：
 
 ```json
 {
@@ -58,7 +58,7 @@
 }
 ```
 
-`content/Plate.json`：
+`content/Plates.json`：
 
 ```json
 {
@@ -94,7 +94,7 @@
 }
 ```
 
-`content/Composite.json`：
+`content/Composites.json`：
 
 ```json
 {
@@ -117,7 +117,7 @@
 
 ## 3. 超过 150 mm 的复合结构
 
-`content/Composite.json`：
+`content/Composites.json`：
 
 ```json
 {
@@ -188,7 +188,7 @@
 }
 ```
 
-`content/Patch.json`：
+`content/Patches.json`：
 
 ```json
 {
@@ -212,3 +212,85 @@
 - `script` 指向 `scripts/Main.lua`；
 - 设备条目 `id` 属于本包命名空间；
 - `model` 必须是真实存在的包内 `glb/gltf`。
+
+## 8. 替换原版资源（assets_redirects）
+
+想换掉原版某个声音或贴图、但不改原版条目字段时，在 `mod.json` 加资源重定向：
+
+```json
+{
+  "id": "biancao.example",
+  "name": "资源替换示例",
+  "version": "0.1.0",
+  "api_version": 1,
+  "schema_version": 1,
+  "assets_redirects": {
+    "res://assets/sounds/engine_diesel.ogg": "Audio/EngineDiesel.ogg"
+  },
+  "game_version": ">=0.71.0"
+}
+```
+
+要点：
+
+- key 必须是 `res://assets/...` 原版路径，value 是包内相对路径；
+- 两者扩展名必须相同，目标文件必须存在且通过路径安全检查；
+- 只用于替换声音、贴图等原版资源，不能用来绕过字段校验或引用包外文件；
+- 修改后重启游戏，并在开发者面板确认没有 `资源缺失`。
+
+## 9. 用官方模板补齐字段（template）
+
+`official.base_lib` 提供官方模板，第三方条目可以用 `template` 引用，未写的字段由模板补齐。`mod.json` 需要声明依赖：
+
+```json
+{
+  "dependencies": {
+    "official.base_lib": ">=1.0.0"
+  }
+}
+```
+
+条目示例：
+
+```json
+{
+  "type": "armor",
+  "id": "biancao.example:template_steel",
+  "op": "add",
+  "template": "official.base_lib:armor",
+  "data": {
+    "name": "模板示例钢",
+    "base": "core:rolled",
+    "protection": [1.06, 1.00, 1.02]
+  }
+}
+```
+
+要点：
+
+- `template` 只引用 `official.base_lib` 的模板；官方现成模板包括 `crew`、`roof`、`steel`、`camo`、`instrument`、`gun`、`armor`；
+- 写出的字段仍必须在目标类型字段表中，模板只补“未写字段”，不会允许额外字段；
+- 不同游戏版本提供的模板字段可能不同；使用前在开发者面板或官方库核对，模板补不齐时仍会报 `缺少 data.xxx`。
+
+## 10. 复合层使用小数厚度与外壳厚度
+
+厚度允许小数，`shell_mm` 也可以是非零小数；`composite` 仍不受附加板 150 mm 上限约束：
+
+```json
+{
+  "type": "composite",
+  "id": "biancao.example:precision_array",
+  "op": "add",
+  "data": {
+    "name": "小数厚度复合层",
+    "shell_mm": 12.5,
+    "layers": [
+      { "material": "core:hard", "thickness_mm": 27.5 },
+      { "material": "core:ceramic", "thickness_mm": 47.5 },
+      { "material": "core:rolled", "thickness_mm": 32.5 }
+    ]
+  }
+}
+```
+
+要点：`shell_mm` 是外壳厚度字段，不是新材料；每层 `thickness_mm` 必须 `>0`；`layers` 不能为空。

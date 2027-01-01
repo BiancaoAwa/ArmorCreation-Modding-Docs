@@ -32,7 +32,7 @@
 ```
 
 - 官方内置包 `official.base_lib`、`official.config_ui`、`official.compat_pack` 是游戏自带的，不占 `installed`。
-- 路径、文件名只使用英文和数字，避免空格、中文与 Windows 保留名。
+- 路径与文件名只使用 ASCII 字母、数字、下划线、短横线和点；自定义 JSON、脚本与资源文件按 PascalCase 命名（游戏固定名 `mod.json`、`content/`、`patches/`、`scripts/` 等保持原样），避免空格、中文与 Windows 保留名。
 - `content/` 与 `patches/` 都会递归扫描，按路径排序加载；文件名本身不决定类型，`type` 字段才决定条目类别。
 
 ## 最小护甲模组（API 1）
@@ -115,6 +115,16 @@ python modkit.py pack  biancao.example\mod --out biancao.example\dist
 ### 5. 验证
 
 打开 **MOD 管理器 → 开发者**，查看 `errors` 与 `stats`。没有报错后，在装甲编辑器或载具设计里应能看到新材料。
+
+| 检查项 | 通过标准 | 不符合时先看 |
+| --- | --- | --- |
+| 清单 | 模组列表能看到包名、版本、作者，目录名与 `id` 一致 | `mod.json`、[清单规范](Manifest.md) |
+| 加载 | `errors` 中无本包相关报错，`stats` 出现该包 | [调试与常见错误](Debugging.md) |
+| 内容 | 开发者面板条目统计包含新增的 `armor` id | `type`、`id`、`content/Armor.json` |
+| 游戏内 | 装甲编辑器材料列表出现 `双相钢示例` | 是否启用并完全重启 |
+| 联机 | 纯数据包可加入房间 | `api_version`、脚本与活动设备组件 |
+
+> 只改字段或资源时，先确认包能加载，再查具体条目；如果整个包都没有进入列表，优先检查清单、依赖和 `game_version`，不要先改数值。
 
 ## 加载顺序
 

@@ -193,7 +193,7 @@ def shell(
 ) -> str:
     root = "../" if "/" in out_rel else ""
     asset_hash = hashlib.sha256()
-    for asset_name in ("site.css", "site.js"):
+    for asset_name in ("site.css", "site.js", "favicon.svg"):
         asset_hash.update((ROOT / "Tools" / "SiteAssets" / asset_name).read_bytes())
     asset_v = asset_hash.hexdigest()[:10]
     document_title = f"{title} · {SITE_TITLE}" if title != SITE_TITLE else SITE_TITLE
@@ -282,7 +282,10 @@ def shell(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{html.escape(description)}">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#858177">
+  <meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
   <title>{html.escape(document_title)}</title>
+  <link rel="icon" type="image/svg+xml" href="{root}assets/favicon.svg?v={asset_v}">
   <link rel="stylesheet" href="{root}assets/site.css?v={asset_v}">
   <link rel="stylesheet" href="{root}assets/highlight.css?v={asset_v}">
   {HEAD_SCRIPT}

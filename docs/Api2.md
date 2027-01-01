@@ -40,6 +40,28 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `impulse` | 返回 `force` 施加冲量 |
 | `fire` | 返回 `fire` 触发主武器开火 |
 
+### 按功能选权限
+
+先列出设备要用到的组件、HUD 与返回值，再取并集写入 `capabilities`；不要在清单里预先把所有权限都声明一遍。
+
+| 想要的功能 | 至少声明 | 对应组件 / 返回键 / 字段 |
+| --- | --- | --- |
+| 运行脚本 | `lua` | `script` 必填，必须有 `register` 与 handler 函数 |
+| 按键或 HUD 按钮开关 | `input` | `switch`、`input` 事件 |
+| 显示 HUD 文本或进度条 | `hud` | `display`、`text`、`bar` |
+| 测距 | `observe` | `sensor`、`ctx.distance`、`query` |
+| 旋转设备 | `animate` | `rotate`、`yaw` |
+| 播放设备声音 | `sound` | `audio`、`device.sound`、`sound` |
+| 播放闪光特效 | `fx` | `particles`、`fx` |
+| 向脚本/依赖包输出数据或广播事件 | `events` | `output`、`ctx.outputs`、`ctx.events`、`emit` + `payload` |
+| 跨会话保存状态 | `persist` | `save`、`ctx.saved` |
+| 对车体施加冲量 | `impulse` | `force` |
+| 触发主武器开火 | `fire` | `fire` |
+
+- 只声明 `hud` 而不声明 `lua` 时，只能使用内置组件，不能写 `script`。
+- 组件自身的 `requires`（自定义组件）和其他条目声明的权限，也会按当前包的 `capabilities` 检查；清单与组件权限不一致会报“需要权限 xxx”或“拒绝权限 xxx”。
+- 带设备/脚本的包只适合离线；若只想做纯数据扩展，保持 API 1 或无脚本、无活动组件的 API 2 数据包。
+
 ## API 2 条目
 
 ### missile
@@ -158,6 +180,25 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `events` | `events` | 收到的同包事件 `{id, payload, source}` 列表 |
 | `outputs` | `events` | 本包或依赖包在线设备的 `{设备id: {type, values}}`，最多 8 个 |
 
+固定字段的用途：
+
+| 字段 | 说明 |
+| --- | --- |
+| `api` | 固定为 `2`，用于脚本判断接口版本 |
+| `event` | 本次回调的事件名，如 `tick`、`input`、`enable` |
+| `handler` | 当前执行的 handler 名 |
+| `id`、`type` | 当前设备或组件对应的条目 id 与类型 |
+| `dt`、`time` | 本次调用的时间步长与累计运行时间 |
+| `enabled`、`online` | 设备是否启用、当前是否在线 |
+| `health` | 设备当前健康值 |
+| `angle`、`speed` | 设备当前角度与速度状态 |
+| `platform` | 所在平台：`"tank"` 或 `"helicopter"` |
+| `params`、`settings` | 自定义组件/服务的参数，以及当前生效的配置项值 |
+| `state` | 脚本上一次返回的 `state` 表 |
+| `reply` | 上一次服务调用的结果 |
+
+> `ctx` 是每次调用重新构造的表；不要把临时数据挂到 `ctx` 上，持久化状态请用 `state`（会话内）或 `save`（跨会话），并确认权限。
+
 ### 事件
 
 `ctx.event` 常见值：
@@ -257,6 +298,19 @@ end
 ```
 
 `Models/Scope.glb` 必须是包内真实存在且通过校验的模型文件；示例路径仅作占位。
+
+## 常见 Lua 错误速查
+
+| 现象 / 报错 | 常见原因 | 处理 |
+| --- | --- | --- |
+| `register 只能返回空表` | `register(ctx)` 返回了非空表 | 只 `return {}`；初始化状态放到设备 `state` 或配置中 |
+| 设备无任何反应 | `device` 函数未定义、大小写不对，或脚本没有在重启后运行 | 确认 `device(ctx)` 为全局函数、包已启用并重启 |
+| `需要权限 xxx` / `拒绝权限 xxx` | 使用了未声明的组件或返回键 | 按“按功能选权限”补齐 `capabilities`，或移除越权用法 |
+| `未声明 emit` | `emit` 的事件没有在 `uses_events` 声明 | 在 `uses_events` 中声明事件 id 与版本 |
+| `继承模式不支持 data.xxx` | 继承弹种写了 `base`、`name`、`mass_kg`、`speed_m_s`、`cost` 之外的非继承字段 | 独立弹种不写 `base`；继承弹种只保留这几个允许字段 |
+| 设备中途停止 | 返回值超过 16 键、值类型/长度错误、嵌套表、未知键 | 只返回文档列出的键；标量表保持扁平并在限制内 |
+| 脚本包不能联机 | 包内含脚本或活动设备组件 | 联机前停用并重启；或改为纯数据包 |
+| 安全启动后包加载失败 | 安全启动跳过了第三方脚本 | 正常启动后重试；确认不是脚本错误 |
 
 ## 预算与运行时限制
 

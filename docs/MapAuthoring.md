@@ -33,6 +33,28 @@
 
 所有资源都必须是包内相对路径，图片扩展名为 `png/jpg/webp`，并通过安全路径检查。示例里的文件名是占位，实际文件必须存在。
 
+## layout JSON 最小骨架
+
+先用最小合法布局跑通加载，再增加路网、建筑与地形。下面是一张 200 m 测试图：
+
+```json
+{
+  "size_m": 200,
+  "relief_m": 0,
+  "nodes": [[-80, 0], [80, 0]],
+  "roads": [[0, 1, 8]],
+  "spawns": [[-90, 0], [90, 0]],
+  "objective": [0, 0, 30],
+  "buildings": [[0, 40, 10, 4, 10]],
+  "props": [[-40, -40]]
+}
+```
+
+- `size_m = 200` 时坐标范围是 `[-100, 100]`；`nodes`、`spawns`、`buildings`、`props` 的 `x/z` 都必须落在该范围内。
+- `nodes` 下标从 `0` 开始；`roads` 中的 `a`、`b` 是下标而不是坐标。
+- `spawns` 恰好 2 个且不能重合；`objective` 只有 3 个数字，不做地图坐标范围校验。
+- 不配置 `map.model` 时，`props` 不会生成实例；示例仍保留 `props` 字段以展示 `[x,z]` 坐标格式。
+
 ## layout JSON 完整示例
 
 `Maps/TestFieldLayout.json`：
