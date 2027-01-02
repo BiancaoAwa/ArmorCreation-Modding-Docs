@@ -8,7 +8,7 @@
 - `docs/*.md` 是正文唯一来源；`site/` 由 `Tools/BuildSite.py` 生成且被 `.gitignore` 忽略，不要手改或提交 `site/`。
 - 公开文档只写机制结果、数值口径、接口效果与模组可见行为；不得发布反编译源码、内部函数、逐脚本条目、脚本路径/继承/规模清单或自动生成的脚本页面。完整反编译产物与本地分析清单只保留在本机，不提交到本仓库。
 - `Tools/BuildSite.py` 同时生成 `search-index.json`、`llms.txt` 与 `llms-full.txt`；导航页面来自其中的 `NAV_GROUPS`。搜索索引包含每页的 `keywords` 与 `headings`，页面底部渲染可点击的关键词索引栏。
-- 42 个常规与专题页面的关键词表位于 `Tools/SearchKeywords.json`（键为页面名）；新增或重命名常规页面时必须同步更新该表，构建会检查每页是否存在配置。
+- 42 个常规与专题页面的关键词表位于 `Tools/SearchKeywords.json`（键为页面名）；165 个细分机制独立页面的入口、所属层级、摘要与关键词位于 `Tools/MechanismPages.json`。新增或重命名常规页面时必须同步更新 `SearchKeywords.json`，新增或重命名机制条目时必须同步更新 `MechanismPages.json`，构建会检查每页是否存在配置。
 - 公开站点：<https://biancaoawa.github.io/ArmorCreation-Modding-Docs/>。
 
 ## 写作与规范
@@ -20,7 +20,7 @@
 - 文件名与文本文件使用 PascalCase，不加编号或版本前缀；游戏固定文件名（`mod.json`、`profiles.json`、`search-index.json` 等）和固定目录名（`content/`、`patches/`、`scripts/`）保持原样。
 - 页内链接用相对路径的 `.md` 文件（如 `[字段速查](ReferenceFields.md)`）；构建时会校验链接与跨页锚点，不要写失效链接。
 - 新增页面时同步更新：`Tools/BuildSite.py` 的 `NAV_GROUPS`、`README.md` 导航表、`docs/Directory.md` 分组表与按任务索引、`CHANGELOG.md`；需要时补充 `docs/Faq.md`。
-- 机制层级为“系统 → 分类 → 细分机制”，细分机制名称与分类结构记录在 `Tools/MechanismTaxonomy.json`；该文件只允许放公开的机制名称，不得写入脚本名、路径、继承关系或函数统计。细分机制说明允许待补充，但只写机制结果。
+- 机制层级为“系统 → 分类 → 细分机制”，细分机制名称与分类结构记录在 `Tools/MechanismTaxonomy.json`；该文件只允许放公开的机制名称，不得写入脚本名、路径、继承关系或函数统计。每个细分机制对应 `docs/Mech*.md` 独立页面，由 `Tools/MechanismPages.json` 注册入口与关键词；机制界面保留树状导航与简短引导句，完整规则与数值写在独立条目页。
 - 机制页与细分机制说明不写函数名、内部调用链、脚本文件路径或逐脚本条目；本地需要核对源码时使用本机反编译产物，公开页面只保留面向模组作者的机制结果。
 - 脚本、JSON 与命令行示例必须可直接复制执行或解析；修改示例与字段时同时核对 `examples/` 下两套示例包。
 - 文本与文件规范以 `docs/Directory.md` 的“文档约定”为准；产物保持维基百科 Vector 风格与主题色 `#858177`。
@@ -33,6 +33,7 @@ examples/             可直接交给 ModKit check 的示例包
 Tools/BuildSite.py    构建站点、搜索索引、llms.txt 与 llms-full.txt
 Tools/SearchKeywords.json    常规与专题页面的关键词索引配置
 Tools/MechanismTaxonomy.json  公开的机制系统/分类/细分机制名称表（不含脚本信息）
+Tools/MechanismPages.json     细分机制独立页面的入口、层级、摘要与关键词注册表
 Tools/UnpackGame.py   只读提取 ArmorCreation.pck（0.81.0+）或 ArmorCreation.exe 内嵌 PCK（≤0.80.0）
 Tools/DecodeGameScripts.py  解码 *.gddec.bin 令牌缓冲为伪源码
 Tools/SiteAssets/     站点 CSS、JS、图标

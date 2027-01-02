@@ -277,6 +277,24 @@ if _taxonomy_path.exists():
     if "Mechanics" in PAGE_KEYWORDS:
         PAGE_KEYWORDS["Mechanics"] = _dedupe_keywords(_mech_keywords)
 
+MECH_PAGE_NAMES: list[str] = []
+_mech_pages_path = ROOT / "Tools" / "MechanismPages.json"
+if _mech_pages_path.exists():
+    for _entry in json.loads(_mech_pages_path.read_text(encoding="utf-8")):
+        _name = _entry["page"]
+        if _name in PAGE_META:
+            raise RuntimeError(f"Duplicate page name: {_name}")
+        MECH_PAGE_NAMES.append(_name)
+        PAGE_META[_name] = {
+            "group": "机制",
+            "path": [_entry["system"], _entry["category"]],
+            "title": _entry["title"],
+            "desc": _entry["desc"],
+            "mechanism": True,
+        }
+        PAGE_KEYWORDS[_name] = _dedupe_keywords(list(_entry.get("keywords", [])))
+        PAGES.append(_name)
+
 GROUP_IDS = {group: f"group-{index}" for index, (group, _) in enumerate(NAV_GROUPS)}
 NAV_GROUP_MAP = {group: nodes for group, nodes in NAV_GROUPS}
 
@@ -447,7 +465,7 @@ def shell(
         asset_hash.update((ROOT / "Tools" / "SiteAssets" / asset_name).read_bytes())
     asset_v = asset_hash.hexdigest()[:10]
     document_title = f"{title} · {SITE_TITLE}" if title != SITE_TITLE else SITE_TITLE
-    nav = nav_html(active or "", root)
+    nav = nav_html("Mechanics" if PAGE_META.get(active or "", {}).get("mechanism") else (active or ""), root)
 
     is_home = active is None
     wiki_tabs = ""
@@ -840,8 +858,8 @@ def build() -> None:
       <tbody>
         <tr><th>游戏版本</th><td><code>0.84.0</code></td></tr>
         <tr><th>接口</th><td>API 1 · API 2 / Lua</td></tr>
-        <tr><th>文档</th><td>{BASE_PAGE_COUNT} 篇专题</td></tr>
-        <tr><th>机制</th><td>{len(TAXONOMY_SYSTEMS)} 个系统 · {TAXONOMY_SUBCATEGORY_COUNT} 个细分机制 · 14 篇专题</td></tr>
+        <tr><th>文档</th><td>{BASE_PAGE_COUNT} 篇专题 · {len(MECH_PAGE_NAMES)} 条独立机制条目</td></tr>
+        <tr><th>机制</th><td>{len(TAXONOMY_SYSTEMS)} 个系统 · {TAXONOMY_SUBCATEGORY_COUNT} 个细分机制独立条目 · 14 篇专题</td></tr>
         <tr><th>示例包</th><td>2 套</td></tr>
         <tr><th>许可</th><td>CC BY-SA 4.0</td></tr>
       </tbody>
