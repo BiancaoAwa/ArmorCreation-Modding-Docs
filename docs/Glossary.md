@@ -18,7 +18,7 @@
 | 命名空间 | namespace | 条目 `id` 冒号前的部分，例如 `example.pack:duplex_steel` 中的 `example.pack` |
 | 官方包 | official package | `official.base_lib`、`official.config_ui`、`official.compat_pack` 三个内置包，不占 `installed` |
 | 统一气候 | unified climate | `0.84.0` 起同步驱动光影、天空、雾、降水、地表湿度、抓地力、能见度与环境温度的气候状态；旧 6 天气/4 时段仅作兼容映射 |
-| 战术点图 | tactical node map | `0.84.0` 起由地图战术节点与地表采样生成掩体、侧翼、狙击观察、安全退路、车体隐蔽与转角探头等 AI 点位的 32 m 格网图 |
+| 战术点图 | tactical node map | `0.84.0` 起由地图战术节点与地表采样生成占领掩体、侧翼路线、狙击观察、安全退路、车体隐蔽与转角探头 6 类 AI 点位；格距按地图对角线/32 自适应在 10~32 m，并按 7 m 半径预约互斥 |
 | 车辆模拟分级 | simulation tier | `0.84.0` 起按焦点、瞄准镜、制导锁定、视距与视锥把车辆分为 0/1/2 三级，逐级降低履带、乘员、火控、热与物理更新频率；最低级跳过远程引擎音与部分碰撞检查 |
 
 ## 清单与配置
