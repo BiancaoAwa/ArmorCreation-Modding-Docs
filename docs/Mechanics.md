@@ -1135,37 +1135,37 @@
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>边境城镇</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">边境小镇为 245.6×248 米、约 60,908.8 平方米的城镇战场，双方出生点分列西侧与东侧，中央为集市广场及商店、民居、教堂、车库等主建筑，周围由街巷、院落、棚屋、围栏、路障、沙袋、木箱与路灯组成；单点 A 据点半径 10.5 米。可用 3 种天气（晴/大雨/雷雨）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼城镇。</p>
+<p class="mech-subcategory-note">边境小镇为 245.6×248 米、约 60,908.8 平方米的城镇战场，双方出生点分列西侧与东侧，中央为集市广场及商店、民居、教堂、车库等主建筑，周围由街巷、院落、棚屋、围栏、路障、沙袋、木箱与路灯组成；单点 A 据点半径 28 米。可用 3 种天气（晴/大雨/雷雨）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼城镇。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>灰湾街区</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">灰湾城区为 247×247 米、约 61,009 平方米的城市战场，双方出生区位于北侧与南侧，中央新城大道十字口连接商业前广场，西侧为商业街，东侧为停车区与施工区，高楼与次路形成多条穿行路线；单点 A 据点半径 12 米。可用 5 种天气（晴/大雨/雷雨/阴天/雾）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼城区。</p>
+<p class="mech-subcategory-note">灰湾城区为 247×247 米、约 61,009 平方米的城市战场，双方出生区位于北侧与南侧，中央新城大道十字口连接商业前广场，西侧为商业街，东侧为停车区与施工区，高楼与次路形成多条穿行路线；单点 A 据点半径 16.5 米。可用 5 种天气（晴/大雨/雷雨/阴天/雾）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼城区。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>军用机场</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">诺兰斯军事机场为 520×460 米、约 239,200 平方米的机场战场，双方出生点分列西侧机坪与东侧机坪，中心为主跑道中央坪，设 480 米主跑道、南北平行滑行道、拱形加固机堡群、可穿行钢架维修机库、指挥塔台与直升机停机坪，外围为丘陵空域；单点 A 据点半径 16 米。可用 5 种天气（晴/大雨/雷雨/阴天/雾）、4 个时段（正午/黄昏/夜晚/清晨）与全部战斗模式（3v3/4 人混战/4v4），默认晴天。</p>
+<p class="mech-subcategory-note">诺兰斯军事机场为 520×460 米、约 239,200 平方米的机场战场，双方出生点分列西侧机坪与东侧机坪，中心为主跑道中央坪，设 480 米主跑道、南北平行滑行道、拱形加固机堡群、可穿行钢架维修机库、指挥塔台与直升机停机坪，外围为丘陵空域；单点 A 据点半径 24 米。可用 5 种天气（晴/大雨/雷雨/阴天/雾）、4 个时段（正午/黄昏/夜晚/清晨）与全部战斗模式（3v3/4 人混战/4v4），默认晴天。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>试验场</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">试车场为 256.7×236.7 米、约 60,760.9 平方米的开阔试车区域，双方各 3 个出生位；设 5 组 28/55/78/110/148 毫米装甲靶、8 段起伏悬挂测试带、0.8 米高台与 14% 坡道，并以道路、林带、围栏、棚屋和障碍路线划分测试区；单点 A 据点半径 23 米。可用 3 种天气（晴/大雨/雷雨）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼试验场。</p>
+<p class="mech-subcategory-note">试车场为 256.7×236.7 米、约 60,760.9 平方米的开阔试车区域，双方各 3 个出生位；设 5 组 28/55/78/110/148 毫米装甲靶、8 段起伏悬挂测试带、约 3.85 米高台与倾角约 0.235 弧度（约 13.5°）的上下坡道，并以道路、林带、围栏、棚屋和障碍路线划分测试区；单点 A 据点半径 23 米。可用 3 种天气（晴/大雨/雷雨）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼试验场。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>破碎前线</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">破碎前线为 242×290 米、约 70,180 平方米的炮火摧毁战场，双方出生点分列北侧与南侧，中央为无人地带；交战路线可沿焦木林侧翼突进、绕行密集弹坑或从碎石高地展开争夺，场内分布焦木、断墙、弹坑、残骸与掩体；单点 A 据点半径 13 米。可用 4 种天气（晴/大雨/雷雨/阴天）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼废土。</p>
+<p class="mech-subcategory-note">破碎前线为 242×290 米、约 70,180 平方米的炮火摧毁战场，双方出生点分列北侧与南侧，中央为无人地带；交战路线可沿焦木林侧翼突进、绕行密集弹坑或从碎石高地展开争夺，场内分布焦木、断墙、弹坑、残骸与掩体；单点 A 据点半径 17 米。可用 4 种天气（晴/大雨/雷雨/阴天）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼废土。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>冬季林地</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">凛冬林地为 242×290 米、约 70,180 平方米的雪地战场，双方出生点位于北部林缘与南部雪原，中心为林间岔路；弯曲乡道穿过针叶林与开阔雪原，岔路向南通往积雪木屋，远处为连绵雪山，场地有积雪、结冰路面、倒木与掩体；单点 A 据点半径 11 米。可用 6 种天气（晴/大雨/雷雨/阴天/雾/雪）、4 个时段（正午/黄昏/夜晚/清晨），默认阴天，双方为红军/蓝军，地貌为冬季林地。</p>
+<p class="mech-subcategory-note">凛冬林地为 242×290 米、约 70,180 平方米的雪地战场，双方出生点位于北部林缘与南部雪原，中心为林间岔路；弯曲乡道穿过针叶林与开阔雪原，岔路向南通往积雪木屋，远处为连绵雪山，场地有积雪、结冰路面、倒木与掩体；单点 A 据点半径 17 米。可用 6 种天气（晴/大雨/雷雨/阴天/雾/雪）、4 个时段（正午/黄昏/夜晚/清晨），默认阴天，双方为红军/蓝军，地貌为冬季林地。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
