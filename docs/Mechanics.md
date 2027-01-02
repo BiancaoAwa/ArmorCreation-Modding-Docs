@@ -101,7 +101,7 @@
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>装甲板与材料</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">附加防护以 48 项模块化装甲包为核心，提供 12 种母胚（M01 至 M12），覆盖不同厚度、倾角、覆盖范围与安装面；单包可按装甲板/复合层/外挂裙板/间隙结构组合，支持单块或整侧替换、镜像、分组与装配冲突检查。系统中还包含 6 类全长侧裙、3 个覆盖区段、4 种材料、5 套装甲板预设和可调复合层/间隙/固定方式；外挂裙甲单板宽上限约 7.1 米、全长上限约 16 米，全长裙板可覆盖行走机构并改变侧面防护与质量。</p>
+<p class="mech-subcategory-note">附加防护以模块化装甲为核心，单车最多安装 48 项模块化装甲件，提供 12 种母胚（M01 至 M12），覆盖不同厚度、倾角、覆盖范围与安装面；单件可按装甲板/复合层/外挂裙板/间隙结构组合，支持单块或整侧替换、镜像、分组与装配冲突检查。系统中还包含 6 类全长侧裙、3 个覆盖区段、4 种材料、5 套装甲板预设和可调复合层/间隙/固定方式；外挂裙甲单板宽上限约 7.1 米、全长上限约 16 米，全长裙板可覆盖行走机构并改变侧面防护与质量。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
@@ -118,7 +118,7 @@
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>反应装甲组件</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">反应装甲布局有单块、四联组、板式侧挂、书包式侧挂与〈型；型号含 Kontakt-1（7.4 kg，破甲减伤 57%）、Kontakt-5（18 kg，破甲 65%、APFSDS 21%、APDS 19%、AP 13%）、Relikt（28.5 kg，破甲 73%、APFSDS 36%、APDS 32%、AP 23%、HESH 42%）、ARAT I/II、利刃和反应5（24.2 kg，破甲 70%、APFSDS 29%、APDS 25%、AP 18%）。最小背衬 25 mm，侧挂范围约 0.1×0.06~8.5×3.9 m；状态含完好、轻损、重损、结构失效未爆、已触发、脱落，触发来源含直击起爆、直接冲击起爆、连带、范围、爆压与破片，并会出现承载件带落、挂架断裂和外壳受击。</p>
+<p class="mech-subcategory-note">反应装甲布局有单块、四联组、板式侧挂、书包式侧挂与〈型；型号含 Kontakt-1（7.4 kg，破甲减伤 57%）、Kontakt-5（18 kg，破甲 65%、APFSDS 21%、APDS 19%、AP 13%）、Relikt（28.5 kg，破甲 73%、APFSDS 36%、APDS 32%、AP 23%、HESH 42%）、ARAT I（15.8 kg，破甲 61%）、ARAT II（21.6 kg，破甲 68%、APFSDS 17%、APDS 15%、AP 10%）、利刃（18.9 kg，破甲 63%、APFSDS 25%、APDS 21%、AP 15%）和反应5（24.2 kg，破甲 70%、APFSDS 29%、APDS 25%、AP 18%）。最小背衬 25 mm，侧挂范围约 0.1×0.06~8.5×3.9 m；状态含完好、轻损、重损、结构失效未爆、已触发、脱落，触发来源含直击起爆、直接冲击起爆、连带、范围、爆压与破片，并会出现承载件带落、挂架断裂和外壳受击。</p>
 </div>
 </details>
 </div>
