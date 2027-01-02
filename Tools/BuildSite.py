@@ -33,6 +33,12 @@ def branch(title: str, children: list[dict]) -> dict:
 
 NAV_GROUPS = [
     (
+        "游戏更新",
+        [
+            page("GameChangelog", "游戏更新日志", "各版本游戏内容与 API 变化、弃用节点和模组迁移影响。"),
+        ],
+    ),
+    (
         "模组流程",
         [
             branch(
@@ -186,7 +192,6 @@ NAV_GROUPS = [
                 "版本与数据",
                 [
                     page("CoreIds", "原版 core id 速查", "护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围。"),
-                    page("GameChangelog", "游戏更新日志", "各版本游戏内容与 API 变化、弃用节点和模组迁移影响。"),
                 ],
             ),
             branch(
@@ -820,6 +825,7 @@ def build() -> None:
     <p class="wiki-lead">面向《装甲工程师》（ArmorCreation，简称 AC）模组作者的中文文档，对应游戏 <code>0.81.1</code>。覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试。</p>
     <div class="wiki-actions">
       <a class="btn primary" href="docs/GettingStarted.html">快速开始</a>
+      <a class="btn" href="docs/GameChangelog.html">游戏更新日志</a>
       <a class="btn" href="docs/Walkthrough.html">完整实战</a>
       <a class="btn" href="docs/Directory.html">文档目录</a>
       <a class="btn" href="docs/AgentSupport.html">AI Agent 界面</a>
