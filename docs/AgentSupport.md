@@ -1,6 +1,6 @@
 # AI Agent 界面
 
-本页是《装甲工程师》（ArmorCreation，简称 AC）的 AI Agent 入口，对应游戏 `0.81.1`。这里只放两样东西：**可直接打开的文档**与**可直接复制的提示词**；提示词中的参考文档、修改边界与验收步骤都直接连到常规模组开发页面，不另起一套流程。
+本页是《装甲工程师》（ArmorCreation，简称 AC）的 AI Agent 入口，对应游戏 `0.84.0`。这里只放两样东西：**可直接打开的文档**与**可直接复制的提示词**；提示词中的参考文档、修改边界与验收步骤都直接连到常规模组开发页面，不另起一套流程。
 
 ## 常规模组开发入口
 
@@ -37,7 +37,7 @@
 适用：API 1 护甲、材料、附加板、发动机、悬挂等数据包。
 
 ```text
-目标游戏版本：0.81.1
+目标游戏版本：0.84.0
 任务：为《装甲工程师》制作一个数据模组，实现 <目标内容>。
 包 id：example.pack；安装目录：<目标模组目录>。
 
@@ -51,7 +51,7 @@
 - docs/Recipes.md
 
 要求：
-- 新增条目只使用 example.pack 命名空间；字段与范围以 0.81.1 字段表为准，不写文档没有的字段。
+- 新增条目只使用 example.pack 命名空间；字段与范围以 0.84.0 字段表为准，不写文档没有的字段。
 - 需要跨包引用时声明 dependencies；不要修改游戏安装目录或其他模组。
 - 先生成最小可校验文件，再运行 python modkit.py check <目标模组目录>。
 - 交付时列出改动文件、关键字段依据、校验结果和仍需进游戏确认的项目。
@@ -62,7 +62,7 @@
 适用：给现有模组加条目、补丁或配置项，不破坏已有 id 与存档。
 
 ```text
-目标游戏版本：0.81.1
+目标游戏版本：0.84.0
 任务：在已有模组 <目标模组目录> 中修改 <目标功能>。
 参考文档：docs/AgentRules.md、docs/Manifest.md、docs/Content.md、docs/Recipes.md、docs/ReferenceFields.md，以及 docs/Mechanics.md 中对应的机制页。
 
@@ -79,7 +79,7 @@
 
 ```text
 问题：<描述现象或想调整的数值，例如：坦克爬坡掉速、散热器不转、APFSDS 跳弹>
-目标游戏版本：0.81.1
+目标游戏版本：0.84.0
 先读：docs/Mechanics.md 找到所属系统、分类与子分类；再读对应机制页和 docs/ReferenceFields.md。
 如果文档不足以确认，按 docs/AgentUnpack.md 的查证路径检查本地游戏包；不要凭模型记忆补全字段或常数。
 输出：
@@ -95,10 +95,10 @@
 
 ```text
 现象：<粘贴完整报错或失败步骤>
-目标游戏版本：0.81.1
+目标游戏版本：0.84.0
 先读：docs/ReferenceFields.md、docs/Debugging.md、docs/Compatibility.md、docs/AgentRules.md。
 检查顺序：
-- 字段是否存在、类型/范围/枚举是否符合 0.81.1；
+- 字段是否存在、类型/范围/枚举是否符合 0.84.0；
 - base/template/资源路径与命名空间是否符合 Content.md；
 - 是否需要 API 2、是否用了已弃用的旧设计内容；
 - 联机限制或 ModKit 与游戏内校验差异。
@@ -110,12 +110,12 @@
 适用：独立导弹与发射架、设备、组件、服务、事件与 Lua 脚本。
 
 ```text
-目标游戏版本：0.81.1
+目标游戏版本：0.84.0
 任务：为 <目标模组目录> 新增 API 2 <设备/组件/事件/导弹>，功能为 <目标功能>。
 先读：docs/Api2.md、docs/Api2Recipes.md、docs/AgentRules.md、docs/ReferenceFields.md，以及 docs/Mechanics.md 中对应系统页。
 要求：
 - 声明正确的 api_version/schema_version 与所需 capabilities；
-- 条目只能来自本包命名空间；字段满足 0.81.1 校验与预算上限；
+- 条目只能来自本包命名空间；字段满足 0.84.0 校验与预算上限；
 - 写清脚本入口、参数默认值、enabled/online 语义与联机限制；
 - 运行 python modkit.py check <目标模组目录>，并列出进游戏实际触发验证的步骤。
 ```
@@ -125,7 +125,7 @@
 适用：文档未覆盖的默认值、原版资源路径、报错分支或版本差异核对。
 
 ```text
-目标游戏版本：0.81.1
+目标游戏版本：0.84.0
 问题：<需要查证的字段、报错、默认值或行为>
 先确认：本机游戏安装目录 <路径>；已有拆包产物 <目录>（没有则先按 docs/UnpackManual.md 生成）。
 先读：docs/GamePackageFormat.md、docs/AgentUnpack.md、docs/AgentRules.md。
@@ -141,7 +141,7 @@
 适用：发布前自检、版本位选择、更新说明与兼容性确认。
 
 ```text
-目标游戏版本：0.81.1
+目标游戏版本：0.84.0
 任务：为 <目标模组目录> 做发布前检查并准备 <版本号> 发布说明。
 先读：docs/AgentRules.md、docs/PackagingRules.md、docs/ReleaseWorkflow.md、docs/Compatibility.md、docs/ReferenceFields.md。
 执行：

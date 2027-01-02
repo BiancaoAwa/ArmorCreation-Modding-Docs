@@ -93,13 +93,13 @@
 模型必须是包内 `glb/gltf`，实际存在；API 2 加载时会检查为 PackedScene、含 1~256 个非空 `MeshInstance3D`；glTF 外部 `uri` 要内嵌 `data:`，`extensionsUsed` 只能包含允许的扩展。详见[资源与模型规范](AssetsAndResources.md)。
 
 **为什么 `part` 的 `model` 写了却没有换外观？**
-`0.81.1` 会校验 `part.model` 的格式与资源存在，但安装与渲染不使用它；装饰件外观实际由 `base` 对应的原版模型决定，省略或无效 `base` 时回退 `crate`。要换外观请改用其他支持模型的 `device` 等条目，或等游戏版本更新。
+`0.84.0` 会校验 `part.model` 的格式与资源存在，但安装与渲染不使用它；装饰件外观实际由 `base` 对应的原版模型决定，省略或无效 `base` 时回退 `crate`。要换外观请改用其他支持模型的 `device` 等条目，或等游戏版本更新。
 
 **`voice` 能整包替换一套车组语音吗？**
 不能。一个 `voice` 条目只有一段 `sound` 和一个 `event`（缺省 `battle_ready`）；新增语言以原版中文车组语音包为底，只替换匹配的那个事件，其余事件继续用中文语音；`ja` 日语声库不经过该替换路径。完整规则与 92 个事件见[视觉、音频与本地内容](VisualsAudioLocale.md#voice)。
 
 **为什么 `theme.accent` 只改了一部分界面颜色？**
-`0.81.1` 中 `accent` 只写入部分控件的悬停/按下文字颜色；焦点框、`PrimaryAction` 按钮背景、进度条等仍使用内置 `ACCENT` 常量，不受 `theme` 条目控制。
+`0.84.0` 中 `accent` 只写入部分控件的悬停/按下文字颜色；焦点框、`PrimaryAction` 按钮背景、进度条等仍使用内置 `ACCENT` 常量，不受 `theme` 条目控制。
 
 ## 生涯、生产与市场
 
@@ -142,13 +142,13 @@
 `device.mounts` 省略时默认允许 `hull`、`turret`、`airframe` 三个挂点。显式填写时必须非空且只能取这三者；`vehicles` 含 `tank` 时 `mounts` 必须包含 `hull` 或 `turret`，含 `helicopter` 时必须包含 `airframe`。
 
 **为什么发电后车变慢、油耗和温度反而上升？**
-`0.81.1` 中基础发电、附属发电机和牵引降压电源的实际输出会占用发动机轴功率：`power_ratio = clamp(1 − grid.shaft_w / max(1, 可用发动机功率(kW)×1000), 0, 1)`，曲轴输出、峰值扭矩与传动功率都会乘 `power_ratio`，同时发动机负荷改成 `负荷×power_ratio + (1−power_ratio)`，使热负荷与油耗按更高的电负荷计算。APU 不占轴功率，但按 `0.62 L/h + 实际输出×0.00032 L/h` 独立耗油。详见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md)。
+`0.84.0` 中基础发电、附属发电机和牵引降压电源的实际输出会占用发动机轴功率：`power_ratio = clamp(1 − grid.shaft_w / max(1, 可用发动机功率(kW)×1000), 0, 1)`，曲轴输出、峰值扭矩与传动功率都会乘 `power_ratio`，同时发动机负荷改成 `负荷×power_ratio + (1−power_ratio)`，使热负荷与油耗按更高的电负荷计算。APU 不占轴功率，但按 `0.62 L/h + 实际输出×0.00032 L/h` 独立耗油。详见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md)。
 
 **直升机设备能用 `power: "electric"` 吗？**
 不能。`vehicles` 包含 `helicopter` 时 `power` 不能为 `electric`，只能取 `none` 或 `engine`。
 
 **为什么 `power: "electric"` 的设备显示有电却离线或时好时坏？**
-`0.81.1` 起电动设备按车载直流电网中**该设备实际分到的供电比例**判在线：`ctx.online` 要求设备已启用、健康 >0.05 且电网分配 `ratio >0`；全车有电但优先级更低、被启动门槛挡住、等待供电稳定、电压不符或被“次要负载/配电分区保护”切断时仍会离线，`ratio <1` 的降功率则仍算在线。读取 `ctx.power` 的 `requested_w / received_w / ratio / reason` 可定位原因；模组电动设备默认按待机 8 W、工作 60 W、优先级 3 接入，可加 `power_spec` 调整。详见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec)。
+0.81.1 起电动设备按车载直流电网中**该设备实际分到的供电比例**判在线：`ctx.online` 要求设备已启用、健康 >0.05 且电网分配 `ratio >0`；全车有电但优先级更低、被启动门槛挡住、等待供电稳定、电压不符或被“次要负载/配电分区保护”切断时仍会离线，`ratio <1` 的降功率则仍算在线。读取 `ctx.power` 的 `requested_w / received_w / ratio / reason` 可定位原因；模组电动设备默认按待机 8 W、工作 60 W、优先级 3 接入，可加 `power_spec` 调整。详见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec)。
 
 **`device.power_spec` 怎么写？为什么报 `data.power_spec 需要电气设备和有限非负参数`？**
 `power_spec` 只允许写在 `power: "electric"` 的坦克设备上，且必须是对象；可写 `standby_w`、`work_w`、`peak_w`、`peak_s`、`priority`、`minimum`、`volts`、`activity`，数值字段需为有限数且 0~1,000,000，`peak_s ≤60`、`priority 0~4`、`minimum ≤1`、`volts` 取 0/12/24/48、`activity` 必须是字符串。常见报错原因是设备不是 `electric`、把 `power_spec` 写成数组/字符串、或把 `priority/minimum/peak_s` 写成负数或超范围。完整默认值与示例见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec)与[条目类型与字段速查](ReferenceFields.md)。
@@ -189,13 +189,13 @@
 这是预期行为：安全启动跳过第三方脚本，脚本包因缺少脚本支持而加载失败，原因写入 errors（“安全启动已跳过脚本，原组合不变”）。正常启动并启用后才会执行。
 
 **游戏里的旧版发动机、旧版散热器、旧版自动装弹机和旧版分层装甲，能用模组重新做出来吗？**
-不能。旧版发动机、旧版散热器、旧版分层装甲不晚于 `0.76.2` 已弃用，旧版自动装弹机自 `0.80.0` 起标为旧件；`0.81.1` 仍对旧载具提供兼容保留：旧载具可以继续使用或升级，但不能用数据包新建。`engine`、`suspension` 只写现代发动机/悬挂表；`plate` 是单块附加板预设，`composite` 是复合装甲方案，都不是旧版分层板；API 2 `device` 也不是原生自动装弹机。弃用时间与兼容方式分列在[动力、传动与机动逻辑](MobilityPowertrain.md)、[武器、装填与火控逻辑](WeaponFireControl.md)、[护甲、复合装甲与附加板](ArmorCompositePlate.md)与[兼容性与版本边界](Compatibility.md)。
+不能。旧版发动机、旧版散热器、旧版分层装甲不晚于 `0.76.2` 已弃用，旧版自动装弹机自 `0.80.0` 起标为旧件；`0.84.0` 仍对旧载具提供兼容保留：旧载具可以继续使用或升级，但不能用数据包新建。`engine`、`suspension` 只写现代发动机/悬挂表；`plate` 是单块附加板预设，`composite` 是复合装甲方案，都不是旧版分层板；API 2 `device` 也不是原生自动装弹机。弃用时间与兼容方式分列在[动力、传动与机动逻辑](MobilityPowertrain.md)、[武器、装填与火控逻辑](WeaponFireControl.md)、[护甲、复合装甲与附加板](ArmorCompositePlate.md)与[兼容性与版本边界](Compatibility.md)。
 
-**0.81.1 里哪些模组类型有额外限制？**
+**0.84.0 里哪些模组类型有额外限制？**
 `template` 只能由官方库写入，第三方只能引用；`ammo` 只覆盖机枪弹药，不能给坦克炮加弹种；`part.model` 会通过校验但运行时不用于替换外观；`missile` 在 API 1 下只支持 `base`、`name`、`mass_kg`、`speed_m_s`、`cost`，完整功能要走 API 2。完整说明见[条目类型与字段速查](ReferenceFields.md)的“按系统的实际作用与限制”。
 
 **旧设计里的“备用供电”模块还能用吗？升级会怎样？**
-能。`power_module` 在 `0.81.1` 改标为“历史供电模块 · 存量”，旧载具保留原有发电资格与旧用电关系（每件旧供电模块提供 30 秒历史备用供电，旧负载不参加新电网预算竞争），但不能新增、复制或研发；新装的设备按新电网预算结算，可能限载。一键升级会放弃原基础发电资格并移除旧模块，正式保存并读回后永久退役，不能回退；升级前请备份或先确认新发电/蓄电池足够。详见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#legacy-power)。
+能。`power_module` 在 `0.84.0` 改标为“历史供电模块 · 存量”，旧载具保留原有发电资格与旧用电关系（每件旧供电模块提供 30 秒历史备用供电，旧负载不参加新电网预算竞争），但不能新增、复制或研发；新装的设备按新电网预算结算，可能限载。一键升级会放弃原基础发电资格并移除旧模块，正式保存并读回后永久退役，不能回退；升级前请备份或先确认新发电/蓄电池足够。详见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#legacy-power)。
 
 **用 `research` 能给模组装备加研发门槛吗？**
 不能。原版可研发型号来自游戏内置装备表；模组新增 `research` 只会向科技树加入一个科技组节点（通常显示 `0/0`），不会生成可研发型号，也不会让其他模组条目受研发锁限制。只有需要在科技树界面留下节点记录时才写 `research`。科技树结构、76 个原版节点与研发费用见[生涯、科技树与经济](CareerResearchEconomy.md)和[原版 core id 速查](CoreIds.md#research)。
@@ -224,7 +224,7 @@
 ## 工具与文档
 
 **为什么 `modkit.py check` 通过了，游戏里仍报字段错误？**
-ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；使用前把其 `GAME_VERSION` 常量改成本机 `0.81.1`，并以游戏内开发者面板的 `errors` 与当前版本文档为准。静态检查也无法发现 Lua 运行期错误。
+ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；使用前把其 `GAME_VERSION` 常量改成本机 `0.84.0`，并以游戏内开发者面板的 `errors` 与当前版本文档为准。静态检查也无法发现 Lua 运行期错误。
 
 **怎么查看当前版本的全部 `core:` id？**
 游戏 **MOD 管理器 → 开发者** 面板会显示完整 `core:` 列表；常用项见[原版 core id 速查](CoreIds.md)。
@@ -247,4 +247,4 @@ ModKit 是静态检查工具，内置规则版本可能落后于本机游戏；�
 不能。`.gd.txt` 是 token 级伪源码，只用于检索字段名、常量与接口逻辑，不保证可编译或语义完整；模组脚本只支持 API 2 的 Lua，原版脚本与资源也不得打包进模组或重新发布。详见 [AI 与拆包查证](AgentUnpack.md)。
 
 **AI Agent 生成的模组文件能直接发布吗？**
-不能跳过验证。先确认字段和规则对应 `0.81.1`，并遵守 [AI Agent 约束与边界](AgentRules.md)；运行 `python modkit.py check <mod目录>`，再重启游戏查看 **MOD 管理器 → 开发者** 的 `errors`，脚本与设备还要进游戏实测；发布前按[发布流程与模板](ReleaseWorkflow.md)自检，并确认没有把 `Research/` 等研究产物混进 `mod/`。流程与任务模板见 [AI Agent 工作流](AgentWorkflow.md)。
+不能跳过验证。先确认字段和规则对应 `0.84.0`，并遵守 [AI Agent 约束与边界](AgentRules.md)；运行 `python modkit.py check <mod目录>`，再重启游戏查看 **MOD 管理器 → 开发者** 的 `errors`，脚本与设备还要进游戏实测；发布前按[发布流程与模板](ReleaseWorkflow.md)自检，并确认没有把 `Research/` 等研究产物混进 `mod/`。流程与任务模板见 [AI Agent 工作流](AgentWorkflow.md)。

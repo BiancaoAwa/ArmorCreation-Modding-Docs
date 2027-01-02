@@ -1,6 +1,6 @@
 # 电力、蓄电池与辅助动力（Electrical Power, Batteries & APU）
 
-`0.81.1` 把原版载具的“通电/断电”改成了一套完整的车载直流电网：发动机基础发电、附属发电机、辅助动力单元（APU）、牵引降压电源、蓄电池组和低压隔离转换器共同供电，按优先级与启动门槛给各设备分配功率。本页整理原生电力系统、相关设备联动、设计器与试车控制、旧供电模块迁移，以及供模组设备使用的 `device.power_spec`。
+`0.84.0` 把原版载具的“通电/断电”改成了一套完整的车载直流电网：发动机基础发电、附属发电机、辅助动力单元（APU）、牵引降压电源、蓄电池组和低压隔离转换器共同供电，按优先级与启动门槛给各设备分配功率。`0.84.0` 沿用这套电网，未改变字段、API、电网公式或迁移规则。本页整理原生电力系统、相关设备联动、设计器与试车控制、旧供电模块迁移，以及供模组设备使用的 `device.power_spec`。
 
 与其它系统的交叉影响见[动力、传动与机动逻辑](MobilityPowertrain.md)、[武器、装填与火控逻辑](WeaponFireControl.md)、[API 2 与 Lua](Api2.md)、[兼容性与版本边界](Compatibility.md)与[游戏更新日志](GameChangelog.md)。
 
@@ -137,7 +137,7 @@ grid.shaft_w = Σ(非 APU 电源实际输出 / 电源效率)
 
 - 所有 `engine` 基础发电、附属发电机与 `traction_dc` 的实际输出除以各自效率后计入 `shaft_w`；APU 输出计入 `apu_w`，不占轴功率。
 - `simulation` 中 `peak_torque`、传动 `pt.derate` 与 `engine_power()` 都乘 `power_ratio`；同时发动机负荷改成 `负荷_电`，因此发电会让车辆变慢、发动机负荷/热负荷/油耗升高；熄火或负载为 0、电池已满且无充电需求时，实际发电输出为 0，不产生占用。
-- 0.81.1 的热负荷与油耗使用 `发动机负荷_电`：
+- 0.81.1 起并沿用到 0.84.0 的热负荷与油耗使用 `发动机负荷_电`：
   - `热负荷 = (0.12 + 0.88×发动机负荷_电) × lerp(1.37, 1.0, 机群状态)`；
   - 油耗按同一 `发动机负荷_电` 代入原转速/机型公式；APU 的 `dc.apu_lph` 另外加到总油耗，即使主机熄火也照常耗油。
 - `electrical_online()` 改为 `dc.online() 或 electrics.reserve>0.0001 或 (generator_online() 且电网尚未 live)`；`dc.online()` 只看 `发电可用上限 + 电池最大放电功率 > 0.01`。注意“全车有电”不等于“每个设备分到电”，具体设备仍要按上一节看自己的 `ratio`。
@@ -155,7 +155,7 @@ grid.shaft_w = Σ(非 APU 电源实际输出 / 电源效率)
 
 ## 七、模组设备接入：`device.power_spec` {: #mod-power-spec }
 
-`0.81.1` 的 `mods/fields.json` 只在 `device` 类型新增 `power_spec`（`map`）。它只对 `power` 为 `electric` 的坦克设备有效，用来声明该设备接入电网时的用电档案；不填时使用默认档案，旧包无需强制改写。
+`0.84.0` 的 `mods/fields.json` 只在 `device` 类型新增 `power_spec`（`map`）。它只对 `power` 为 `electric` 的坦克设备有效，用来声明该设备接入电网时的用电档案；不填时使用默认档案，旧包无需强制改写。
 
 ```json
 {
@@ -220,7 +220,7 @@ end
 
 ## 八、旧供电模块、存档迁移与旧版兼容 {: #legacy-power }
 
-`0.81.1` 把旧版 `power_module`（原“备用供电”）改标为“历史供电模块 · 存量”，并保留旧设计的基本可用性：
+`0.84.0` 把旧版 `power_module`（原“备用供电”）改标为“历史供电模块 · 存量”，并保留旧设计的基本可用性：
 
 - 旧设计（存档 schema <37）读取时自动迁移：
   - 为所有模块、配件与火炮写入 `power_uid`，并建立 `power_stock` 台账；
@@ -238,9 +238,9 @@ end
   - 在设计器对旧设计执行“一键升级”/自动配置升级时，会确认放弃原基础发电资格并移除旧 `power_module`，随后设置临时标记 `dc_upgrade`；在正式保存并重新读回设计后，旧发电资格与所有历史供电模块永久退役，旧件不能再恢复。取消预览不会改动设计。
   - 只删除旧 `power_module` 并保存，同样会失去对应历史存量资格；请先确认新方案能覆盖用电需求。
 - 存档兼容边界：
-  - 设计存档版本 `37`；`0.81.1` 可读取并自动迁移 `0.81.0` 及更早的旧设计，但用 `0.81.1` 保存的设计不能直接被 `0.81.0` 读取，阅读旧版前请保留备份。
+  - 设计存档版本 `37`；`0.84.0` 可读取并自动迁移 `0.81.0` 及更早的旧设计，但用 `0.84.0` 保存的设计不能直接被 `0.81.0` 读取，阅读旧版前请保留备份。
   - 新存档校验 `dc`（`volts/auto/silent/reserve` 等）与 `power_stock`，并校验 `DC.remaining` 防止读取时伪造历史供电资格；`dc_upgrade` 只是保存前的临时标记，提交后会清理。
-  - 内容签名中 `PARTS` 与 `RULES` 哈希更新、`MAPS` 不变；联机双方需同为 `0.81.1`（或同一版本）才能通过内容指纹核对。
+  - `0.84.0` 内容签名中 `PARTS`、`MAPS`、`RULES` 三类原生哈希全部更新；联机双方需同为 `0.84.0`（或同一版本）才能通过内容指纹核对。`0.81.1` 时仅 `PARTS`/`RULES` 更新、`MAPS` 未变，已不再适用。
 
 ## 九、原生模块的科技与经济位置
 
@@ -250,9 +250,9 @@ end
 
 ## 十、源码与查证入口
 
-以下为 `0.81.1` 逻辑查证位置，供 AI Agent 与维护者对照；原生模块不由数据包扩展，模组只通过 `device.power_spec` 参与电网：
+以下为 `0.84.0` 逻辑查证位置，供 AI Agent 与维护者对照；原生模块不由数据包扩展，模组只通过 `device.power_spec` 参与电网：
 
 - `vehicle/design.gd`：`VERSION=37`、模块目录合并、旧设计迁移、`add_module` 禁止新增旧件；`vehicle/electrical.gd` 与 `electrical_catalog.gd`：电气页、旧电控盒与 radio/terminal 负载。
 - `vehicle/power/parts.gd`：电池/发电机/APU/转换器参数、`valid_spec`、`bind_ok`、legacy 台账与剩余资格；`vehicle/power/grid.gd`：电池串、效率、优先级预算、峰值/启动门槛；`vehicle/power/system.gd`：电源/负载收集、活动度、APU 自动策略、`power_ratio`；`vehicle/power/fit.gd`：自动配置、吸附、索引与一键升级；`garage/power_form.gd`：电气页 7 个页签与预览；`range/range.gd` 与 `network/battle.gd`：试车/联机控制与 `dc` 快照。
 - `vehicle/simulation.gd`：发电轴功率占用、`engine_load`/热负荷/油耗联动与设备可用电比例；`vehicle/aps_system.gd`、`vehicle/lighting_system.gd`、`vehicle/tube.gd`、`vehicle/feed_cycle.gd`：各负载按供电比例的可操作性；`career/research_equipment.gd` 与 `battle/battle_rating.gd`：F02 型号与评分口径。
-- `mods/fields.json`：`device.power_spec` 字段声明；`mods/contract.gd`：`data.power_spec 需要电气设备和有限非负参数` 校验；`mods/runtime.gd`：电动设备在线判定与 `ctx.power` 上下文、启用同步；`network/content_signature.gd`：0.81.1 原生内容签名。
+- `mods/fields.json`：`device.power_spec` 字段声明；`mods/contract.gd`：`data.power_spec 需要电气设备和有限非负参数` 校验；`mods/runtime.gd`：电动设备在线判定与 `ctx.power` 上下文、启用同步；`network/content_signature.gd`：0.84.0 原生内容签名。

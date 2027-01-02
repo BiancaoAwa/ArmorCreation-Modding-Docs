@@ -1,13 +1,13 @@
 # AI Agent 工作流
 
-本页是让 AI Agent 参与《装甲工程师》（ArmorCreation，简称 AC）模组开发的**流程教程**，规则基线为游戏 `0.81.1`。动手前必须先遵守 [AI Agent 约束与边界](AgentRules.md)；字段查证方法见 [AI 与拆包查证](AgentUnpack.md)，人工拆包步骤见[手动拆包教程](UnpackManual.md)。
+本页是让 AI Agent 参与《装甲工程师》（ArmorCreation，简称 AC）模组开发的**流程教程**，规则基线为游戏 `0.84.0`。动手前必须先遵守 [AI Agent 约束与边界](AgentRules.md)；字段查证方法见 [AI 与拆包查证](AgentUnpack.md)，人工拆包步骤见[手动拆包教程](UnpackManual.md)。
 
 ## 闭环流程
 
 AI Agent 适合执行“查规则 → 生成文件 → 静态校验 → 按报错迭代”的闭环：
 
 1. **确认版本与目标**
-   - 确认目标游戏版本为 `0.81.1`（或实际本机版本，并查阅[兼容性与版本边界](Compatibility.md)）。
+   - 确认目标游戏版本为 `0.84.0`（或实际本机版本，并查阅[兼容性与版本边界](Compatibility.md)）。
    - 明确条目类型：纯数据（API 1）、资源与地图，或 API 2 / Lua 设备与组件。
    - 先读[文档目录](Directory.md)、[快速开始](GettingStarted.md)与[条目类型与字段速查](ReferenceFields.md)。
 
@@ -52,7 +52,7 @@ AI Agent 适合执行“查规则 → 生成文件 → 静态校验 → 按报�
 给 AI Agent 下发任务时，把版本、目标目录、参考页面与验收方式写清：
 
 ```text
-目标游戏版本：0.81.1
+目标游戏版本：0.84.0
 任务：<例如：为装甲包 example.pack 新增一种复合装甲材料与 100 mm 附加板>
 目标模组目录：<路径>
 参考文档：docs/AgentRules.md、docs/Directory.md、docs/ReferenceFields.md、docs/ArmorCompositePlate.md
@@ -60,7 +60,7 @@ AI Agent 适合执行“查规则 → 生成文件 → 静态校验 → 按报�
 不要修改：游戏安装目录、其他模组、仓库临时研究目录
 约束：
 - 遵守 docs/AgentRules.md 的边界；新增条目只使用当前包命名空间，跨包引用按文档声明依赖。
-- 字段与校验以 0.81.1 为准；不确定时先按 docs/AgentUnpack.md 查本地游戏，或列出待确认项。
+- 字段与校验以 0.84.0 为准；不确定时先按 docs/AgentUnpack.md 查本地游戏，或列出待确认项。
 - 不把拆包产物、原版脚本或原版资源放进模组。
 验收：
 - python modkit.py check <mod目录> 通过。

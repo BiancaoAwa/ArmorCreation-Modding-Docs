@@ -1,10 +1,10 @@
 # 装甲工程师（ArmorCreation）模组开发文档
 
-《装甲工程师》（ArmorCreation，简称 AC）模组作者文档，对应游戏 `0.81.1`。
+《装甲工程师》（ArmorCreation，简称 AC）模组作者文档，对应游戏 `0.84.0`。
 
 在线文档：<https://biancaoawa.github.io/ArmorCreation-Modding-Docs/>
 
-文档站采用维基百科 Vector 风格与响应式布局，主题色为 `#858177`；正文中的字段、示例与排错口径对应游戏 `0.81.1`。
+文档站采用维基百科 Vector 风格与响应式布局，主题色为 `#858177`；正文中的字段、示例与排错口径对应游戏 `0.84.0`。
 
 覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布、调试与本地拆包；字段与校验以当前游戏版本为准。文档站分为“游戏更新”“模组流程”“AI Agent”“机制”“参考与排错”五个一级入口：拆包归入模组流程；AI Agent 采用文档 + 提示词形式并连接常规模组开发页面；机制页按系统 → 分类 → 细分机制聚合 30 个系统、165 个细分机制与 14 篇机制专题，只说明机制结果、数值口径与模组可见效果，入口见[机制界面](docs/Mechanics.md)；AI Agent 入口见 [AI Agent 界面](docs/AgentSupport.md)。每个页面底部展示关键词索引并支持点击搜索，站内搜索按标题、关键词、章节标题与正文加权；文档站同时提供 `/llms.txt`、`/llms-full.txt`、`/search-index.json` 机器可读入口。
 
@@ -55,7 +55,7 @@
 | 机制 | 音频与语音 / 专题机制 | [视觉、音频与本地内容](docs/VisualsAudioLocale.md) | `theme`、`audio`、`music`、`voice`、`crew_look`、`crew_head`、`livery` 与 LOCAL 配置 |
 | 机制 | 资源与开发工具 / 专题机制 | [资源与模型规范](docs/AssetsAndResources.md) | 路径安全、图片/音频/模型限制、`assets_redirects` 与联机同步边界 |
 | 参考与排错 | 版本与数据 | [原版 core id 速查](docs/CoreIds.md) | 护甲、机枪、发动机、悬挂、导弹、发射架、APS、装饰件、涂装与科技的原版 id、名称与可用范围 |
-| 参考与排错 | 兼容与排错 | [兼容性与版本边界](docs/Compatibility.md) | `0.81.1` 支持范围、联机矩阵、存档依赖、旧版本适配 |
+| 参考与排错 | 兼容与排错 | [兼容性与版本边界](docs/Compatibility.md) | `0.84.0` 支持范围、联机矩阵、存档依赖、旧版本适配 |
 | 参考与排错 | 兼容与排错 | [常见问题](docs/Faq.md) | 按安装、条目、资源、API 2、联机发布与文档工具分类的问答 |
 | 参考与排错 | 术语 | [术语表](docs/Glossary.md) | AC、API、条目、继承、LOCAL、capability、ctx、RHA/HHA 等术语 |
 

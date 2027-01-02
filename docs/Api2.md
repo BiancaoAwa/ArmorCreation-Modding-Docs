@@ -1,6 +1,6 @@
 # API 2 与 Lua
 
-API 2 在数据包基础上增加设备、发射架、独立弹种、组件、服务、事件和 Lua 脚本。只做材料、数值、复合装甲时继续用 API 1；需要脚本行为时再用 API 2。完整可套用的条目与脚本示例见[API 2 实战配方](Api2Recipes.md)；`0.81.1` 起电动设备接入车载直流电网，负载档案、在线判定与 `ctx.power` 见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec)。
+API 2 在数据包基础上增加设备、发射架、独立弹种、组件、服务、事件和 Lua 脚本。只做材料、数值、复合装甲时继续用 API 1；需要脚本行为时再用 API 2。完整可套用的条目与脚本示例见[API 2 实战配方](Api2Recipes.md)；0.81.1 起电动设备接入车载直流电网，负载档案、在线判定与 `ctx.power` 见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec)。
 
 ## 清单与权限
 
@@ -114,7 +114,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `collision_m` | 若写，每维 0.001~40 |
 | `center_m` | 若写，每维绝对值 ≤20 |
 | `mounts` | 省略时允许 `hull`、`turret`、`airframe`；显式填写必须非空且 ⊆ 这三者；含 `tank` 时须包含 `hull` 或 `turret`；含 `helicopter` 时须包含 `airframe` |
-| `power` | `none` / `engine` / `electric`，默认 `none`；`vehicles` 含 `helicopter` 时不能为 `electric`。`engine` 在线要求引擎运转；`electric` 在 `0.81.1` 接入车载直流电网，按该设备实际分到的供电比例 `ratio > 0` 判在线（不是只看全车有电）；`none` 不要求供电 |
+| `power` | `none` / `engine` / `electric`，默认 `none`；`vehicles` 含 `helicopter` 时不能为 `electric`。`engine` 在线要求引擎运转；`electric` 在 `0.84.0` 接入车载直流电网，按该设备实际分到的供电比例 `ratio > 0` 判在线（不是只看全车有电）；`none` 不要求供电 |
 | `power_spec` | 可选，`map`；仅 `power:"electric"` 设备可写，是接入电网时的负载档案。校验失败报“data.power_spec 需要电气设备和有限非负参数”；字段、限制与默认值见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec) |
 | `period_s` | 0.05~10，默认 0.2 |
 | `components` | 最多 12 个 |
@@ -197,7 +197,7 @@ API 2 在数据包基础上增加设备、发射架、独立弹种、组件、�
 | `handler` | 当前执行的 handler 名 |
 | `id`、`type` | 当前设备或组件对应的条目 id 与类型 |
 | `dt`、`time` | 本次调用的时间步长与累计运行时间 |
-| `enabled`、`online` | 设备是否启用、当前是否在线；`power:"electric"` 模组设备在 `0.81.1` 要求启用、健康 >0.05 且所在电网的分配比例 `ratio >0` 才算在线（部分降功率但 `ratio >0` 仍算在线） |
+| `enabled`、`online` | 设备是否启用、当前是否在线；`power:"electric"` 模组设备在 `0.84.0` 要求启用、健康 >0.05 且所在电网的分配比例 `ratio >0` 才算在线（部分降功率但 `ratio >0` 仍算在线） |
 | `health` | 设备当前健康值 |
 | `angle`、`speed` | 设备当前角度与速度状态 |
 | `platform` | 所在平台：`"tank"` 或 `"helicopter"` |

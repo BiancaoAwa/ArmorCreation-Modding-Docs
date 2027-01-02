@@ -1,12 +1,12 @@
 # 手动拆包教程
 
-本页是面向人工操作的《装甲工程师》（ArmorCreation，简称 AC）本地只读拆包教程，基线版本为 `0.81.1`。拆包只用于学习接口、核对字段与排查兼容性；必须遵守的边界见[AI Agent 约束与边界](AgentRules.md)，格式原理见[游戏包与脚本格式](GamePackageFormat.md)。如果只是让 AI Agent 查证字段，见 [AI 与拆包查证](AgentUnpack.md)。
+本页是面向人工操作的《装甲工程师》（ArmorCreation，简称 AC）本地只读拆包教程，基线版本为 `0.84.0`。拆包只用于学习接口、核对字段与排查兼容性；必须遵守的边界见[AI Agent 约束与边界](AgentRules.md)，格式原理见[游戏包与脚本格式](GamePackageFormat.md)。如果只是让 AI Agent 查证字段，见 [AI 与拆包查证](AgentUnpack.md)。
 
 ## 准备
 
 - Windows 环境，已安装可用的 Python 3（命令为 `python`）。
 - 本机装有《装甲工程师》（Steam 或独立安装均可），知道游戏安装目录：`0.81.0` 及以后使用 `ArmorCreation.pck`（与 `ArmorCreation.exe`、`armor_core.windows.x86_64.dll` 同目录），`0.80.0` 及更早版本使用内嵌 PCK 的 `ArmorCreation.exe`。例如 Steamlibrary/steamapps/common 下的安装目录，或桌面上的游戏目录。
-- 一个仓库和模组目录之外的临时研究目录，例如 `D:\Research\AC-0.81.1\`。不要把它放在 `mod/`、文档仓库或 Git 工作区内。
+- 一个仓库和模组目录之外的临时研究目录，例如 `D:\Research\AC-0.84.0\`。不要把它放在 `mod/`、文档仓库或 Git 工作区内。
 - 脚本解压需要 `zstandard` Python 包；普通 JSON/TXT/CFG 提取不需要它。
 
 工具位于文档仓库：
@@ -52,7 +52,7 @@ report: Research\Extracted\_meta\extract-report.json
 检查 `_meta\extract-report.json`：
 
 - `failed` 应为空；若非空，按每个条目的 `reason` 排查（加密、缺少 `GDSC`、zstd 长度不符等）。
-- `pck_format`、`engine_version` 记录此次提取对应的 PCK 与 Godot 版本，用于核对是否为 `0.81.1` 的输出（`pck_format: 4`、`engine_version: 4.8.0`）。
+- `pck_format`、`engine_version` 记录此次提取对应的 PCK 与 Godot 版本，用于核对是否为 `0.84.0` 的输出（`pck_format: 4`、`engine_version: 4.8.0`）。
 - 默认只导出 `.json`、`.txt`、`.cfg` 与脚本缓冲，贴图/模型/音频会被跳过并计入 `skipped`。
 
 ## 步骤 3：解码脚本伪源码

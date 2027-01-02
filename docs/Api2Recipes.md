@@ -1,6 +1,6 @@
 # API 2 实战配方
 
-对应游戏 `0.81.1`。本页给出三套可以直接改数值使用的 API 2 完整配方：独立导弹与发射架、旋转测距仪、事件广播。字段规则见[API 2 与 Lua](Api2.md)，通用字段见[条目类型与字段速查](ReferenceFields.md)。
+对应游戏 `0.84.0`。本页给出三套可以直接改数值使用的 API 2 完整配方：独立导弹与发射架、旋转测距仪、事件广播。字段规则见[API 2 与 Lua](Api2.md)，通用字段见[条目类型与字段速查](ReferenceFields.md)。
 
 > 示例中的 `Models/...`、`UI/...` 路径都是占位名；实际打包时必须替换为包内真实存在且通过校验的 `glb/gltf` 模型与 `png/jpg/webp` 图片，否则报“资源缺失”。示例数值只用于演示，平衡请以游戏内测试为准。
 
@@ -181,7 +181,7 @@ end
 - `query` 只在 `input` 或 `tick` 且设备在线时生效；每物理帧所有设备合计最多 8 次测距，范围夹取 0.1~1200 m。
 - `rotate` 的 `speed` 是度/秒，运行时会夹取到 ±360；`sensor.range_m` 默认 250，运行时夹取 0.1~1200。
 - 如果改成直升机可用，要把 `vehicles` 改为 `["helicopter"]` 或加入 `"helicopter"`、`mounts` 包含 `"airframe"`，并且 `power` 不能是 `"electric"`。
-- 示例设备 `power: "electric"` 在 `0.81.1` 会进入车载直流电网，默认按待机 8 W、工作 60 W、峰值 60 W、优先级 3、启动门槛 1.0、常开、电压不挑的档案参与供电分配；需要更贴近实际功耗时加 `power_spec`，例如 `{"standby_w": 6, "work_w": 35, "peak_w": 90, "peak_s": 0.3, "priority": 2, "minimum": 0.5, "volts": 24, "activity": "enabled"}`。脚本可从 `ctx.power` 读取 `requested_w`、`received_w`、`ratio` 与 `reason`，规则见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec)。
+- 示例设备 `power: "electric"` 在 `0.84.0` 会进入车载直流电网，默认按待机 8 W、工作 60 W、峰值 60 W、优先级 3、启动门槛 1.0、常开、电压不挑的档案参与供电分配；需要更贴近实际功耗时加 `power_spec`，例如 `{"standby_w": 6, "work_w": 35, "peak_w": 90, "peak_s": 0.3, "priority": 2, "minimum": 0.5, "volts": 24, "activity": "enabled"}`。脚本可从 `ctx.power` 读取 `requested_w`、`received_w`、`ratio` 与 `reason`，规则见[电力、蓄电池与辅助动力](ElectricalPowerSystem.md#mod-power-spec)。
 
 ## 配方 3：事件定义、广播与接收
 
