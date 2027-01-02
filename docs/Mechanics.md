@@ -1153,7 +1153,7 @@
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>试验场</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">试车场为 256.7×236.7 米、约 60,751.9 平方米的开阔试车区域，双方各 3 个出生位；设 5 组 28/55/78/110/148 毫米装甲靶、8 段起伏悬挂测试带、0.8 米高台与 14% 坡道，并以道路、林带、围栏、棚屋和障碍路线划分测试区；单点 A 据点半径 23 米。可用 3 种天气（晴/大雨/雷雨）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼试验场。</p>
+<p class="mech-subcategory-note">试车场为 256.7×236.7 米、约 60,760.9 平方米的开阔试车区域，双方各 3 个出生位；设 5 组 28/55/78/110/148 毫米装甲靶、8 段起伏悬挂测试带、0.8 米高台与 14% 坡道，并以道路、林带、围栏、棚屋和障碍路线划分测试区；单点 A 据点半径 23 米。可用 3 种天气（晴/大雨/雷雨）与 3 个时段（正午/黄昏/夜晚），默认晴天，双方为红军/蓝军，地貌为白昼试验场。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
