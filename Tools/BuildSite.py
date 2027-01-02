@@ -19,7 +19,7 @@ from pygments.formatters import HtmlFormatter
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 SITE_TITLE = "装甲工程师模组开发文档"
-SITE_DESC = "面向《装甲工程师》（ArmorCreation）模组作者与 AI Agent 的中文文档，对应游戏 0.81.1。"
+SITE_DESC = "面向《装甲工程师》（ArmorCreation）模组作者与 AI Agent 的中文文档，对应游戏 0.84.0。"
 SITE_URL = "https://biancaoawa.github.io/ArmorCreation-Modding-Docs"
 REPO_URL = "https://github.com/BiancaoAwa/ArmorCreation-Modding-Docs"
 
@@ -197,7 +197,7 @@ NAV_GROUPS = [
             branch(
                 "兼容与排错",
                 [
-                    page("Compatibility", "兼容性与版本边界", "0.81.1 支持范围、联机矩阵、存档依赖与旧版本适配。"),
+                    page("Compatibility", "兼容性与版本边界", "0.84.0 支持范围、联机矩阵、存档依赖与旧版本适配。"),
                     page("Faq", "常见问题", "按安装、条目、资源、API 2、联机发布与文档工具分类的问答。"),
                 ],
             ),
@@ -515,7 +515,7 @@ def shell(
         article_html = (
             '<article class="prose">'
             f'<header class="wiki-title"><h1>{html.escape(page_title)}</h1>'
-            '<div class="wiki-site-sub">游戏 0.81.1</div></header>'
+            '<div class="wiki-site-sub">游戏 0.84.0</div></header>'
             f'{toc_box}{body}{related}{keywords_box}{categories}{footer_info}</article>'
         )
     elif is_home:
@@ -584,7 +584,7 @@ def shell(
         <span class="brand-text"><strong>装甲工程师</strong><small>MODDING DOCS</small></span>
       </a>
       <div class="topbar-actions">
-        <span class="version-pill">0.81.1</span>
+        <span class="version-pill">0.84.0</span>
         <button class="search-trigger" type="button" aria-label="搜索文档">
           {icons["search"]}<span class="search-label">搜索文档</span><span class="search-go">搜索</span>
         </button>
@@ -607,7 +607,7 @@ def shell(
         {article_html}
         {pager}
         <footer class="footer">
-          <span>《装甲工程师》（ArmorCreation）模组开发文档 · 游戏 0.81.1</span>
+          <span>《装甲工程师》（ArmorCreation）模组开发文档 · 游戏 0.84.0</span>
           <span><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a> · CC BY-SA 4.0</span>
         </footer>
       </div>
@@ -656,7 +656,7 @@ def write_agent_exports(markdown_pages: list[tuple[str, dict, str]]) -> None:
     summary = [
         f"# {SITE_TITLE}",
         "",
-        f"> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.81.1。",
+        f"> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.84.0。",
         "",
         f"- 站点：{base}/",
         f"- 全量正文：{base}/llms-full.txt",
@@ -689,7 +689,7 @@ def write_agent_exports(markdown_pages: list[tuple[str, dict, str]]) -> None:
     full = [
         f"# {SITE_TITLE}（完整正文）",
         "",
-        "> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.81.1。",
+        "> 面向《装甲工程师》（ArmorCreation，简称 AC）模组作者与 AI Agent 的中文文档，对应游戏 0.84.0。",
         f"> 在线站点：{base}/　搜索索引：{base}/search-index.json",
         "",
         "本文件由 `Tools/BuildSite.py` 自动生成，按导航顺序包含全部文档的 Markdown 原文。",
@@ -822,7 +822,7 @@ def build() -> None:
   <section class="wiki-welcome">
     <div class="wiki-welcome-head"><span>ARMORCREATION</span><span>MODDING DOCS</span></div>
     <h1>装甲工程师模组开发文档</h1>
-    <p class="wiki-lead">面向《装甲工程师》（ArmorCreation，简称 AC）模组作者的中文文档，对应游戏 <code>0.81.1</code>。覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试。</p>
+    <p class="wiki-lead">面向《装甲工程师》（ArmorCreation，简称 AC）模组作者的中文文档，对应游戏 <code>0.84.0</code>。覆盖 API 1 数据包、API 2 与 Lua、资源、地图、打包发布和调试。</p>
     <div class="wiki-actions">
       <a class="btn primary" href="docs/GettingStarted.html">快速开始</a>
       <a class="btn" href="docs/GameChangelog.html">游戏更新日志</a>
@@ -838,7 +838,7 @@ def build() -> None:
     <div class="wiki-infobox-title">文档概览</div>
     <table class="wiki-infobox-table">
       <tbody>
-        <tr><th>游戏版本</th><td><code>0.81.1</code></td></tr>
+        <tr><th>游戏版本</th><td><code>0.84.0</code></td></tr>
         <tr><th>接口</th><td>API 1 · API 2 / Lua</td></tr>
         <tr><th>文档</th><td>{BASE_PAGE_COUNT} 篇专题</td></tr>
         <tr><th>机制</th><td>{len(TAXONOMY_SYSTEMS)} 个系统 · {TAXONOMY_SUBCATEGORY_COUNT} 个细分机制 · 14 篇专题</td></tr>
