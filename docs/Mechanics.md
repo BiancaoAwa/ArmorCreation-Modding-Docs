@@ -182,7 +182,7 @@
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>涂装</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">涂装目录分英、美、苏/俄、德、C系、法六系，覆盖二战早期至现代七个时代，区分出厂风格、制式复刻与战区外观复刻，提供出厂、轻度使用、长期服役、战场老兵四级磨损；磨损通道含褪色、掉漆、局部锈蚀、积灰和基础污渍。0.81.1 含 72 项预设涂装与 17 项底纹，支持涂装色/徽标继承、窗体/部件材质绘制、保存与套用。</p>
+<p class="mech-subcategory-note">涂装目录分英、美、苏/俄、德、C系、法六系，覆盖二战早期至现代七个时代，区分出厂风格、制式复刻与战区外观复刻，提供出厂、轻度使用、长期服役、战场老兵四级磨损；磨损通道含褪色、掉漆、局部锈蚀、积灰和基础污渍。含 72 项预设涂装与 17 项底纹，支持涂装色/徽标继承、窗体/部件材质绘制、保存与套用。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
@@ -335,13 +335,13 @@
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>传动总装与方案</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">传动总装由动力合流器、分动箱、双流转向器、桥组离合、桥差速器、终传动、牵引发电机/控制器/电机、中间支承、转向齿轮箱、可控离合器与独立油冷器等部件构成；差速器分开放、限滑、锁止、自动锁止，连接形式含主传动轴、半轴、动力电缆、直接法兰与冷却管。方案按左右/前后/组输入组织，输出各桥扭矩与转速、换挡及转向关系。</p>
+<p class="mech-subcategory-note">传动总装由动力合流器、分动箱、双流转向器、桥组离合、桥差速器、终传动、牵引发电机/控制器/电机、中间支承、转向齿轮箱与可控离合器 12 类有效节点构成；差速器分开放、限滑、锁止、自动锁止，连接形式含主传动轴、半轴、动力电缆和直接法兰。历史独立油冷器与冷却管在本版仅保留外观、不再参与模拟；方案按左右/前后/组输入组织，输出各桥扭矩与转速、换挡及转向关系。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>传动部件与适配</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">传动部件需与发动机输出端、行走轮轴/履带主动轮、冷却与电气接口匹配，安装校验接口类型、功率/扭矩、尺寸、质量与油冷需求；各部件按输入/输出接口、冷却管、动力电缆或直接法兰连接，并支持差速锁、转向离合、双流转向和终传动减速比配置。</p>
+<p class="mech-subcategory-note">传动部件需与发动机输出端及行走轮轴/履带主动轮匹配，安装校验接口类型、功率/扭矩、尺寸与质量；各部件按输入/输出接口、动力电缆或直接法兰连接，并支持差速锁、转向离合、双流转向和终传动减速比配置，不再校验油冷需求。</p>
 </div>
 </details>
 </div>
@@ -583,7 +583,7 @@
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>部件面板</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">部件目录分 11 个顶层类别、约 53 个二级页面，覆盖车体与炮塔、动力、武器与弹药、车组、装甲防护、内部结构、火控观瞄、辅助设备、涂装装饰、传动与行走。目录支持独立展开/收起、关键词搜索型号与分类、悬停/选中高亮、快速安装候选和安装点预览；部件按宿主过滤，已占用挂点、尺寸不合或缺少前置条件的部件会灰显或给出原因。</p>
+<p class="mech-subcategory-note">部件目录分 11 个顶层类别、58 个二级页面，覆盖车体与炮塔、动力系统、武器与弹药、车组乘员、装甲与防护、内部结构、火控与观瞄、辅助设备、涂装与装饰、传动系统、行走系统。目录支持独立展开/收起、关键词搜索型号与分类、悬停/选中高亮、快速安装候选和安装点预览；部件按宿主过滤，已占用挂点、尺寸不合或缺少前置条件的部件会灰显或给出原因。</p>
 </div>
 </details>
 </div>
@@ -628,7 +628,7 @@
 <details class="mech-tree-subcategory" open>
 <summary><span class="mech-tree-kind">细分机制</span><strong>动力传动</strong><small>已汇总</small></summary>
 <div class="mech-tree-body">
-<p class="mech-subcategory-note">动力表单编辑发动机族、气缸数与布局、尺寸/功率/排量倍率、增压形式、排气外观和发动机数，并提供质量、功率、排量与散热需求即时读数。传动表单按主传动轴、半轴、动力电缆、直接法兰和冷却管建立连接，可配分动箱、双流转向、桥离合、差速器与终传动；界面校验接口类型、功率扭矩、尺寸、质量与冷却接口，并提示缺变速箱、轮端未连接或传动路线冲突。</p>
+<p class="mech-subcategory-note">动力表单编辑发动机族、气缸数与布局、尺寸/功率/排量倍率、增压形式、排气外观和发动机数，并提供质量、功率、排量与散热需求即时读数。传动表单按主传动轴、半轴、动力电缆和直接法兰建立连接，可配分动箱、双流转向、桥离合、差速器与终传动；界面校验接口类型、功率扭矩、尺寸与质量，并提示缺变速箱、轮端未连接或传动路线冲突；旧油冷器与冷却管连接仅作外观提示。</p>
 </div>
 </details>
 <details class="mech-tree-subcategory" open>
